@@ -2,6 +2,7 @@ package com.teamaurora.bayou_blues.core.registry;
 
 import com.teamaurora.bayou_blues.common.blockentity.CypressBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.CypressChestBlockEntity;
+import com.teamaurora.bayou_blues.common.blockentity.CypressTrappedChestBlockEntity;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -16,7 +17,8 @@ import net.minecraftforge.registries.RegistryObject;
  * variant_chest BE 类型在 ZRegister.Post 时按当时已登记的方块列表构建，
  * 而外部模组的构造与 Quark 构造在 FML 下并行执行，存在竞态，不能依赖。
  *
- * <p>普通箱与陷阱箱共用 {@code cypress_chest} 一个 BE 类型（validBlocks 同时登记两者）。
+ * <p>丝柏箱子与陷阱箱分成两个 BE 类型：陷阱箱需要客户端注册 isTrap=true 的渲染器
+ * （专属锁扣贴图），而 BlockEntityRenderer 是按 BE 类型注册的，不能与普通箱共用。
  */
 public class BayouBluesBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
@@ -25,7 +27,11 @@ public class BayouBluesBlockEntities {
     public static final RegistryObject<BlockEntityType<CypressChestBlockEntity>> CYPRESS_CHEST =
             BLOCK_ENTITIES.register("cypress_chest", () -> BlockEntityType.Builder.of(
                     CypressChestBlockEntity::new,
-                    BayouBluesBlocks.CYPRESS_CHEST.get(),
+                    BayouBluesBlocks.CYPRESS_CHEST.get()).build(null));
+
+    public static final RegistryObject<BlockEntityType<CypressTrappedChestBlockEntity>> CYPRESS_TRAPPED_CHEST =
+            BLOCK_ENTITIES.register("cypress_trapped_chest", () -> BlockEntityType.Builder.of(
+                    CypressTrappedChestBlockEntity::new,
                     BayouBluesBlocks.CYPRESS_TRAPPED_CHEST.get()).build(null));
 
     public static RegistryObject<BlockEntityType<CypressBeehiveBlockEntity>> CYPRESS_BEEHIVE;

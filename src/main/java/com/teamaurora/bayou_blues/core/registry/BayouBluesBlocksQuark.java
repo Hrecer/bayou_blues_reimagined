@@ -5,6 +5,7 @@ import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
 import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.block.thatch.ThatchVerticalSlabBlock;
 import com.teamaurora.bayou_blues.common.blockentity.CypressChestBlockEntity;
+import com.teamaurora.bayou_blues.common.blockentity.CypressTrappedChestBlockEntity;
 import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.item.BlockItem;
@@ -43,7 +44,7 @@ public class BayouBluesBlocksQuark {
         BayouBluesBlocks.GOOSEBERRY_SACK = createBlock("gooseberry_sack", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.WOOL)));
         BayouBluesBlocks.ALGAE_THATCH_VERTICAL_SLAB = createQuarkBlock("algae_thatch_vertical_slab", () -> new ThatchVerticalSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.GRASS).noOcclusion()));
         BayouBluesBlocks.CYPRESS_CHEST = createChestBlock("cypress_chest", () -> new FlowerChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), CypressChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
-        BayouBluesBlocks.CYPRESS_TRAPPED_CHEST = createChestBlock("cypress_trapped_chest", () -> new FlowerTrappedChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), CypressChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
+        BayouBluesBlocks.CYPRESS_TRAPPED_CHEST = createChestBlock("cypress_trapped_chest", () -> new FlowerTrappedChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), CypressTrappedChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get());
     }
 
     private static RegistryObject<Block> createChestBlock(String name, Supplier<Block> supplier, Supplier<BlockEntityType<?>> tileSupplier) {
