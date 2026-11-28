@@ -11,7 +11,7 @@ import org.violetmoon.quark.content.building.block.VariantTrappedChestBlock;
 import org.violetmoon.quark.content.building.block.be.VariantChestBlockEntity;
 
 /**
- * 箱子方块实体基类。每套木材一个 BE 类型，同时登记该木材的普通箱与陷阱箱。
+ * 箱子方块实体基类。
  *
  * <p>Quark 的 VariantChestBlockEntity 无参构造把类型写死为 Quark 自己的 chestTEType，
  * 而 1.20.1 会在 BE 入区时校验 {@code getType().isValid(state)}；Quark 类型的 validBlocks
@@ -19,6 +19,14 @@ import org.violetmoon.quark.content.building.block.be.VariantChestBlockEntity;
  * 构造器绑定自己的 BE 类型。
  *
  * <p>陷阱箱的红石信号：Quark 的 VariantTrappedChestBlock 自身不发信号，按方块类型补上。
+ *
+ * <p>子类分两种用法：
+ * <ul>
+ *   <li><b>花田木材</b>（jacaranda/redbud）：一个 BE 类型同时登记普通箱与陷阱箱（validBlocks 含两者），
+ *       客户端只注册 isTrap=false 的渲染器（上游 TMP 既定行为）。</li>
+ *   <li><b>丝柏</b>：普通箱与陷阱箱各一个 BE 类型，使客户端能给陷阱箱注册 isTrap=true 的渲染器
+ *       （专属锁扣贴图）。</li>
+ * </ul>
  */
 public abstract class FlowerChestBlockEntity extends VariantChestBlockEntity {
 
