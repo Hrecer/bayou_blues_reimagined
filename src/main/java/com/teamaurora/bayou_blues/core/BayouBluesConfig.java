@@ -39,9 +39,10 @@ public class BayouBluesConfig {
                 .push("biome_weights");
             
             // TerraBlender 以 Region 为单位划分世界（vanilla_overworld_region_weight 默认 10）。
-            // 本 Region 只把红树林沼泽槽位替换为 bayou，因此该权重的实际含义是：
-            // 被划入本 Region 的世界面积占比 = weight / (weight + 10)。
-            // 10 = 与原版对半分，bayou 出现率与原版红树林沼泽相当。
+            // 该权重只决定「世界有多大比例的面积被划入本 Region」= weight / (weight + 10)，
+            // 与「群系在同一 Region 内占多少面积」是两回事：后者取决于 Region 里 addBiomes()
+            // 吐出的气候参数点覆盖范围（本模组只替换红树林沼泽等少数几格）。
+            // 所以 10 的真实含义是「约一半区域分给本 Region」，而不是「bayou 与原版群系等频」。
             this.bayouWeight = builder.define("bayou_weight", 10);
             
             builder.pop();
