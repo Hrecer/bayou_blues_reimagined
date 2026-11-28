@@ -73,17 +73,11 @@ repositories {
     mavenCentral()
     maven { url "https://jitpack.io" }
     maven { url "https://maven.minecraftforge.net/" }
-    maven {
-        url "https://cursemaven.com"
-        content { includeGroup "curse.maven" }
-    }
     maven { url "https://maven.architectury.dev/" }
     maven {
         url "https://api.modrinth.com/maven"
         content { includeGroup "maven.modrinth" }
     }
-    // Local mod jars (resolve flatDir deps like "blank:X") from ./libs
-    flatDir { dirs 'libs' }
 }
 
 /* ============================================================================================
@@ -99,20 +93,29 @@ repositories {
  *   - 用户裁定：内容完整性优先，Quark 升级为强制依赖，严禁禁用任何 Quark Mixin/模块。
  *
  * ── 依赖怎么接 ──────────────────────────────────────────────────────────────────────────────
- *   - libs/ 放本地 Quark-4.0-462.jar，flatDir 解析 "blank:X" 形式的依赖；
- *   - Zeta 必须同时引入，且要用 implementation —— 否则编译期看不到
- *     Zeta 的类（BayouBluesBlocksQuark 直接 new Quark 的方块类，构造器要传 ZetaModule）；
+ *   - Quark 源 jar 从 Modrinth Maven 自动下载（SHA1 校验），构建期打 ASM 补丁后
+ *     输出到 quark-fixed/，再以 flatDir + "blank:QuarkFixed" 引入。无需本地 libs/。
+ *   - Zeta 从 Modrinth Maven 取（maven.modrinth:zeta:1.20.1-1.0-31），与官方发布同一文件。
+ *     必须用 implementation —— 否则编译期看不到 Zeta 的类（BayouBluesBlocksQuark 直接 new
+ *     Quark 的方块类，构造器要传 ZetaModule）。
  *   - Quark 版本须 ≥ 4.0-461：Zeta 启动时校验 "Mod zeta only supports quark 4.0-461 or
  *     above"，4.0-460 启动会失败。
  *
  * ── 构建期 ASM 修补（下面的 patchQuarkJar）─────────────────────────────────────────────────
- * 【问题】fg.deobf 后 dev(mojmap) 中 HumanoidArmorLayerMixin 的 Optifine 兼容处理器
- *   quark$getArmorGlintOptifine 无法复现生产环境的解析结果：它要么命中无 armorEntityGlint()
- *   调用的 vanilla A 泛型重载（0 命中），要么与 vanilla 处理器同时成功（违反 @Group max=1），
- *   启动即崩。注意：这不代表 Quark 有 bug，生产环境（非 dev 重映射）不会触发。
- * 【方案】构建期用 ASM 把该方法上的注入注解（@ModifyExpressionValue + @Group）摘掉，
- *   方法体保留为死代码；vanilla 处理器 quark$getArmorGlint 照常注入并调用
- *   getArmorEntityGlint()，颜色符文（ColorRunes）功能完整不变。其余全部 mixin 原样保留。
+ * 【问题】Quark 为 ColorRunes 写了两个 @ModifyExpressionValue 处理器，用 @Group(min=1,max=1)
+ *   保证"恰好命中一个"：
+ *     - quark$getArmorGlint           → target renderGlint(...Lnet/minecraft/client/model/Model;)V          （无 OptiFine）
+ *     - quark$getArmorGlintOptifine   → target renderGlint(...Lnet/minecraft/client/model/HumanoidModel;)V  （装 OptiFine）
+ *   在 fg.deobf 后的 dev(mojmap) 环境里，泛型签名经 remap 后失真，两个处理器的 target 无法
+ *   按预期区分，导致 OptiFine 版处理器 0 命中（实测抛 InvalidInjectionException:
+ *   "expected 1 invocation(s) but 0 succeeded"）或两个都命中（违反 @Group max=1），启动即崩。
+ *   → 这是 ForgeGradle/Mixin 的 dev 重映射工具链问题，不是 Quark 的 bug；生产环境（官方 jar
+ *     不经过 remap）不会触发，玩家永远不需要此补丁。
+ * 【方案】构建期用 ASM 把 quark$getArmorGlintOptifine 上的 @ModifyExpressionValue + @Group 摘掉，
+ *   方法体保留为死代码；vanilla 处理器 quark$getArmorGlint 照常注入并调用 getArmorEntityGlint()，
+ *   颜色符文（ColorRunes）功能完整不变。其余全部 mixin 原样保留。
+ * 【2026-11-28 已实测验证】去掉补丁跑 runClient 必崩（上述 InvalidInjectionException）；
+ *   保留补丁跑 runClient 正常进主菜单、0 mixin 错误、0 崩溃报告。故此补丁是 dev 环境的必需品。
  * 【铁律】严禁"顺手"禁用其他 Mixin/模块来绕问题 —— 那会静默改变 Quark 行为。
  *
  * ── Zeta 的隐藏符号（本项目最诡异的一战，完整复盘见 BayouBluesBlocksQuark.java 顶部注释）────
@@ -141,16 +144,45 @@ repositories {
  *   feature 链本就以 BiomeFilter 结尾，重复纯谓词不改变放置行为）。详见 CopyFeaturesBiomeModifier。
  * ============================================================================================ */
 
+// Quark 源 jar 从 Modrinth Maven 直接下载（配置阶段），再打 ASM 补丁。
+// 不走 Gradle 依赖解析：配置阶段解析会与 ForgeGradle 注入的 bundled_deobf_repo 冲突
+// （Cannot mutate content repository descriptor after repository has been used）。
+// 下载结果缓存到 quark-fixed/，按官方 SHA1 校验，命中则跳过下载。
+
+// 计算文件 SHA1（供 patchQuarkJar 使用）
+def sha1 = { File f ->
+    java.security.MessageDigest.getInstance('SHA-1').digest(f.bytes).encodeHex().toString()
+}
+
 def patchQuarkJar = {
-    def originalJar = file('libs/Quark-4.0-462.jar')
-    def fixedDir = file("${buildDir}/quark-fixed")
+    def fixedDir = file("${projectDir}/quark-fixed")
     def fixedJar = file("${fixedDir}/QuarkFixed-4.0-462.jar")
-    if (!originalJar.exists()) { return null }
-    if (!fixedJar.exists() || originalJar.lastModified() > fixedJar.lastModified()) {
+    def sourceJar = file("${fixedDir}/.source-Quark-4.0-462.jar")
+
+    final String QUARK_URL = 'https://api.modrinth.com/maven/maven/modrinth/quark/1.20.1-4.0-462/Quark-4.0-462.jar'
+    final String QUARK_SHA1 = '9b0fb82995622a0070c00827c698c43b49d9d14b'
+
+    // 下载源 jar（缓存，校验 SHA1）
+    if (!sourceJar.exists() || sha1(sourceJar) != QUARK_SHA1) {
+        fixedDir.mkdirs()
+        logger.lifecycle('[Patch] Quark: downloading official jar from Modrinth...')
+        new URL(QUARK_URL).withInputStream { input ->
+            sourceJar.withOutputStream { out -> out << input }
+        }
+        def actual = sha1(sourceJar)
+        if (actual != QUARK_SHA1) {
+            sourceJar.delete()
+            throw new GradleException("[Patch] Quark: SHA1 mismatch, expected ${QUARK_SHA1} but got ${actual}")
+        }
+        logger.lifecycle('[Patch] Quark: download OK (SHA1 verified)')
+    }
+
+    // 打补丁（若目标已存在且比源 jar 新，则跳过）
+    if (!fixedJar.exists() || fixedJar.lastModified() < sourceJar.lastModified()) {
         fixedDir.mkdirs()
         logger.lifecycle('[Patch] Quark: ASM annotation removal on HumanoidArmorLayerMixin...')
         def baos = new ByteArrayOutputStream()
-        def jarFile = new java.util.jar.JarFile(originalJar)
+        def jarFile = new java.util.jar.JarFile(sourceJar)
         def jarOutput = new java.util.jar.JarOutputStream(baos)
         def total = 0
         jarFile.entries().each { entry ->
@@ -182,6 +214,7 @@ def patchQuarkJar = {
     }
     return fixedJar
 }
+
 def quarkFixedJar = patchQuarkJar()
 
 dependencies {
@@ -190,24 +223,25 @@ dependencies {
     // Mixin annotation processor
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
 
-    // TerraBlender for biome generation (CurseMaven)
-    implementation fg.deobf("curse.maven:terrablender-563928:6290448")
+    // TerraBlender for biome generation (Modrinth Maven)
+    implementation fg.deobf("maven.modrinth:terrablender:3.0.1.11")
 
     // Farmers Delight is a mandatory dependency (mods.toml): the cutting board
     // recipes and the cookie's food properties integrate with it.
     implementation fg.deobf("maven.modrinth:farmers-delight:1.20.1-1.3.4")
 
-    // Mod compatibility - compile only, not included in final jar
-    compileOnly files(
-        'libs/Quark-4.0-462.jar',
-        'libs/environmental-1.20.1-4.1.2.jar'
-    )
+    // Mod compatibility - compile only, not included in final jar.
+    // Quark 由下面的 implementation（QuarkFixed）提供编译类路径，此处不再重复声明。
+    compileOnly fg.deobf("maven.modrinth:environmental:4.1.2")
 
     // Quark is a mandatory dependency (mods.toml) - compile and runtime use the
-    // patched jar (flatDir repo + fg.deobf). Zeta loads from libs.
-    repositories.flatDir { dirs "${buildDir}/quark-fixed" }
+    // patched jar built from the Modrinth-downloaded source (flatDir repo + fg.deobf).
+    repositories.flatDir { dirs "${projectDir}/quark-fixed" }
     implementation fg.deobf("blank:QuarkFixed:4.0-462")
-    implementation fg.deobf("blank:Zeta:1.0-31")
+
+    // Zeta (Quark's library) from Modrinth Maven - same file as the official release.
+    implementation fg.deobf("maven.modrinth:zeta:1.20.1-1.0-31")
+
 }
 
 tasks.named('processResources', ProcessResources).configure {
