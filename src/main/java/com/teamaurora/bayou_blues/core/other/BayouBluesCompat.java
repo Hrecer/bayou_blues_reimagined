@@ -5,7 +5,7 @@ import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocks;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocksBadlands;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesItems;
-import com.teamaurora.bayou_blues.core.util.ModUtil;
+import com.teamaurora.bayou_blues.common.util.ModUtil;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.grower.AbstractTreeGrower;

@@ -1,10 +1,16 @@
 package com.teamaurora.bayou_blues.common.util;
 
-import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocks;
+import com.teamaurora.bayou_blues.core.other.tags.FlowerBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.level.*;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.LevelSimulatedRW;
+import net.minecraft.world.level.LevelSimulatedReader;
+import net.minecraft.world.level.LevelWriter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LeavesBlock;
@@ -12,8 +18,6 @@ import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
-
-import net.minecraft.util.RandomSource;
 
 /**
  * @author JustinPlayzz
@@ -44,14 +48,12 @@ public final class TreeUtil {
     }
 
     public static boolean isAirOrLeaves(LevelSimulatedReader level, BlockPos pos) {
-        if (level instanceof LevelReader) {
-            return level.isStateAtPosition(pos, state -> state.isAir() || state.is(BlockTags.LEAVES));
-        }
-         return level.isStateAtPosition(pos, (state) -> isAir(level, pos) || state.is(BlockTags.LEAVES));
+        // 1.16.5 上游用 canBeReplacedByLeaves：空气、树叶，以及草/花/雪层等可替换方块都算可放。
+        return level.isStateAtPosition(pos, state -> state.isAir() || state.is(BlockTags.LEAVES) || state.canBeReplaced());
     }
 
     /**
-     * 树干放置校验用的宽容判定：除空气/树叶外，还接受【本模组的柏树原木】。
+     * 树干放置校验用的宽容判定：除空气/树叶外，还接受【本模组的原木】。
      *
      * <h2>为什么需要它（截断树复盘，2026-09-15）</h2>
      * 区块装饰（features 阶段）是逐方块 setBlock 的长过程，随时可能被中断
@@ -59,20 +61,23 @@ public final class TreeUtil {
      * 树方块按当前状态（carvers 等被保存），下次进入世界时装饰阶段重跑：
      * <ul>
      *   <li>树干放置本身是强制覆盖（setForcedState），残留原木会被重新写入；</li>
-     *   <li>但【校验】用的是 isAirOrLeaves——残留的柏树原木既不是空气也不是树叶，
+     *   <li>但【校验】用的是 isAirOrLeaves——残留的本模组原木既不是空气也不是树叶，
      *       直接判定位置被占用 ⇒ 整棵树放弃放置 ⇒ 半截树永久固化在已完成区块里。</li>
      * </ul>
-     * 把本模组的柏树原木视为可通过后，二次装饰会完整重放同一棵树（随机序列按
+     * 把本模组的原木视为可通过后，二次装饰会完整重放同一棵树（随机序列按
      * 区块位置播种，基本可复现），截断树被补全；外来方块（石头、结构、其他模组
      * 的方块）依旧照旧放弃，不影响防重叠设计。树叶无需处理：placeLeafAt 本就
      * 允许覆盖树叶，且游离的残留树叶会因距离衰减自然消失。
+     *
+     * <p>白名单统一走 {@code bayou_blues:tree_logs}（丝柏/蓝花楹/紫荆三套木材的原木与木），
+     * 不再按树种分 tag —— 四种树的断树补全需求完全一致，分开写只会让加新树种时漏改。
      */
     public static boolean isValidTrunkPosition(LevelSimulatedReader level, BlockPos pos) {
-        if (level instanceof LevelReader) {
-            return level.isStateAtPosition(pos, state ->
-                    state.isAir() || state.is(BlockTags.LEAVES) || state.is(BayouBluesBlocks.CYPRESS_LOG.get()));
-        }
-        return level.isStateAtPosition(pos, (state) -> isAir(level, pos) || state.is(BlockTags.LEAVES));
+        return level.isStateAtPosition(pos, state ->
+                state.isAir()
+                        || state.is(BlockTags.LEAVES)
+                        || state.canBeReplaced()
+                        || state.is(FlowerBlockTags.TREE_LOGS));
     }
 
     public static void setDirtAt(LevelAccessor level, BlockPos pos) {
@@ -84,7 +89,7 @@ public final class TreeUtil {
 
     public static boolean isValidGround(LevelAccessor level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL) || state.is(Blocks.FARMLAND);
+        return state.is(Blocks.GRASS_BLOCK) || state.is(BlockTags.DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL) || state.is(Blocks.FARMLAND);
     }
 
 }
