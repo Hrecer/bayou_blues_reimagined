@@ -14,11 +14,5 @@
   "result": {
     "item": "bayou_blues:redbud_chest",
     "count": 4
-  },
-  "conditions": [
-    {
-      "type": "forge:mod_loaded",
-      "modid": "bayou_blues"
-    }
-  ]
+  }
 }
