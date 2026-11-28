@@ -213,12 +213,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "structures": {
-    "structures": [
-      "minecraft:mineshaft",
-      "minecraft:stronghold",
-      "minecraft:ruined_portal_swamp"
-    ]
-  },
   "temperature": 0.75
 }
