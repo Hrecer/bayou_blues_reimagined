@@ -1,4 +1,4 @@
-package com.teamaurora.bayou_blues.core.util;
+package com.teamaurora.bayou_blues.common.util;
 
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.level.ItemLike;
@@ -11,8 +11,11 @@ import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 import java.lang.reflect.Method;
 
 /**
- * 简化版的通用工具类
- * 只包含 BayouBlues 实际使用的方法
+ * 1.20.1 没有公开的堆肥/可燃注册 API，这里用最小实现：
+ * <ul>
+ *   <li>堆肥：直接写 {@link ComposterBlock#COMPOSTABLES}；</li>
+ *   <li>可燃：反射调用 {@code FireBlock#setFlammable}（私有方法 {@code m_53444_}）。</li>
+ * </ul>
  */
 public final class ModUtil {
 
@@ -22,6 +25,8 @@ public final class ModUtil {
         SET_FLAMMABLE = ObfuscationReflectionHelper.findMethod(FireBlock.class, "m_53444_", Block.class, int.class, int.class);
         SET_FLAMMABLE.setAccessible(true);
     }
+
+    private ModUtil() {}
 
     /**
      * 注册方块为可燃
