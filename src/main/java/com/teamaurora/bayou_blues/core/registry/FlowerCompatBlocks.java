@@ -50,8 +50,10 @@ public final class FlowerCompatBlocks {
         FlowerBlockEntities.registerChests();
         registerSet("jacaranda", FlowerWoodTypes.JACARANDA);
         registerSet("redbud", FlowerWoodTypes.REDBUD);
-        // 蜂箱与主模组一致：仅在 Buzzier Bees 存在时注册。
-        // 战利品表 copy_state 引用原版 minecraft:beehive，因此方块缺失时也不会解析报错。
+        // 蜂箱与主模组一致：仅在 Buzzier Bees 存在时注册（产品决策，见方案 §3.1c）。
+        // 代价：三个 *_beehive 战利品表无条件加载，未装 BB 时其 name 字段引用不存在的
+        // 蜂箱物品，Forge 会报 "Couldn't parse element loot_tables ... unknown string"。
+        // 仅日志、不崩溃；未装 BB 时蜂箱方块本就不存在，零功能影响。刻意接受。
         if (ModList.get().isLoaded("buzzier_bees")) {
             BayouBlues.LOGGER.info("Buzzier Bees detected - registering beehives");
             FlowerBlockEntities.registerBeehives();
