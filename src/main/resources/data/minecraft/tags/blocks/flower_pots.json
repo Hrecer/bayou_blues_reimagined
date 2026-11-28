@@ -2,6 +2,32 @@
   "replace": false,
   "values": [
     "bayou_blues:potted_cypress_sapling",
-    "bayou_blues:potted_saguaro_sprout"
+    "bayou_blues:potted_saguaro_sprout",
+    "bayou_blues:potted_jacaranda_sapling",
+    "bayou_blues:potted_redbud_sapling",
+    "bayou_blues:potted_flowering_redbud_sapling",
+    "bayou_blues:potted_sunny_marigold",
+    "bayou_blues:potted_shady_marigold",
+    "bayou_blues:potted_chicory",
+    "bayou_blues:potted_amaranthus",
+    "bayou_blues:potted_nemophila",
+    "bayou_blues:potted_purple_african_daisy",
+    "bayou_blues:potted_yellow_african_daisy",
+    "bayou_blues:potted_pink_daisy",
+    "bayou_blues:potted_purple_daisy",
+    "bayou_blues:potted_magenta_daisy",
+    "bayou_blues:potted_yellow_daisy",
+    "bayou_blues:potted_orange_daisy",
+    "bayou_blues:potted_red_daisy",
+    "bayou_blues:potted_blue_daisy",
+    "bayou_blues:potted_blue_jacaranda_sapling",
+    "bayou_blues:potted_begonia",
+    "bayou_blues:potted_carnation",
+    "bayou_blues:potted_chrysanthemum",
+    "bayou_blues:potted_dianthus",
+    "bayou_blues:potted_heather",
+    "bayou_blues:potted_myosotis",
+    "bayou_blues:potted_fiddleneck",
+    "bayou_blues:potted_small_marigold"
   ]
 }

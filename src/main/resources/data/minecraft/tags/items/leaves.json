@@ -1,6 +1,16 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:cypress_leaves"
+    "bayou_blues:cypress_leaves",
+    "bayou_blues:jacaranda_leaves",
+    "bayou_blues:budding_jacaranda_leaves",
+    "bayou_blues:flowering_jacaranda_leaves",
+    "bayou_blues:redbud_leaves",
+    "bayou_blues:budding_redbud_leaves",
+    "bayou_blues:flowering_redbud_leaves",
+    "bayou_blues:blue_jacaranda_leaves",
+    "bayou_blues:budding_blue_jacaranda_leaves",
+    "bayou_blues:flowering_blue_jacaranda_leaves",
+    "bayou_blues:thunbergia_jungle_leaves"
   ]
 }

@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:cypress_button"
+    "bayou_blues:cypress_button",
+    "bayou_blues:jacaranda_button",
+    "bayou_blues:redbud_button"
   ]
 }

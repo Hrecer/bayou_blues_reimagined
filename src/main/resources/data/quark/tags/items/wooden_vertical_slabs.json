@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:cypress_vertical_slab"
+    "bayou_blues:cypress_vertical_slab",
+    "bayou_blues:jacaranda_vertical_slab",
+    "bayou_blues:redbud_vertical_slab"
   ]
 }

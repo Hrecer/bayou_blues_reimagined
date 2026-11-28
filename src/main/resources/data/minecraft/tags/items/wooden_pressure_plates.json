@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:cypress_pressure_plate"
+    "bayou_blues:cypress_pressure_plate",
+    "bayou_blues:jacaranda_pressure_plate",
+    "bayou_blues:redbud_pressure_plate"
   ]
 }
