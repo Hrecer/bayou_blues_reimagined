@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:jungle"
+  ],
+  "features": [
+    "bayou_blues:thunbergia_jungle"
+  ],
+  "step": "vegetal_decoration"
+}

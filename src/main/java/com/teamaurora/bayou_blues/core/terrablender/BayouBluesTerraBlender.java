@@ -9,9 +9,15 @@ public class BayouBluesTerraBlender {
     
     public static void register() {
         int bayouWeight = BayouBluesConfig.COMMON.bayouWeight.get();
+        int abundanceWeight = BayouBluesConfig.COMMON.abundanceWeight.get();
 
         if (bayouWeight > 0) {
             Regions.register(new BayouBluesRegion("bayou_blues", bayouWeight));
+        }
+
+        // ── 花田（原 Abundance，已并入）──────────────────────────────────
+        if (abundanceWeight > 0) {
+            Regions.register(new FlowerRegion(abundanceWeight));
         }
 
         // ── Better Badlands 移植 ────────────────────────────────────────────────────────────

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:lavender"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:lavender_basket",
+    "count": 1
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "type": "minecraft:random_patch",
+  "config": {
+    "feature": {
+      "feature": {
+        "type": "minecraft:simple_block",
+        "config": {
+          "to_place": {
+            "type": "minecraft:weighted_state_provider",
+            "entries": [
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:begonia"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:carnation"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:chrysanthemum"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:dianthus"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:fiddleneck"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:heather"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:myosotis"
+                }
+              },
+              {
+                "weight": 1,
+                "data": {
+                  "Name": "bayou_blues:small_marigold"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "placement": [
+        {
+          "type": "minecraft:block_predicate_filter",
+          "predicate": {
+            "type": "minecraft:matching_blocks",
+            "blocks": "minecraft:air"
+          }
+        }
+      ]
+    },
+    "tries": 64,
+    "xz_spread": 7,
+    "y_spread": 3
+  }
+}

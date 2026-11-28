@@ -5,6 +5,8 @@ import com.teamaurora.bayou_blues.core.forge.ConfigCondition;
 import com.teamaurora.bayou_blues.core.forge.CopyFeaturesBiomeModifier;
 import com.teamaurora.bayou_blues.core.other.BayouBluesCompat;
 import com.teamaurora.bayou_blues.core.other.CypressBoatDispenseBehavior;
+import com.teamaurora.bayou_blues.core.other.FlowerBoatDispenseBehavior;
+import com.teamaurora.bayou_blues.core.other.FlowerCompat;
 import com.teamaurora.bayou_blues.core.registry.*;
 import com.teamaurora.bayou_blues.core.terrablender.BayouBluesTerraBlender;
 import net.minecraft.resources.ResourceLocation;
@@ -56,26 +58,49 @@ public class BayouBlues {
         CopyFeaturesBiomeModifier.SERIALIZERS.register(modEventBus);
 
         // ── 花田（原 Abundance，已并入）──────────────────────────────────
-        // M3 打开：这些注册器要等对应的 Flower* 类迁入后才存在。
-        // FlowerBlocks.registerAll();
-        // FlowerBlocks.BLOCKS.register(modEventBus);
-        // FlowerBlocks.ITEMS.register(modEventBus);
-        // FlowerItems.ITEMS.register(modEventBus);
-        // FlowerBlockEntities.BLOCK_ENTITIES.register(modEventBus);
-        // FlowerEntities.ENTITIES.register(modEventBus);
-        // FlowerEffects.EFFECTS.register(modEventBus);
-        // FlowerEffects.POTIONS.register(modEventBus);
-        // FlowerSoundEvents.SOUND_EVENTS.register(modEventBus);
-        // FlowerFeatures.FEATURES.register(modEventBus);
-        // FlowerFeatures.TREE_DECORATOR_TYPES.register(modEventBus);
-        // FlowerTabs.TABS.register(modEventBus);
+        FlowerBlocks.registerAll();
+        FlowerBlocks.BLOCKS.register(modEventBus);
+        FlowerBlocks.ITEMS.register(modEventBus);
+        FlowerItems.ITEMS.register(modEventBus);
+        FlowerBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        FlowerEntities.ENTITIES.register(modEventBus);
+        FlowerEffects.EFFECTS.register(modEventBus);
+        FlowerEffects.POTIONS.register(modEventBus);
+        FlowerSoundEvents.SOUND_EVENTS.register(modEventBus);
+        FlowerFeatures.FEATURES.register(modEventBus);
+        FlowerFeatures.TREE_DECORATOR_TYPES.register(modEventBus);
+        FlowerTabs.TABS.register(modEventBus);
 
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BayouBluesConfig.COMMON_SPEC);
         modEventBus.addListener(this::commonSetup);
+        modEventBus.addListener(this::onEntityAttributes);
+        modEventBus.addListener(this::onSpawnPlacements);
 
         LOGGER.info("Bayou Blues initialized");
+    }
+
+    /** 注册实体属性（尖啸者：10 HP / 跟随 20 / 速度 0.25）。 */
+    private void onEntityAttributes(net.minecraftforge.event.entity.EntityAttributeCreationEvent event) {
+        event.put(FlowerEntities.SCREECHER.get(),
+                com.teamaurora.bayou_blues.common.entity.living.Screecher.createScreecherAttributes().build());
+    }
+
+    /**
+     * 注册刷怪规则：尖啸者贴地生成、亮度≤0（同原版怪物）。
+     * 注意：Screecher extends PathfinderMob（非 Monster），不能用 {@code Monster.checkMonsterSpawnRules}，
+     * 故内联等价判定：难度≠和平 && 够黑 && checkMobSpawnRules。
+     */
+    private void onSpawnPlacements(net.minecraftforge.event.entity.SpawnPlacementRegisterEvent event) {
+        event.register(FlowerEntities.SCREECHER.get(),
+                net.minecraft.world.entity.SpawnPlacements.Type.ON_GROUND,
+                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                (type, level, spawnType, pos, random) ->
+                        level.getDifficulty() != net.minecraft.world.Difficulty.PEACEFUL
+                                && net.minecraft.world.entity.monster.Monster.isDarkEnoughToSpawn(level, pos, random)
+                                && net.minecraft.world.entity.Mob.checkMobSpawnRules(type, level, spawnType, pos, random),
+                net.minecraftforge.event.entity.SpawnPlacementRegisterEvent.Operation.REPLACE);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -88,6 +113,14 @@ public class BayouBlues {
             DispenserBlock.registerBehavior(BayouBluesItems.CYPRESS_BOAT.get(), new CypressBoatDispenseBehavior());
             BayouBluesTerraBlender.register();
             registerSignBlockEntities();
+
+            // ── 花田（原 Abundance，已并入）──────────────────────────────
+            FlowerBlocks.registerFlowerPots();
+            FlowerCompat.registerCompostables();
+            FlowerCompat.registerFlammables();
+            FlowerEffects.registerBrewingRecipes();
+            DispenserBlock.registerBehavior(FlowerItems.JACARANDA_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.JACARANDA_BOAT.get()));
+            DispenserBlock.registerBehavior(FlowerItems.REDBUD_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.REDBUD_BOAT.get()));
         });
     }
 

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["###", "###", " x "], "key": {"#": {"item": "bayou_blues:redbud_planks"}, "x": {"item": "minecraft:stick"}}, "result": {"item": "bayou_blues:redbud_sign", "count": 3}}

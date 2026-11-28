@@ -12,11 +12,33 @@
                 "biome": "bayou_blues:bayou"
               }
             }
+          },
+          "bayou_blues:lavender_fields": {
+            "trigger": "minecraft:location",
+            "conditions": {
+              "location": {
+                "biome": "bayou_blues:lavender_fields"
+              }
+            }
+          },
+          "bayou_blues:lavender_forest": {
+            "trigger": "minecraft:location",
+            "conditions": {
+              "location": {
+                "biome": "bayou_blues:lavender_forest"
+              }
+            }
           }
         },
         "requirements": [
           [
             "bayou_blues:bayou"
+          ],
+          [
+            "bayou_blues:lavender_fields"
+          ],
+          [
+            "bayou_blues:lavender_forest"
           ]
         ],
         "should_replace_requirements": false

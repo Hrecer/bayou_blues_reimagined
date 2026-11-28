@@ -1,0 +1,14 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "bayou_blues:block/nemophila"
+      }
+    },
+    {
+      "apply": {
+        "model": "bayou_blues:block/nemophila2"
+      }
+    }
+  ]
+}

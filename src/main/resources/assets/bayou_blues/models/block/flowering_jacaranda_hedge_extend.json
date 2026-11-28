@@ -1,0 +1,6 @@
+{
+  "parent": "quark:block/hedge_extend",
+  "textures": {
+    "leaf": "bayou_blues:block/flowering_jacaranda_leaves_1"
+  }
+}

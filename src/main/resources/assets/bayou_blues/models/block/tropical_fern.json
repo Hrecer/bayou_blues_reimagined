@@ -1,0 +1,6 @@
+{
+  "parent": "block/tinted_cross",
+  "textures": {
+    "cross": "bayou_blues:block/tropical_fern"
+  }
+}

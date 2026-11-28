@@ -1,0 +1,8 @@
+{
+  "parent": "bayou_blues:block/hedge_post_overlay",
+  "textures": {
+    "log": "bayou_blues:block/redbud_log",
+    "leaf": "bayou_blues:block/flowering_redbud_leaves",
+    "overlay": "bayou_blues:block/flowering_redbud_leaves_overlay"
+  }
+}

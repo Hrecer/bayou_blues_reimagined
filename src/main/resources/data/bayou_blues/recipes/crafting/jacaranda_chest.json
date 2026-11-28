@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "jacaranda_chest",
+  "pattern": [
+    "###",
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:jacaranda_planks"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:jacaranda_chest",
+    "count": 1
+  }
+}

@@ -1,10 +1,11 @@
 package com.teamaurora.bayou_blues.core.registry;
 
-import com.teamaurora.bayou_blues.common.block.BBChestBlock;
-import com.teamaurora.bayou_blues.common.block.BBTrappedChestBlock;
+import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
+import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
 import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.block.thatch.ThatchVerticalSlabBlock;
-import com.teamaurora.bayou_blues.common.item.BBChestItem;
+import com.teamaurora.bayou_blues.common.blockentity.CypressChestBlockEntity;
+import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -41,13 +42,13 @@ public class BayouBluesBlocksQuark {
         BayouBluesBlocks.CYPRESS_HEDGE = createQuarkFuelBlock("cypress_hedge", () -> new HedgeBlock("cypress_hedge", null, BayouBluesBlocks.CYPRESS_LEAVES.get(), BayouBluesBlocks.CYPRESS_LEAVES.get()), 300);
         BayouBluesBlocks.GOOSEBERRY_SACK = createBlock("gooseberry_sack", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.WOOL)));
         BayouBluesBlocks.ALGAE_THATCH_VERTICAL_SLAB = createQuarkBlock("algae_thatch_vertical_slab", () -> new ThatchVerticalSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.GRASS).noOcclusion()));
-        BayouBluesBlocks.CYPRESS_CHEST = createChestBlock("cypress_chest", () -> new BBChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
-        BayouBluesBlocks.CYPRESS_TRAPPED_CHEST = createChestBlock("cypress_trapped_chest", () -> new BBTrappedChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get());
+        BayouBluesBlocks.CYPRESS_CHEST = createChestBlock("cypress_chest", () -> new FlowerChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), CypressChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
+        BayouBluesBlocks.CYPRESS_TRAPPED_CHEST = createChestBlock("cypress_trapped_chest", () -> new FlowerTrappedChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), CypressChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
     }
 
     private static RegistryObject<Block> createChestBlock(String name, Supplier<Block> supplier, Supplier<BlockEntityType<?>> tileSupplier) {
         RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BBChestItem(block.get(), new Item.Properties(), tileSupplier));
+        BayouBluesBlocks.ITEMS.register(name, () -> new FlowerChestItem(block.get(), new Item.Properties(), tileSupplier));
         return block;
     }
 

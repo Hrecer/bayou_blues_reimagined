@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": {
+      "feature": "bayou_blues:flowering_jacaranda_bees_0002",
+      "placement": []
+    },
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": {
+          "feature": "bayou_blues:jacaranda_bees_0002",
+          "placement": []
+        }
+      }
+    ]
+  }
+}

@@ -19,7 +19,7 @@ public class FlowerTrappedChestBlock extends VariantTrappedChestBlock {
     private final BiFunction<BlockPos, BlockState, BlockEntity> beFactory;
 
     public FlowerTrappedChestBlock(String type, Supplier<BlockEntityType<? extends ChestBlockEntity>> beType,
-                                   BiFunction<BlockPos, BlockState, BlockEntity> beFactory, Properties props) {
+                                      BiFunction<BlockPos, BlockState, BlockEntity> beFactory, Properties props) {
         super(type, (ZetaModule) null, beType, props);
         this.beFactory = beFactory;
     }

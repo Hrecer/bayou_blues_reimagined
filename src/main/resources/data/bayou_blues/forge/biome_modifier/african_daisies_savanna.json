@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:savanna",
+    "minecraft:savanna_plateau",
+    "minecraft:windswept_savanna"
+  ],
+  "features": [
+    "bayou_blues:yellow_african_daisy",
+    "bayou_blues:purple_african_daisy"
+  ],
+  "step": "vegetal_decoration"
+}

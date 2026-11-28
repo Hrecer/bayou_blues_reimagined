@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.function.BiFunction;
 
 /**
- * 蜂箱方块：覆写 newBlockEntity 绑定自己的 BE 类型（BE 构造以 {@link BiFunction} 注入）。
+ * 蜂箱方块：覆写 newBlockEntity 绑定自己的 BE 类型。
  */
 public class FlowerBeehiveBlock extends BeehiveBlock {
 

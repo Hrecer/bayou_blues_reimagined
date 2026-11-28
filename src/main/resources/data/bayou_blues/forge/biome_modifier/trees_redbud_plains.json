@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:plains"
+  ],
+  "features": [
+    "bayou_blues:trees_redbud_sparser"
+  ],
+  "step": "vegetal_decoration"
+}

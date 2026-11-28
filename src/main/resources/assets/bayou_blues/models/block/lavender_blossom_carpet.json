@@ -1,0 +1,6 @@
+{
+  "parent": "bayou_blues:block/leaf_carpet",
+  "textures": {
+    "all": "bayou_blues:block/lavender_blossom_carpet"
+  }
+}

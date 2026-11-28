@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_bottom_right_open",
+  "textures": {
+    "bottom": "bayou_blues:block/jacaranda_door_bottom",
+    "top": "bayou_blues:block/jacaranda_door_top"
+  }
+}

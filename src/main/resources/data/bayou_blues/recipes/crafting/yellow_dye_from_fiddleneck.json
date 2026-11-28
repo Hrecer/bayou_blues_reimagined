@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "bayou_blues:fiddleneck"
+    }
+  ],
+  "result": {
+    "item": "minecraft:yellow_dye"
+  }
+}

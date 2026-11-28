@@ -48,7 +48,6 @@ public class ClientRegister {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(BayouBluesEntities.CYPRESS_BOAT.get(), CypressBoatRenderer::new);
         BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
     }
 
     @SubscribeEvent
