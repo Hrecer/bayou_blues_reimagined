@@ -11,6 +11,7 @@ public class BayouBluesConfig {
         public final ForgeConfigSpec.ConfigValue<Integer> lilyBonemealBehavior;
         public final ForgeConfigSpec.ConfigValue<Boolean> doLiliesSpawn;
         public final ForgeConfigSpec.ConfigValue<Integer> bayouWeight;
+        public final ForgeConfigSpec.ConfigValue<Integer> abundanceWeight;
         public final ForgeConfigSpec.ConfigValue<Boolean> doSmallDarkOaksSpawn;
         
         Common(ForgeConfigSpec.Builder builder) {
@@ -44,6 +45,13 @@ public class BayouBluesConfig {
             // 吐出的气候参数点覆盖范围（本模组只替换红树林沼泽等少数几格）。
             // 所以 10 的真实含义是「约一半区域分给本 Region」，而不是「bayou 与原版群系等频」。
             this.bayouWeight = builder.define("bayou_weight", 10);
+
+            // Abundance（花田）Region 的权重。原独立模组的 biome_weight，合并后改名以便与
+            // bayou_weight 区分（旧配置文件的 biome_weight 键将失效，改此项后重启生效）。
+            this.abundanceWeight = builder.comment(
+                "Abundance (flower fields) Region weight. Same dilution rule as bayou_weight: "
+                + "share = weight / (weight + 10 + other regions).")
+                .define("abundance_weight", 2);
             
             builder.pop();
             builder.pop();

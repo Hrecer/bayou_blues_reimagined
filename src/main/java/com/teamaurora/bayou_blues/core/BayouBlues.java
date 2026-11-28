@@ -36,6 +36,8 @@ public class BayouBlues {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         IEventBus forgeEventBus = MinecraftForge.EVENT_BUS;
 
+        software.bernie.geckolib.GeckoLib.initialize();
+
         BayouBluesBlocks.BLOCKS.register(modEventBus);
         BayouBluesBlocks.ITEMS.register(modEventBus);
         BayouBluesItems.ITEMS.register(modEventBus);
@@ -52,6 +54,22 @@ public class BayouBlues {
         BayouBluesBiomes.BIOMES.register(modEventBus);
         ConditionalBiomeModifier.SERIALIZERS.register(modEventBus);
         CopyFeaturesBiomeModifier.SERIALIZERS.register(modEventBus);
+
+        // ── 花田（原 Abundance，已并入）──────────────────────────────────
+        // M3 打开：这些注册器要等对应的 Flower* 类迁入后才存在。
+        // FlowerBlocks.registerAll();
+        // FlowerBlocks.BLOCKS.register(modEventBus);
+        // FlowerBlocks.ITEMS.register(modEventBus);
+        // FlowerItems.ITEMS.register(modEventBus);
+        // FlowerBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        // FlowerEntities.ENTITIES.register(modEventBus);
+        // FlowerEffects.EFFECTS.register(modEventBus);
+        // FlowerEffects.POTIONS.register(modEventBus);
+        // FlowerSoundEvents.SOUND_EVENTS.register(modEventBus);
+        // FlowerFeatures.FEATURES.register(modEventBus);
+        // FlowerFeatures.TREE_DECORATOR_TYPES.register(modEventBus);
+        // FlowerTabs.TABS.register(modEventBus);
+
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BayouBluesConfig.COMMON_SPEC);
@@ -77,21 +95,34 @@ public class BayouBlues {
         try {
             BlockEntityType<?> signType = ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(new ResourceLocation("minecraft", "sign"));
             if (signType != null) {
+                Set<Block> toAdd = new HashSet<>();
+                for (Block block : ForgeRegistries.BLOCKS.getValues()) {
+                    ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
+                    if (id == null || !id.getNamespace().equals(MOD_ID)) {
+                        continue;
+                    }
+                    String path = id.getPath();
+                    if (path.endsWith("_sign") || path.endsWith("_wall_sign")) {
+                        toAdd.add(block);
+                    }
+                }
+                if (toAdd.isEmpty()) {
+                    return;
+                }
                 for (Field f : BlockEntityType.class.getDeclaredFields()) {
                     if (Set.class.isAssignableFrom(f.getType())) {
                         f.setAccessible(true);
                         @SuppressWarnings("unchecked")
                         Set<Block> oldSet = (Set<Block>) f.get(signType);
                         Set<Block> newSet = new HashSet<>(oldSet);
-                        newSet.add(BayouBluesBlocks.CYPRESS_SIGN.get());
-                        newSet.add(BayouBluesBlocks.CYPRESS_WALL_SIGN.get());
+                        newSet.addAll(toAdd);
                         f.set(signType, newSet);
                         break;
                     }
                 }
             }
         } catch (Throwable t) {
-            LOGGER.error("Failed to register cypress signs to BlockEntityType.SIGN", t);
+            LOGGER.error("Failed to register mod signs to BlockEntityType.SIGN", t);
         }
     }
 

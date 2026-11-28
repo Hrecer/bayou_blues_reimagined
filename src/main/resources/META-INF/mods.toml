@@ -50,6 +50,14 @@ versionRange = "[1.2,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Abundance 的 Screecher 生物使用 GeckoLib 骨骼动画（强制依赖）
+[[dependencies.bayou_blues]]
+modId = "geckolib"
+mandatory = true
+versionRange = "[4.4,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # Optional dependencies
 [[dependencies.bayou_blues]]
 modId = "buzzier_bees"

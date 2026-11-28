@@ -230,6 +230,11 @@ dependencies {
     // recipes and the cookie's food properties integrate with it.
     implementation fg.deobf("maven.modrinth:farmers-delight:1.20.1-1.3.4")
 
+    // GeckoLib for Screecher skeletal animation (mandatory: the entity requires it).
+    // 必须用 Modrinth 的 version ID（l8N3pwg6 = 4.8.6 forge），不能用版本号：按版本号查询
+    // 会命中同一版本号下的 Fabric 构建（jar 内只有 fabric.mod.json，Forge 不识别）。
+    implementation fg.deobf("maven.modrinth:geckolib:l8N3pwg6")
+
     // Mod compatibility - compile only, not included in final jar.
     // Quark 由下面的 implementation（QuarkFixed）提供编译类路径，此处不再重复声明。
     compileOnly fg.deobf("maven.modrinth:environmental:4.1.2")
@@ -260,6 +265,15 @@ tasks.named('processResources', ProcessResources).configure {
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
     }
+
+    // dev 环境（目录型 mod）没有 jar manifest，Mixin 框架从 container 的 MixinConfigs
+    // attribute 读配置；这里把 manifest 写进 processResources 输出目录，使 dev 下也能注册 mixin。
+    // 生产 jar 由下方 jar 任务的 manifest 提供同一属性。
+    doLast {
+        def mf = file("$destinationDir/META-INF/MANIFEST.MF")
+        mf.parentFile.mkdirs()
+        mf.text = "Manifest-Version: 1.0\nMixinConfigs: ${mod_id}.mixins.json\n"
+    }
 }
 
 tasks.named('jar', Jar).configure {
@@ -271,7 +285,9 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                // Forge 1.20.1 从 MANIFEST 的 MixinConfigs 属性读取 mixin 配置（非 mods.toml）。
+                'MixinConfigs'            : "${mod_id}.mixins.json"
         ])
     }
     finalizedBy 'reobfJar'
@@ -292,4 +308,16 @@ publishing {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    // Mixin 注解处理器：ForgeGradle 用 FG3 混淆服务，需提供 mojmap→srg 的 tsrg 映射，
+    // AP 才能把 @Inject 的 Mojmap 方法名映射回 SRG 并写入 refmap。
+    // createMcpToSrg/output.tsrg 是编译前生成的任务产物，用 dependsOn 保证先于编译。
+    def mcpToSrg = file("$buildDir/createMcpToSrg/output.tsrg")
+    options.compilerArgs += [
+            '-AoutRefMapFile=' + file("$buildDir/classes/java/main/${mod_id}.refmap.json").absolutePath,
+            '-AmappingTypes=tsrg',
+            '-AreobfTsrgFile=' + mcpToSrg.absolutePath
+    ]
+    if (name == 'compileJava') {
+        dependsOn 'createMcpToSrg'
+    }
 }
