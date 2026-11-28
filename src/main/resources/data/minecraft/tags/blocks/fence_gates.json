@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:cypress_fence_gate"
+    "bayou_blues:cypress_fence_gate",
+    "bayou_blues:jacaranda_fence_gate",
+    "bayou_blues:redbud_fence_gate"
   ]
 }

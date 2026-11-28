@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "bayou_blues:algae_thatch_vertical_slab",
-    "bayou_blues:kindling_vertical_slab"
+    "bayou_blues:kindling_vertical_slab",
+    "bayou_blues:jacaranda_vertical_slab",
+    "bayou_blues:redbud_vertical_slab"
   ]
 }

@@ -4,6 +4,14 @@
     {
       "id": "bayou_blues:cypress_beehive",
       "required": false
+    },
+    {
+      "id": "bayou_blues:jacaranda_beehive",
+      "required": false
+    },
+    {
+      "id": "bayou_blues:redbud_beehive",
+      "required": false
     }
   ]
 }
