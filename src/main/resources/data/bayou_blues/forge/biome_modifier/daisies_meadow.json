@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:meadow"
+  ],
+  "features": [
+    "bayou_blues:daisies"
+  ],
+  "step": "vegetal_decoration"
+}

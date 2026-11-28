@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.common.blockentity;
 
+import com.teamaurora.bayou_blues.core.registry.FlowerBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;

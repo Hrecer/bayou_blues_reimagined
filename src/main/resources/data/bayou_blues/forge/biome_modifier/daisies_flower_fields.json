@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "bayou_blues:lavender_fields",
+    "bayou_blues:lavender_forest",
+    "bayou_blues:nemophila_fields"
+  ],
+  "features": [
+    "bayou_blues:daisies"
+  ],
+  "step": "vegetal_decoration"
+}

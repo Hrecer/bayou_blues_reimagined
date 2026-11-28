@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:birch_forest",
+    "minecraft:dark_forest"
+  ],
+  "features": [
+    "bayou_blues:new_flowers"
+  ],
+  "step": "vegetal_decoration"
+}

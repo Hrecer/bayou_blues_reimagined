@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:sunflower_seeds"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:sunflower_seed_sack",
+    "count": 1
+  }
+}

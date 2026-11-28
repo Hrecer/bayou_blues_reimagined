@@ -1,0 +1,20 @@
+{
+  "description": {
+    "translate": "entity.bayou_blues.slabfish.type.nemophila_fields"
+  },
+  "texture": "bayou_blues:type/nemophila_fields",
+  "priority": 1,
+  "conditions": [
+    {
+      "type": "environmental:event",
+      "events": [
+        "spawn",
+        "breed"
+      ]
+    },
+    {
+      "type": "environmental:in_biome",
+      "biomes": "bayou_blues:nemophila_fields"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:windswept_forest"
+  ],
+  "features": [
+    "bayou_blues:chicory",
+    "bayou_blues:nemophila"
+  ],
+  "step": "vegetal_decoration"
+}

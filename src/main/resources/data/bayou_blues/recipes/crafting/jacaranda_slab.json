@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "group": "wooden_slab", "pattern": ["###"], "key": {"#": {"item": "bayou_blues:jacaranda_planks"}}, "result": {"item": "bayou_blues:jacaranda_slab", "count": 6}}

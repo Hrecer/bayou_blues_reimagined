@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:plains"
+  ],
+  "features": [
+    "bayou_blues:marigold"
+  ],
+  "step": "vegetal_decoration"
+}

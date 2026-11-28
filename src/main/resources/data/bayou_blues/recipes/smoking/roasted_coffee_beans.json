@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:smoking",
+  "category": "food",
+  "ingredient": { "item": "bayou_blues:coffee_beans" },
+  "result": "bayou_blues:roasted_coffee_beans",
+  "experience": 0.35,
+  "cookingtime": 100
+}

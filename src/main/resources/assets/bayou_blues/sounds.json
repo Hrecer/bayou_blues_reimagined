@@ -1,0 +1,22 @@
+{
+  "screecher_hurt": {
+    "subtitle": "sound_event.bayou_blues.entity.screecher.hurt",
+    "sounds": [
+      "bayou_blues:entity/screecher/hurt1",
+      "bayou_blues:entity/screecher/hurt2"
+    ]
+  },
+  "screecher_screech": {
+    "subtitle": "sound_event.bayou_blues.entity.screecher.screech",
+    "sounds": [
+      "bayou_blues:entity/screecher/screech1",
+      "bayou_blues:entity/screecher/screech2"
+    ]
+  },
+  "screecher_death": {
+    "subtitle": "sound_event.bayou_blues.entity.screecher.death",
+    "sounds": [
+      "bayou_blues:entity/screecher/death"
+    ]
+  }
+}

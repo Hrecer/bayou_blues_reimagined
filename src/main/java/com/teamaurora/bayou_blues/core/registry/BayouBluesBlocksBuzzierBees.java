@@ -1,6 +1,7 @@
 package com.teamaurora.bayou_blues.core.registry;
 
-import com.teamaurora.bayou_blues.common.block.BBBeehiveBlock;
+import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
+import com.teamaurora.bayou_blues.common.blockentity.CypressBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -23,7 +24,7 @@ public class BayouBluesBlocksBuzzierBees {
         BayouBlues.LOGGER.info("Registering Buzzier Bees compatibility blocks");
 
         CYPRESS_BEEHIVE = createCompatBlock("cypress_beehive",
-                () -> new BBBeehiveBlock(BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
+                () -> new FlowerBeehiveBlock(CypressBeehiveBlockEntity::new, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
         BayouBluesBlockEntities.registerCypressBeehive();
     }
 

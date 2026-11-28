@@ -1,0 +1,6 @@
+{
+  "parent": "bayou_blues:block/post",
+  "textures": {
+    "texture": "bayou_blues:block/stripped_jacaranda_log"
+  }
+}

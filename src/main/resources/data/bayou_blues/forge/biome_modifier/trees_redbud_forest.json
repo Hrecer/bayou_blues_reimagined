@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:forest",
+    "minecraft:windswept_forest"
+  ],
+  "features": [
+    "bayou_blues:trees_redbud_sparse"
+  ],
+  "step": "vegetal_decoration"
+}

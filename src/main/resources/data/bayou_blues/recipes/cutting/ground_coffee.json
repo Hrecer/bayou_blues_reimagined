@@ -1,0 +1,14 @@
+{
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    { "item": "bayou_blues:roasted_coffee_beans" }
+  ],
+  "tool": [
+    { "type": "farmersdelight:tool_action", "action": "knife_dig" },
+    { "tag": "forge:tools/knives" }
+  ],
+  "result": [
+    { "item": "bayou_blues:ground_coffee" }
+  ],
+  "sound": "minecraft:block.stone_hit"
+}

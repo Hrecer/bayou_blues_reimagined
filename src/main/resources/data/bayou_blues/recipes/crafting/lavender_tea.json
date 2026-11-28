@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "minecraft:leaves"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "bayou_blues:lavender"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:lavender_tea"
+  }
+}

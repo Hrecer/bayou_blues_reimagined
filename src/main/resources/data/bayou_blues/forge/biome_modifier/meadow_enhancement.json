@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:meadow"
+  ],
+  "features": [
+    "bayou_blues:trees_blue_jacaranda_meadow",
+    "bayou_blues:meadow_extra_flowers",
+    "bayou_blues:nemophila_meadow"
+  ],
+  "step": "vegetal_decoration"
+}

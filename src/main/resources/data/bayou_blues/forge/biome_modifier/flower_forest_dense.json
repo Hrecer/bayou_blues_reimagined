@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:flower_forest"
+  ],
+  "features": [
+    "bayou_blues:nemophila_not_quite_as_dense",
+    "bayou_blues:chicory_dense"
+  ],
+  "step": "vegetal_decoration"
+}

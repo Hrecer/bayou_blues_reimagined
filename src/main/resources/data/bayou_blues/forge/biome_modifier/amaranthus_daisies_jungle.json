@@ -1,0 +1,14 @@
+{
+  "type": "forge:add_features",
+  "biomes": [
+    "minecraft:jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:bamboo_jungle"
+  ],
+  "features": [
+    "bayou_blues:amaranthus",
+    "bayou_blues:yellow_african_daisy_sparse",
+    "bayou_blues:purple_african_daisy_sparse"
+  ],
+  "step": "vegetal_decoration"
+}

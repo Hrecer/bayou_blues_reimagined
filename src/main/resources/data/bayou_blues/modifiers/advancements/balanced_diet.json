@@ -52,6 +52,30 @@
                 "item": "bayou_blues:gooseberry_jam_cookie"
               }
             }
+          },
+          "bayou_blues:lavender_salad": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+              "item": {
+                "item": "bayou_blues:lavender_salad"
+              }
+            }
+          },
+          "bayou_blues:lavender_tea": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+              "item": {
+                "item": "bayou_blues:lavender_tea"
+              }
+            }
+          },
+          "bayou_blues:sunflower_seeds": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+              "item": {
+                "item": "bayou_blues:sunflower_seeds"
+              }
+            }
           }
         },
         "requirements": [
@@ -72,6 +96,15 @@
           ],
           [
             "bayou_blues:gooseberry_jam_cookie"
+          ],
+          [
+            "bayou_blues:lavender_salad"
+          ],
+          [
+            "bayou_blues:lavender_tea"
+          ],
+          [
+            "bayou_blues:sunflower_seeds"
           ]
         ],
         "should_replace_requirements": false

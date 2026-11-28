@@ -1,0 +1,29 @@
+{
+  "description": {
+    "translate": "entity.bayou_blues.slabfish.type.lavender_fields"
+  },
+  "texture": "bayou_blues:type/lavender_fields",
+  "priority": 1,
+  "conditions": [
+    {
+      "type": "environmental:event",
+      "events": [
+        "spawn",
+        "breed"
+      ]
+    },
+    {
+      "type": "environmental:or",
+      "conditions": [
+        {
+          "type": "environmental:in_biome",
+          "biomes": "bayou_blues:lavender_fields"
+        },
+        {
+          "type": "environmental:in_biome",
+          "biomes": "bayou_blues:lavender_forest"
+        }
+      ]
+    }
+  ]
+}
