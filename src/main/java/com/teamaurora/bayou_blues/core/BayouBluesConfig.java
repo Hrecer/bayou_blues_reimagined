@@ -3,6 +3,8 @@ package com.teamaurora.bayou_blues.core;
 import net.minecraftforge.common.ForgeConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
+import java.util.List;
+
 public class BayouBluesConfig {
     public static final ForgeConfigSpec COMMON_SPEC;
     public static final Common COMMON;
@@ -13,6 +15,8 @@ public class BayouBluesConfig {
         public final ForgeConfigSpec.ConfigValue<Integer> bayouWeight;
         public final ForgeConfigSpec.ConfigValue<Integer> abundanceWeight;
         public final ForgeConfigSpec.ConfigValue<Boolean> doSmallDarkOaksSpawn;
+        public final ForgeConfigSpec.ConfigValue<Boolean> whitelist;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> flowerBiomes;
         
         Common(ForgeConfigSpec.Builder builder) {
             builder.comment("Common configurations for Bayou Blues")
@@ -53,6 +57,23 @@ public class BayouBluesConfig {
                 + "share = weight / (weight + 10 + other regions).")
                 .define("abundance_weight", 2);
             
+            builder.pop();
+
+            // ── 开花橡树（原 Fruitful，已并入）─────────────────────────────────
+            builder.comment("Flowering oak tree biome selection (ported from Fruitful)").push("flowering_oaks");
+
+            this.whitelist = builder.comment(
+                "Whether flowerBiomes is a whitelist (true) or a blacklist (false).")
+                .define("whitelist", true);
+            this.flowerBiomes = builder.comment(
+                "Biomes flowering oak trees can spawn in (whitelist) or are excluded from (blacklist). "
+                + "flower_forest is always skipped by the config-driven modifier.")
+                .defineListAllowEmpty("flowerBiomes", List.of(
+                        "minecraft:forest",
+                        "minecraft:windswept_forest",
+                        "minecraft:flower_forest"
+                ), o -> o instanceof String);
+
             builder.pop();
             builder.pop();
         }
