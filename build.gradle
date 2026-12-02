@@ -251,6 +251,12 @@ dependencies {
     // Blueprint: Environmental / Buzzier Bees / Woodworks 的强制前置，仅 dev 运行时。
     runtimeOnly fg.deobf("maven.modrinth:blueprint:7.1.5")
 
+    // Dev-only 客户端工具：JEI（配方查看），不参与编译、不进生产 jar。
+    // JEI 用最新正式版 15.56.0.205（release）；15.75.x 系列尚为 beta 且引入 mezz_config 外部前置，不采用。
+    // 必须用 Forge 版版本 ID 锁定：按版本号拉取会命中同号 Fabric 构建（jar 内只有 fabric.mod.json，
+    // Forge 不识别，静默不入模组列表），与 GeckoLib 那条是同一类坑。
+    runtimeOnly fg.deobf("maven.modrinth:jei:9jqubC9n")
+
     // Quark is a mandatory dependency (mods.toml) - compile and runtime use the
     // patched jar built from the Modrinth-downloaded source (flatDir repo + fg.deobf).
     repositories.flatDir { dirs "${projectDir}/quark-fixed" }
