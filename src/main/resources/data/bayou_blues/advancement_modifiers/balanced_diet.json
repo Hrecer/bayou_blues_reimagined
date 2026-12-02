@@ -1,5 +1,5 @@
 {
-  "selector": "minecraft:husbandry/balanced_diet",
+  "advancement": "minecraft:husbandry/balanced_diet",
   "modifiers": [
     {
       "type": "criteria",
@@ -106,8 +106,7 @@
           [
             "bayou_blues:sunflower_seeds"
           ]
-        ],
-        "should_replace_requirements": false
+        ]
       }
     }
   ]

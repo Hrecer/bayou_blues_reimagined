@@ -1,25 +1,14 @@
 {
-  "selector": {
-    "type": "names",
-    "config": [
-      "environmental:husbandry/tame_all_slabfish"
-    ],
-    "conditions": [
-      {
-        "type": "forge:mod_loaded",
-        "modid": "environmental"
-      }
-    ]
-  },
+  "advancement": "environmental:husbandry/tame_all_slabfish",
+  "conditions": [
+    {
+      "type": "forge:mod_loaded",
+      "modid": "environmental"
+    }
+  ],
   "modifiers": [
     {
       "type": "criteria",
-      "conditions": [
-        {
-          "type": "forge:mod_loaded",
-          "modid": "environmental"
-        }
-      ],
       "config": {
         "criteria": {
           "bayou_blues:bayou": {
@@ -42,8 +31,7 @@
           [
             "bayou_blues:bayou"
           ]
-        ],
-        "should_replace_requirements": false
+        ]
       }
     }
   ]

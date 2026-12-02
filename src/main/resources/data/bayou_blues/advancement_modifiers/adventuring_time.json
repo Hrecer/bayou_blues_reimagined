@@ -1,5 +1,5 @@
 {
-  "selector": "minecraft:adventure/adventuring_time",
+  "advancement": "minecraft:adventure/adventuring_time",
   "modifiers": [
     {
       "type": "criteria",
@@ -40,8 +40,7 @@
           [
             "bayou_blues:lavender_forest"
           ]
-        ],
-        "should_replace_requirements": false
+        ]
       }
     }
   ]

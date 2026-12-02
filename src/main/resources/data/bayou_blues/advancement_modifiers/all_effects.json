@@ -1,5 +1,5 @@
 {
-  "selector": "minecraft:nether/all_effects",
+  "advancement": "minecraft:nether/all_effects",
   "modifiers": [
     {
       "type": "effects_changed",
