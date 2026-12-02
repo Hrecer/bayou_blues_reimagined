@@ -39,6 +39,14 @@
     "bayou_blues:blue_jacaranda_leaves",
     "bayou_blues:budding_blue_jacaranda_leaves",
     "bayou_blues:flowering_blue_jacaranda_leaves",
-    "bayou_blues:thunbergia_jungle_leaves"
+    "bayou_blues:thunbergia_jungle_leaves",
+    "bayou_blues:flowering_oak_leaves",
+    "bayou_blues:budding_oak_leaves",
+    "bayou_blues:blossoming_oak_leaves",
+    "bayou_blues:apple_oak_leaves",
+    "bayou_blues:flowering_oak_leaf_carpet",
+    "bayou_blues:budding_oak_leaf_carpet",
+    "bayou_blues:blossoming_oak_leaf_carpet",
+    "bayou_blues:apple_oak_leaf_carpet"
   ]
 }

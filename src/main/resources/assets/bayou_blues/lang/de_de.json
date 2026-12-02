@@ -40,5 +40,21 @@
   "item.minecraft.lingering_potion.effect.succumbing_long": "Verweiltrank des Unterliegens",
   "item.minecraft.tipped_arrow.effect.succumbing": "Pfeil des Unterliegens",
   "item.minecraft.tipped_arrow.effect.succumbing_strong": "Pfeil des Unterliegens",
-  "item.minecraft.tipped_arrow.effect.succumbing_long": "Pfeil des Unterliegens"
+  "item.minecraft.tipped_arrow.effect.succumbing_long": "Pfeil des Unterliegens",
+  "block.bayou_blues.apple_oak_leaves": "Apfeleichenlaub",
+  "block.bayou_blues.flowering_oak_leaves": "Blüteneichenlaub",
+  "block.bayou_blues.budding_oak_leaves": "Knospeneichenlaub",
+  "block.bayou_blues.blossoming_oak_leaves": "Blüheichenlaub",
+  "block.bayou_blues.apple_oak_leaf_carpet": "Apfeleichenlaubteppich",
+  "block.bayou_blues.flowering_oak_leaf_carpet": "Blüteneichenlaubteppich",
+  "block.bayou_blues.budding_oak_leaf_carpet": "Knospeneichenlaubteppich",
+  "block.bayou_blues.blossoming_oak_leaf_carpet": "Blüheichenlaubteppich",
+  "block.bayou_blues.apple_oak_hedge": "Apfeleichenhecke",
+  "block.bayou_blues.flowering_oak_hedge": "Blüteneichenhecke",
+  "block.bayou_blues.budding_oak_hedge": "Knospeneichenhecke",
+  "block.bayou_blues.blossoming_oak_hedge": "Blüheichenhecke",
+  "block.bayou_blues.flowering_oak_sapling": "Blüteneichensetzling",
+  "block.bayou_blues.potted_flowering_oak_sapling": "Eingetopfter Blüteneichensetzling",
+  "effect.bayou_blues.sustaining": "Erhaltend",
+  "item.bayou_blues.baked_apple": "Bratapfel"
 }

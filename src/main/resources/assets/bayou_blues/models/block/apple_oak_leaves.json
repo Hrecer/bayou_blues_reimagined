@@ -1,5 +1,5 @@
 {
-  "parent": "bayou_blues:block/leaves_overlay",
+  "parent": "bayou_blues:block/fruitful_leaves_overlay",
   "textures": {
     "leaves": "bayou_blues:block/apple_oak_leaves",
     "overlay": "bayou_blues:block/apple_oak_leaves_overlay"
