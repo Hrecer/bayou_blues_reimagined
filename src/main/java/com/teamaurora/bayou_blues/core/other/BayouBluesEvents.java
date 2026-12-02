@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.DoublePlantBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.BonemealEvent;
 import net.minecraftforge.event.village.VillagerTradesEvent;
@@ -38,6 +39,17 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = "bayou_blues")
 public class BayouBluesEvents {
+
+    @SubscribeEvent
+    public static void onAddReloadListeners(AddReloadListenerEvent event) {
+        // Parse data/<ns>/advancement_modifiers/*.json first...
+        event.addListener(new AdvancementModifiers());
+        // ...then patch the already-built advancements once vanilla has loaded them, so the
+        // patches apply on first world load (not only on /reload).
+        var resources = event.getServerResources();
+        event.addListener((net.minecraft.server.packs.resources.ResourceManagerReloadListener)
+                manager -> AdvancementModifiers.applyToLoaded(resources));
+    }
 
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
