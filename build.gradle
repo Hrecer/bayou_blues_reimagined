@@ -61,6 +61,13 @@ minecraft {
 
         gameTestServer {
             property 'forge.enabledGameTestNamespaces', mod_id
+            // 同 client/server：dev 下把 mod jar 的 SRG refmap 重映射到 Mojmap。缺这两行时，
+            // 依赖外部 jar refmap 的 mixin（如 dev-only Blueprint 的 GameTestServerMixin
+            // 注入 GameTestServer.initServer / m_7038_）在 GameTestServer 运行配置下找不到目标，
+            // 启动即 InvalidInjectionException。runServer（DedicatedServer）不触发，只有
+            // runGameTestServer 才暴露，故为独立缺口。
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', "${projectDir}/build/createSrgToMcp/output.srg"
         }
 
         data {
