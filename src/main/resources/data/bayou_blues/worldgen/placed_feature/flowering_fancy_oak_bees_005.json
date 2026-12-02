@@ -1,0 +1,17 @@
+{
+  "feature": "bayou_blues:flowering_fancy_oak_bees_005",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:would_survive",
+        "state": {
+          "Name": "bayou_blues:flowering_oak_sapling",
+          "Properties": {
+            "stage": "0"
+          }
+        }
+      }
+    }
+  ]
+}

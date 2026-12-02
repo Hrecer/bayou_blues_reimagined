@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "pattern": ["##"], "key": {"#": {"item": "bayou_blues:apple_oak_leaves"}}, "result": {"item": "bayou_blues:apple_oak_leaf_carpet", "count": 3}, "conditions": [{"type": "quark:flag", "flag": "leaf_carpet"}]}

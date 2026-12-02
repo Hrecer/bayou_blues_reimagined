@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "criteria": {
+    "falling_apple_hit_player": {
+      "conditions": {
+        "damage": {
+          "source_entity": {
+            "type": "bayou_blues:falling_apple"
+          }
+        }
+      },
+      "trigger": "minecraft:entity_hurt_player"
+    }
+  },
+  "display": {
+    "announce_to_chat": true,
+    "description": {
+      "translate": "advancements.husbandry.falling_apple_hit_player.description"
+    },
+    "frame": "task",
+    "hidden": true,
+    "icon": {
+      "item": "bayou_blues:baked_apple"
+    },
+    "show_toast": true,
+    "title": {
+      "translate": "advancements.husbandry.falling_apple_hit_player.title"
+    }
+  },
+  "requirements": [
+    [
+      "falling_apple_hit_player"
+    ]
+  ]
+}

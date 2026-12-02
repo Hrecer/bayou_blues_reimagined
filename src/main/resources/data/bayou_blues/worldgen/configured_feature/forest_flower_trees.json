@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "default": "bayou_blues:flowering_oak_bees_005",
+    "features": [
+      {
+        "chance": 0.2,
+        "feature": "minecraft:birch_bees_002"
+      },
+      {
+        "chance": 0.05,
+        "feature": "bayou_blues:flowering_fancy_oak_bees_005"
+      },
+      {
+        "chance": 0.053,
+        "feature": "minecraft:fancy_oak_bees_002"
+      },
+      {
+        "chance": 0.5,
+        "feature": "minecraft:oak_bees_002"
+      }
+    ]
+  }
+}

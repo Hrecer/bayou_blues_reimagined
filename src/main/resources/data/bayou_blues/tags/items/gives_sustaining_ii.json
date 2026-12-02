@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "bayou_blues:baked_apple",
+    {
+      "id": "farmersdelight:apple_cider",
+      "required": false
+    }
+  ]
+}

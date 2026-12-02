@@ -128,6 +128,9 @@ public class BayouBlues {
             FlowerEffects.registerBrewingRecipes();
             DispenserBlock.registerBehavior(FlowerItems.JACARANDA_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.JACARANDA_BOAT.get()));
             DispenserBlock.registerBehavior(FlowerItems.REDBUD_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.REDBUD_BOAT.get()));
+
+            // ── 开花橡树（原 Fruitful，已并入）──────────────────────────────
+            com.teamaurora.fruitful.core.other.FruitfulCompat.registerCompostables();
         });
     }
 

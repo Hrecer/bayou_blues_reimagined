@@ -1,0 +1,8 @@
+{
+  "parent": "bayou_blues:block/hedge_post_overlay",
+  "textures": {
+    "log": "minecraft:block/oak_log",
+    "leaf": "bayou_blues:block/apple_oak_leaves",
+    "overlay": "bayou_blues:block/apple_oak_leaves_overlay"
+  }
+}

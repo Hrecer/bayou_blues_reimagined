@@ -1,0 +1,7 @@
+{
+  "parent": "bayou_blues:block/hedge_extend_overlay",
+  "textures": {
+    "leaf": "bayou_blues:block/budding_oak_leaves",
+    "overlay": "bayou_blues:block/budding_oak_leaves_overlay"
+  }
+}
