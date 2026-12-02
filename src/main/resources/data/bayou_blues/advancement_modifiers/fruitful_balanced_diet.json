@@ -1,0 +1,27 @@
+{
+  "advancement": "minecraft:husbandry/balanced_diet",
+  "modifiers": [
+    {
+      "type": "criteria",
+      "config": {
+        "criteria": {
+          "bayou_blues:baked_apple": {
+            "trigger": "minecraft:consume_item",
+            "conditions": {
+              "item": {
+                "items": [
+                  "bayou_blues:baked_apple"
+                ]
+              }
+            }
+          }
+        },
+        "requirements": [
+          [
+            "bayou_blues:baked_apple"
+          ]
+        ]
+      }
+    }
+  ]
+}

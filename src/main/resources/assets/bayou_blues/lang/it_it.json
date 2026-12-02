@@ -119,5 +119,21 @@
   "item.minecraft.lingering_potion.effect.succumbing_long": "Pozione persistente di deperimento",
   "item.minecraft.tipped_arrow.effect.succumbing": "Freccia di deperimento",
   "item.minecraft.tipped_arrow.effect.succumbing_strong": "Freccia di deperimento",
-  "item.minecraft.tipped_arrow.effect.succumbing_long": "Freccia di deperimento"
+  "item.minecraft.tipped_arrow.effect.succumbing_long": "Freccia di deperimento",
+  "block.bayou_blues.apple_oak_leaves": "Foglie di quercia con mele",
+  "block.bayou_blues.flowering_oak_leaves": "Foglie di quercia fiorenti",
+  "block.bayou_blues.budding_oak_leaves": "Foglie di quercia germoglianti",
+  "block.bayou_blues.blossoming_oak_leaves": "Foglie di quercia sboccianti",
+  "block.bayou_blues.apple_oak_leaf_carpet": "Tappeto di foglie di quercia con mele",
+  "block.bayou_blues.flowering_oak_leaf_carpet": "Tappeto di foglie di quercia fiorenti",
+  "block.bayou_blues.budding_oak_leaf_carpet": "Tappeto di foglie di quercia germoglianti",
+  "block.bayou_blues.blossoming_oak_leaf_carpet": "Tappeto di foglie di quercia sboccianti",
+  "block.bayou_blues.apple_oak_hedge": "Siepe di quercia con mele",
+  "block.bayou_blues.flowering_oak_hedge": "Siepe di quercia fiorente",
+  "block.bayou_blues.budding_oak_hedge": "Siepe di quercia germogliante",
+  "block.bayou_blues.blossoming_oak_hedge": "Siepe di quercia sbocciante",
+  "block.bayou_blues.flowering_oak_sapling": "Arboscello di quercia fiorente",
+  "block.bayou_blues.potted_flowering_oak_sapling": "Arboscello di quercia fiorente in vaso",
+  "effect.bayou_blues.sustaining": "Sostenimento",
+  "item.bayou_blues.baked_apple": "Mela al forno"
 }

@@ -296,5 +296,21 @@
   "item.minecraft.lingering_potion.effect.deafness_strong": "Lingering Potion of Deafness",
   "item.minecraft.tipped_arrow.effect.deafness": "Arrow of Deafness",
   "item.minecraft.tipped_arrow.effect.deafness_long": "Arrow of Deafness",
-  "item.minecraft.tipped_arrow.effect.deafness_strong": "Arrow of Deafness"
+  "item.minecraft.tipped_arrow.effect.deafness_strong": "Arrow of Deafness",
+  "block.bayou_blues.apple_oak_leaves": "Листья яблоневого дуба",
+  "block.bayou_blues.flowering_oak_leaves": "Цветущие дубовые листья",
+  "block.bayou_blues.budding_oak_leaves": "Растущие дубовые листья",
+  "block.bayou_blues.blossoming_oak_leaves": "Расцветёные дубовые листья",
+  "block.bayou_blues.apple_oak_leaf_carpet": "Ковёр из листьев яблоневого дуба",
+  "block.bayou_blues.flowering_oak_leaf_carpet": "Ковёр из цветущих листьев дуба",
+  "block.bayou_blues.budding_oak_leaf_carpet": "Ковёр из растущих листьев дуба",
+  "block.bayou_blues.blossoming_oak_leaf_carpet": "Ковёр из расцветёных листьев дуба",
+  "block.bayou_blues.apple_oak_hedge": "Живая изгородь из яблоневого дуба",
+  "block.bayou_blues.flowering_oak_hedge": "Цветущая дубовая живая изгородь",
+  "block.bayou_blues.budding_oak_hedge": "Растущая дубовая живая изгородь",
+  "block.bayou_blues.blossoming_oak_hedge": "Расцветёная дубовая живая изгородь",
+  "block.bayou_blues.flowering_oak_sapling": "Цветущий саженец дуба",
+  "block.bayou_blues.potted_flowering_oak_sapling": "Цветущий саженец дуба в горшке",
+  "effect.bayou_blues.sustaining": "Поддержание",
+  "item.bayou_blues.baked_apple": "Печёное яблоко"
 }
