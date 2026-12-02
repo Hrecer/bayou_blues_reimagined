@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "W"
+  ],
+  "key": {
+    "L": {
+      "item": "bayou_blues:flowering_oak_leaves"
+    },
+    "W": {
+      "tag": "minecraft:oak_logs"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:flowering_oak_hedge",
+    "count": 2
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+      "flag": "hedges"
+    }
+  ]
+}
