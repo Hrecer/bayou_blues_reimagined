@@ -241,6 +241,15 @@ dependencies {
     // Mod compatibility - compile only, not included in final jar.
     // Quark 由下面的 implementation（QuarkFixed）提供编译类路径，此处不再重复声明。
     compileOnly fg.deobf("maven.modrinth:environmental:4.1.2")
+    // 可选联动模组的 dev 运行时：mods.toml 的 mandatory=false 只声明生产可选依赖，
+    // dev 环境不会自动加载；不接 runtimeOnly 则联动代码/数据（大睡莲骨粉、
+    // find_natural_slabfish、environmental_compatibility、蜂箱、sawmill 配方）
+    // 在开发环境永远不生效、无从验收。
+    runtimeOnly fg.deobf("maven.modrinth:environmental:4.1.2")
+    runtimeOnly fg.deobf("maven.modrinth:buzzier-bees:6.0.1")
+    runtimeOnly fg.deobf("maven.modrinth:woodworks:3.0.2")
+    // Blueprint: Environmental / Buzzier Bees / Woodworks 的强制前置，仅 dev 运行时。
+    runtimeOnly fg.deobf("maven.modrinth:blueprint:7.1.5")
 
     // Quark is a mandatory dependency (mods.toml) - compile and runtime use the
     // patched jar built from the Modrinth-downloaded source (flatDir repo + fg.deobf).
