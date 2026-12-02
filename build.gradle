@@ -339,3 +339,17 @@ tasks.withType(JavaCompile).configureEach {
         dependsOn 'createMcpToSrg'
     }
 }
+
+// 原版 GameTest 加载器（IDE 路径，SharedConstants.IS_RUNNING_IN_IDE）从运行目录下的
+// gameteststructures/<name>.snbt 读取模板。重建这个极小的空模板，使 runGameTestServer
+// 在 run/ 被清空后仍可运行；run/ 不需要进版本控制。
+tasks.register('prepareGameTestStructure') {
+    def structureFile = file('run/gameteststructures/empty.snbt')
+    doLast {
+        structureFile.parentFile.mkdirs()
+        structureFile.text = '{size:[3,3,3],palette:["minecraft:air"],blocks:[{pos:[1,1,1],state:0}],entities:[]}'
+    }
+}
+tasks.matching { it.name == 'runGameTestServer' }.configureEach {
+    dependsOn 'prepareGameTestStructure'
+}

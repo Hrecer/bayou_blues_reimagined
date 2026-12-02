@@ -71,6 +71,13 @@ public class BayouBlues {
         FlowerFeatures.TREE_DECORATOR_TYPES.register(modEventBus);
         FlowerTabs.TABS.register(modEventBus);
 
+        // ── 开花橡树（原 Fruitful，已并入）──────────────────────────────────
+        com.teamaurora.fruitful.core.registry.FruitfulBlocks.BLOCKS.register(modEventBus);
+        com.teamaurora.fruitful.core.registry.FruitfulItems.ITEMS.register(modEventBus);
+        com.teamaurora.fruitful.core.registry.FruitfulEffects.EFFECTS.register(modEventBus);
+        com.teamaurora.fruitful.core.registry.FruitfulEntities.ENTITIES.register(modEventBus);
+        com.teamaurora.fruitful.core.other.FruitfulBiomeModifier.SERIALIZERS.register(modEventBus);
+
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BayouBluesConfig.COMMON_SPEC);
