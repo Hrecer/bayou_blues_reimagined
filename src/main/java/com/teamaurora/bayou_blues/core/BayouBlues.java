@@ -63,6 +63,7 @@ public class BayouBlues {
         FlowerBlocks.ITEMS.register(modEventBus);
         FlowerItems.ITEMS.register(modEventBus);
         FlowerBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        FlowerPoiTypes.POI_TYPES.register(modEventBus);
         FlowerEntities.ENTITIES.register(modEventBus);
         FlowerEffects.EFFECTS.register(modEventBus);
         FlowerEffects.POTIONS.register(modEventBus);
