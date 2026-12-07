@@ -4,7 +4,6 @@ import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerSignBlocks;
 import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
-import com.teamaurora.bayou_blues.common.block.LeafCarpetBlock;
 import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaChestBlockEntity;
@@ -96,13 +95,16 @@ public final class FlowerCompatBlocks {
                         FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(),
                         FlowerWoodBlocks.get(wood + "_leaves").get()), 300);
 
-        // 树叶地毯三态
+        // 树叶地毯三态（复用 Quark LeafCarpetBlock，对齐新版 Quark：strength(0F)/ignitedByLava/canSurvive）
         createFuel(wood + "_leaf_carpet",
-                () -> new LeafCarpetBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)), 300);
+                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock(wood + "_leaf_carpet",
+                        FlowerWoodBlocks.get(wood + "_leaves").get(), null), 300);
         createFuel("budding_" + wood + "_leaf_carpet",
-                () -> new LeafCarpetBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)), 300);
+                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("budding_" + wood + "_leaf_carpet",
+                        FlowerWoodBlocks.get("budding_" + wood + "_leaves").get(), null), 300);
         createFuel("flowering_" + wood + "_leaf_carpet",
-                () -> new LeafCarpetBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)), 300);
+                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("flowering_" + wood + "_leaf_carpet",
+                        FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(), null), 300);
 
         // 箱子 / 陷阱箱（同一 BE 类型覆盖两者）
         Supplier<BlockEntityType<?>> chestType = redbud

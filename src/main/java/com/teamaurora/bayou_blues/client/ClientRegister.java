@@ -283,10 +283,12 @@ public class ClientRegister {
             }
 
             // 优先按类型判断（新增同类方块自动生效，不会漏）：
-            //   LeafCarpetBlock 及其子类（含 BlossomCarpetBlock）、所有花/植物/树苗/盆栽/
+            //   普通树叶毯已复用 Quark LeafCarpetBlock；花瓣地毯仍为主模组自有 LeafCarpetBlock
+            //   （BlossomCarpetBlock 继承之）。两者及其子类、所有花/植物/树苗/盆栽/
             //   门/活板门/梯子/木柱/树篱/告示牌 的模型都带透明像素，
             //   不设 cutout 时透明区域会被渲染成黑色（1.20.1 默认 solid）。
-            if (block instanceof LeafCarpetBlock
+            if (block instanceof org.violetmoon.quark.content.building.block.LeafCarpetBlock
+                    || block instanceof LeafCarpetBlock
                     || block instanceof BushBlock
                     || block instanceof DoorBlock
                     || block instanceof TrapDoorBlock

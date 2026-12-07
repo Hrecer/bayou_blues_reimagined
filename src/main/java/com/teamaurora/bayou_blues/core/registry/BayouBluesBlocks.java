@@ -43,7 +43,7 @@ public class BayouBluesBlocks {
     public static final RegistryObject<Block> CYPRESS_LEAVES = createBlock("cypress_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> CYPRESS_SAPLING = createBlock("cypress_sapling", () -> new SaplingBlock(new CypressTree(), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
     public static final RegistryObject<Block> POTTED_CYPRESS_SAPLING = createBlockNoItem("potted_cypress_sapling", () -> new FlowerPotBlock(CYPRESS_SAPLING.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
-    public static final RegistryObject<Block> CYPRESS_LEAF_CARPET = createBlock("cypress_leaf_carpet", () -> new LeafCarpetBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
+    public static final RegistryObject<Block> CYPRESS_LEAF_CARPET = createBlock("cypress_leaf_carpet", () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("cypress_leaf_carpet", CYPRESS_LEAVES.get(), null));
     public static final RegistryObject<Block> HANGING_CYPRESS_LEAVES = createBlock("hanging_cypress_leaves", () -> new HangingCypressLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
 
     public static final RegistryObject<Block> STRIPPED_CYPRESS_KNEE = createBlock("stripped_cypress_knee", () -> new CypressKneeBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F).sound(SoundType.WOOD).noOcclusion()));
