@@ -17,8 +17,8 @@
     },
     {
       "type": "bayou_blues:count_feature_spread",
-      "base": -3,
-      "spread": 4
+      "base": 0,
+      "spread": 2
     },
     {
       "type": "minecraft:biome"
