@@ -38,8 +38,8 @@ public class BayouBluesBlocks {
     public static final RegistryObject<Block> CYPRESS_FENCE_GATE = createFuelBlock("cypress_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE), BayouBluesWoodTypes.CYPRESS), 300);
     public static final RegistryObject<Block> CYPRESS_DOOR = createBlock("cypress_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR).noOcclusion(), BayouBluesWoodTypes.CYPRESS_BLOCK_SET));
     public static final RegistryObject<Block> CYPRESS_TRAPDOOR = createBlock("cypress_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR).noOcclusion(), BayouBluesWoodTypes.CYPRESS_BLOCK_SET));
-    public static final RegistryObject<Block> CYPRESS_SIGN = createBlockNoItem("cypress_sign", () -> new BBSignBlocks.StandingSign(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), BayouBluesWoodTypes.CYPRESS));
-    public static final RegistryObject<Block> CYPRESS_WALL_SIGN = createBlockNoItem("cypress_wall_sign", () -> new BBSignBlocks.WallSign(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN), BayouBluesWoodTypes.CYPRESS));
+    public static final RegistryObject<Block> CYPRESS_SIGN = createBlockNoItem("cypress_sign", () -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), BayouBluesWoodTypes.CYPRESS));
+    public static final RegistryObject<Block> CYPRESS_WALL_SIGN = createBlockNoItem("cypress_wall_sign", () -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN), BayouBluesWoodTypes.CYPRESS));
     public static final RegistryObject<Block> CYPRESS_LEAVES = createBlock("cypress_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
     public static final RegistryObject<Block> CYPRESS_SAPLING = createBlock("cypress_sapling", () -> new SaplingBlock(new CypressTree(), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
     public static final RegistryObject<Block> POTTED_CYPRESS_SAPLING = createBlockNoItem("potted_cypress_sapling", () -> new FlowerPotBlock(CYPRESS_SAPLING.get(), BlockBehaviour.Properties.copy(Blocks.POTTED_OAK_SAPLING)));
