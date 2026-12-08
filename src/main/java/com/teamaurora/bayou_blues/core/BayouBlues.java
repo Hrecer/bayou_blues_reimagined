@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core;
 
+import com.google.common.collect.ImmutableSet;
 import com.teamaurora.bayou_blues.core.forge.ConditionalBiomeModifier;
 import com.teamaurora.bayou_blues.core.forge.ConfigCondition;
 import com.teamaurora.bayou_blues.core.forge.CopyFeaturesBiomeModifier;
@@ -12,6 +13,7 @@ import com.teamaurora.bayou_blues.core.terrablender.BayouBluesTerraBlender;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DispenserBlock;
+import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -25,7 +27,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -135,39 +136,25 @@ public class BayouBlues {
         });
     }
 
+    /**
+     * 把本模组的告示牌并入原版 minecraft:sign 的 validBlocks，否则 BE 入区校验失败、告示牌不可用。
+     * 先读后写：与 Quark 同样追加而非覆盖，双方执行顺序无关。
+     */
     public static void registerSignBlockEntities() {
-        try {
-            BlockEntityType<?> signType = ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(new ResourceLocation("minecraft", "sign"));
-            if (signType != null) {
-                Set<Block> toAdd = new HashSet<>();
-                for (Block block : ForgeRegistries.BLOCKS.getValues()) {
-                    ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
-                    if (id == null || !id.getNamespace().equals(MOD_ID)) {
-                        continue;
-                    }
-                    String path = id.getPath();
-                    if (path.endsWith("_sign") || path.endsWith("_wall_sign")) {
-                        toAdd.add(block);
-                    }
-                }
-                if (toAdd.isEmpty()) {
-                    return;
-                }
-                for (Field f : BlockEntityType.class.getDeclaredFields()) {
-                    if (Set.class.isAssignableFrom(f.getType())) {
-                        f.setAccessible(true);
-                        @SuppressWarnings("unchecked")
-                        Set<Block> oldSet = (Set<Block>) f.get(signType);
-                        Set<Block> newSet = new HashSet<>(oldSet);
-                        newSet.addAll(toAdd);
-                        f.set(signType, newSet);
-                        break;
-                    }
-                }
+        Set<Block> toAdd = new HashSet<>();
+        for (Block block : ForgeRegistries.BLOCKS.getValues()) {
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
+            if (id != null && id.getNamespace().equals(MOD_ID) && block instanceof SignBlock) {
+                toAdd.add(block);
             }
-        } catch (Throwable t) {
-            LOGGER.error("Failed to register mod signs to BlockEntityType.SIGN", t);
         }
+        if (toAdd.isEmpty()) {
+            return;
+        }
+        BlockEntityType.SIGN.validBlocks = ImmutableSet.<Block>builder()
+                .addAll(BlockEntityType.SIGN.validBlocks)
+                .addAll(toAdd)
+                .build();
     }
 
     public static ResourceLocation location(String path) {

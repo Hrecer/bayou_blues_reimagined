@@ -2,7 +2,6 @@ package com.teamaurora.bayou_blues.core.registry;
 
 import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
-import com.teamaurora.bayou_blues.common.block.FlowerSignBlocks;
 import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
 import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaBeehiveBlockEntity;
@@ -20,6 +19,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -130,9 +131,9 @@ public final class FlowerCompatBlocks {
 
         // 告示牌（方块无物品，物品用 SignItem）
         RegistryObject<Block> sign = createNoItem(wood + "_sign",
-                () -> new FlowerSignBlocks.StandingSign(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), woodType));
+                () -> new StandingSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SIGN), woodType));
         RegistryObject<Block> wallSign = createNoItem(wood + "_wall_sign",
-                () -> new FlowerSignBlocks.WallSign(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN), woodType));
+                () -> new WallSignBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WALL_SIGN), woodType));
         FlowerBlocks.ITEMS.register(wood + "_sign",
                 () -> new SignItem(new Item.Properties().stacksTo(16), sign.get(), wallSign.get()));
     }
