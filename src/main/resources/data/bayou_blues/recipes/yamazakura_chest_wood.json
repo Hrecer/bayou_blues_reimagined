@@ -14,24 +14,5 @@
   "result": {
     "item": "bayou_blues:yamazakura_chest",
     "count": 4
-  },
-  "conditions": [
-    {
-      "type": "forge:and",
-      "values": [
-        {
-          "type": "forge:mod_loaded",
-          "modid": "hanami"
-        },
-        {
-          "type": "quark:flag",
-          "flag": "wood_to_chest_recipes"
-        },
-        {
-          "type": "quark:flag",
-          "flag": "variant_chests"
-        }
-      ]
-    }
-  ]
+  }
 }
