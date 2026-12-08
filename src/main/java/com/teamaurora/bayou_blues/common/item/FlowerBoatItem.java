@@ -1,6 +1,6 @@
 package com.teamaurora.bayou_blues.common.item;
 
-import com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity;
+import com.teamaurora.bayou_blues.common.entity.BoatFactory;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -21,16 +22,18 @@ import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 /**
- * 木材船物品：行为与原版船物品一致，生成自己的船实体。
+ * 木材船物品：行为与原版船物品一致，通过实体工厂生成对应船种（jacaranda/redbud/yamazakura…）。
  */
-public class FlowerBoatItem extends Item {
+public class FlowerBoatItem<T extends Boat> extends Item {
     private static final Predicate<Entity> ENTITY_PREDICATE = EntitySelector.NO_SPECTATORS.and(Entity::isPickable);
 
-    private final Supplier<EntityType<FlowerBoatEntity>> entityType;
+    private final Supplier<EntityType<T>> entityType;
+    private final BoatFactory<T> factory;
 
-    public FlowerBoatItem(Supplier<EntityType<FlowerBoatEntity>> entityType, Properties properties) {
+    public FlowerBoatItem(Supplier<EntityType<T>> entityType, BoatFactory<T> factory, Properties properties) {
         super(properties);
         this.entityType = entityType;
+        this.factory = factory;
     }
 
     @Override
@@ -54,7 +57,7 @@ public class FlowerBoatItem extends Item {
             return InteractionResultHolder.pass(stack);
         }
 
-        FlowerBoatEntity boat = new FlowerBoatEntity(this.entityType.get(), level,
+        T boat = this.factory.create(this.entityType.get(), level,
                 hitResult.getLocation().x, hitResult.getLocation().y, hitResult.getLocation().z);
         boat.setYRot(player.getYRot());
         if (!level.noCollision(boat, boat.getBoundingBox())) {

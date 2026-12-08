@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core.registry;
 
+import com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity;
 import com.teamaurora.bayou_blues.common.item.FlowerBoatItem;
 import com.teamaurora.bayou_blues.common.item.CoffeeDrinkItem;
 import com.teamaurora.bayou_blues.common.item.ContainerFoodItem;
@@ -23,9 +24,9 @@ public class FlowerItems {
 
     // ── P3：船 ────────────────────────────────────────────────────────
     public static final RegistryObject<Item> JACARANDA_BOAT = createItem("jacaranda_boat",
-            () -> new FlowerBoatItem(FlowerEntities.JACARANDA_BOAT, new Item.Properties().stacksTo(1)));
+            () -> new FlowerBoatItem<>(FlowerEntities.JACARANDA_BOAT, FlowerBoatEntity::new, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> REDBUD_BOAT = createItem("redbud_boat",
-            () -> new FlowerBoatItem(FlowerEntities.REDBUD_BOAT, new Item.Properties().stacksTo(1)));
+            () -> new FlowerBoatItem<>(FlowerEntities.REDBUD_BOAT, FlowerBoatEntity::new, new Item.Properties().stacksTo(1)));
 
     // ── P4：花相关物品 ────────────────────────────────────────────────
     public static final RegistryObject<Item> LAVENDER = createItem("lavender",
