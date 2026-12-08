@@ -1,5 +1,6 @@
 package com.teamaurora.hanami.common.block;
 
+import com.teamaurora.fruitful.core.registry.FruitfulEffects;
 import com.teamaurora.hanami.core.registry.HanamiEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -31,6 +32,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * 并叠一层"不益"；比较器按 {@code (13-bites)*15/13} 输出。
  *
  * <p>逐行照 1.16 {@code BlackForestGateauBlock}，仅 API 迁移。
+ *
+ * <p>「滋养 nourishing」已并入 Fruitful「维持 sustaining」（D14 / §5.12），故这里改读
+ * {@link FruitfulEffects#SUSTAINING}。因维持可达 II 级（烤苹果），每片加成上限相应从 +2
+ * 提升到 +4（用户已确认接受，见 §5.12 数值项）。
  */
 public class BlackForestGateauBlock extends Block {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 13);
@@ -83,8 +88,8 @@ public class BlackForestGateauBlock extends Block {
 
         int amplifierUnsalutary = player.hasEffect(HanamiEffects.UNSALUTARY.get())
                 ? player.getEffect(HanamiEffects.UNSALUTARY.get()).getAmplifier() : -1;
-        int amplifierNourishing = player.hasEffect(HanamiEffects.NOURISHING.get())
-                ? player.getEffect(HanamiEffects.NOURISHING.get()).getAmplifier() : -1;
+        int amplifierNourishing = player.hasEffect(FruitfulEffects.SUSTAINING.get())
+                ? player.getEffect(FruitfulEffects.SUSTAINING.get()).getAmplifier() : -1;
 
         player.getFoodData().eat(
                 Math.max(6 - 2 * (amplifierUnsalutary + 1) + 2 * (amplifierNourishing + 1), 0),

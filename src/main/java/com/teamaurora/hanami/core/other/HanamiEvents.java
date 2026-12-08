@@ -21,8 +21,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * 三个效果的实际作用（效果本体是空壳，行为全在事件里，照 1.16 {@code HanamiEvents}）：
- * instability 放大击退；nourishing 额外回饥饿；unsalutary 额外扣饥饿。
+ * 两个效果的实际作用（效果本体是空壳，行为全在事件里，照 1.16 {@code HanamiEvents}）：
+ * instability 放大击退；unsalutary 额外扣饥饿。
+ *
+ * <p><b>「滋养 nourishing」的加饥饿逻辑已删除（D14 / §5.12）。</b>该效果并入 Fruitful
+ * 「维持 sustaining」，其"吃东西额外回饥饿"由 {@code FruitfulEvents.livingEntityUseItemFinish}
+ * 统一负责。若这里保留旧的加饥饿块，喝樱桃汁/吃蛋糕时会与 Fruitful 各加一次 → 双重结算。
  */
 @Mod.EventBusSubscriber(modid = Hanami.MODID)
 public final class HanamiEvents {
@@ -43,14 +47,6 @@ public final class HanamiEvents {
     public static void livingEntityUseItemFinish(LivingEntityUseItemEvent.Finish event) {
         ItemStack item = event.getItem();
         LivingEntity entity = event.getEntity();
-
-        MobEffectInstance nourishing = entity.getEffect(HanamiEffects.NOURISHING.get());
-        if (nourishing != null && item.isEdible()) {
-            int foodToAdd = 2 * (nourishing.getAmplifier() + 1);
-            if (entity instanceof Player player) {
-                player.getFoodData().eat(foodToAdd, 0);
-            }
-        }
 
         MobEffectInstance unsalutary = entity.getEffect(HanamiEffects.UNSALUTARY.get());
         if (unsalutary != null && item.isEdible()) {
