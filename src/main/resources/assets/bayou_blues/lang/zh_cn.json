@@ -410,5 +410,6 @@
   "item.minecraft.lingering_potion.effect.instability_long": "滞留型不稳药水",
   "item.minecraft.tipped_arrow.effect.instability": "不稳之箭",
   "item.minecraft.tipped_arrow.effect.instability_strong": "不稳之箭",
-  "item.minecraft.tipped_arrow.effect.instability_long": "不稳之箭"
+  "item.minecraft.tipped_arrow.effect.instability_long": "不稳之箭",
+  "entity.bayou_blues.yamazakura_boat": "山樱木船"
 }

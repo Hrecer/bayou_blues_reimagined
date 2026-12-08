@@ -410,5 +410,6 @@
   "item.minecraft.lingering_potion.effect.instability_long": "Lingering Potion of Instability",
   "item.minecraft.tipped_arrow.effect.instability": "Arrow of Instability",
   "item.minecraft.tipped_arrow.effect.instability_strong": "Arrow of Instability",
-  "item.minecraft.tipped_arrow.effect.instability_long": "Arrow of Instability"
+  "item.minecraft.tipped_arrow.effect.instability_long": "Arrow of Instability",
+  "entity.bayou_blues.yamazakura_boat": "Yamazakura Boat"
 }
