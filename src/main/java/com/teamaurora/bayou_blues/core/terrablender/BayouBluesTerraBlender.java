@@ -2,6 +2,7 @@ package com.teamaurora.bayou_blues.core.terrablender;
 
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.bayou_blues.core.BayouBluesConfig;
+import com.teamaurora.hanami.core.terrablender.HanamiRegion;
 import terrablender.api.Regions;
 import terrablender.api.SurfaceRuleManager;
 
@@ -18,6 +19,14 @@ public class BayouBluesTerraBlender {
         // ── 花田（原 Abundance，已并入）──────────────────────────────────
         if (abundanceWeight > 0) {
             Regions.register(new FlowerRegion(abundanceWeight));
+        }
+
+        // ── 山樱森林（原 Hanami，已并入）────────────────────────────────
+        // H1 注册空 addBiomes 的骨架 Region：TerraBlender 的 InitialLayer 会过滤掉不吐气候点
+        // 的 Region，故此时不进入权重表、不稀释 bayou 份额。H6 填三道筛子后才真正生效。
+        int yamazakuraWeight = BayouBluesConfig.COMMON.yamazakuraWeight.get();
+        if (yamazakuraWeight > 0) {
+            Regions.register(new HanamiRegion(yamazakuraWeight));
         }
 
         // ── Better Badlands 移植 ────────────────────────────────────────────────────────────

@@ -80,6 +80,20 @@ public class BayouBlues {
         com.teamaurora.fruitful.core.registry.FruitfulEntities.ENTITIES.register(modEventBus);
         com.teamaurora.fruitful.core.other.FruitfulBiomeModifier.SERIALIZERS.register(modEventBus);
 
+        // ── 山樱森林（原 Hanami，已并入）──────────────────────────────────
+        // H1：仅注册空 DR 骨架，不注册任何内容（H3 填充）。
+        com.teamaurora.hanami.core.registry.HanamiBlocks.BLOCKS.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiBlocks.ITEMS.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiItems.ITEMS.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiBlockEntities.BLOCK_ENTITIES.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiEntities.ENTITIES.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiEffects.EFFECTS.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiEffects.POTIONS.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiFeatures.FEATURES.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiParticles.PARTICLES.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiTabs.TABS.register(modEventBus);
+        com.teamaurora.hanami.common.world.gen.placement.HanamiPlacementModifiers.PLACEMENT_MODIFIER_TYPES.register(modEventBus);
+
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BayouBluesConfig.COMMON_SPEC);
