@@ -56,5 +56,6 @@
   "block.bayou_blues.flowering_oak_sapling": "Blüteneichensetzling",
   "block.bayou_blues.potted_flowering_oak_sapling": "Eingetopfter Blüteneichensetzling",
   "effect.bayou_blues.sustaining": "Erhaltend",
-  "item.bayou_blues.baked_apple": "Bratapfel"
+  "item.bayou_blues.baked_apple": "Bratapfel",
+  "itemGroup.better_badlands": "Bessere Ödlande"
 }

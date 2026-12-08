@@ -27,29 +27,32 @@ public class FlowerTabs {
 
     private static void displayItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {
         // ── 蓝花楹 ──────────────────────────────────────────────────────
+        // 木材（原版/Quark 顺序）
         acceptBlock(output, "jacaranda_log");
         acceptBlock(output, "jacaranda_wood");
         acceptBlock(output, "stripped_jacaranda_log");
         acceptBlock(output, "stripped_jacaranda_wood");
         acceptBlock(output, "jacaranda_planks");
         acceptBlock(output, "vertical_jacaranda_planks");
+        acceptBlock(output, "jacaranda_stairs");
         acceptBlock(output, "jacaranda_slab");
         acceptBlock(output, "jacaranda_vertical_slab");
-        acceptBlock(output, "jacaranda_stairs");
         acceptBlock(output, "jacaranda_fence");
+        acceptBlock(output, "jacaranda_post");
+        acceptBlock(output, "stripped_jacaranda_post");
         acceptBlock(output, "jacaranda_fence_gate");
         acceptBlock(output, "jacaranda_door");
         acceptBlock(output, "jacaranda_trapdoor");
         acceptBlock(output, "jacaranda_pressure_plate");
         acceptBlock(output, "jacaranda_button");
+        // 功能件（原版功能栏顺序：梯子→蜂箱→书架→告示牌→箱子）
         acceptBlock(output, "jacaranda_ladder");
-        acceptBlock(output, "jacaranda_post");
-        acceptBlock(output, "stripped_jacaranda_post");
+        acceptBlock(output, "jacaranda_beehive");
         acceptBlock(output, "jacaranda_bookshelf");
         acceptBlock(output, "jacaranda_sign");
         acceptBlock(output, "jacaranda_chest");
         acceptBlock(output, "jacaranda_trapped_chest");
-        acceptBlock(output, "jacaranda_beehive");
+        // 自然物（树叶→树苗→树叶毯→树篱）
         acceptBlock(output, "jacaranda_leaves");
         acceptBlock(output, "budding_jacaranda_leaves");
         acceptBlock(output, "flowering_jacaranda_leaves");
@@ -63,6 +66,7 @@ public class FlowerTabs {
         acceptItem(output, FlowerItems.JACARANDA_BOAT);
 
         // ── 紫荆 ────────────────────────────────────────────────────────
+        // 木材（原版/Quark 顺序）
         acceptBlock(output, "redbud_log");
         acceptBlock(output, "redbud_wood");
         acceptBlock(output, "stripped_redbud_log");
@@ -71,23 +75,25 @@ public class FlowerTabs {
         acceptBlock(output, "flowering_redbud_wood");
         acceptBlock(output, "redbud_planks");
         acceptBlock(output, "vertical_redbud_planks");
+        acceptBlock(output, "redbud_stairs");
         acceptBlock(output, "redbud_slab");
         acceptBlock(output, "redbud_vertical_slab");
-        acceptBlock(output, "redbud_stairs");
         acceptBlock(output, "redbud_fence");
+        acceptBlock(output, "redbud_post");
+        acceptBlock(output, "stripped_redbud_post");
         acceptBlock(output, "redbud_fence_gate");
         acceptBlock(output, "redbud_door");
         acceptBlock(output, "redbud_trapdoor");
         acceptBlock(output, "redbud_pressure_plate");
         acceptBlock(output, "redbud_button");
+        // 功能件（原版功能栏顺序：梯子→蜂箱→书架→告示牌→箱子）
         acceptBlock(output, "redbud_ladder");
-        acceptBlock(output, "redbud_post");
-        acceptBlock(output, "stripped_redbud_post");
+        acceptBlock(output, "redbud_beehive");
         acceptBlock(output, "redbud_bookshelf");
         acceptBlock(output, "redbud_sign");
         acceptBlock(output, "redbud_chest");
         acceptBlock(output, "redbud_trapped_chest");
-        acceptBlock(output, "redbud_beehive");
+        // 自然物（树叶→树苗→树叶毯→树篱）
         acceptBlock(output, "redbud_leaves");
         acceptBlock(output, "budding_redbud_leaves");
         acceptBlock(output, "flowering_redbud_leaves");
@@ -101,25 +107,19 @@ public class FlowerTabs {
         acceptBlock(output, "flowering_redbud_hedge");
         acceptItem(output, FlowerItems.REDBUD_BOAT);
 
-        // ── P4：花与植物 ────────────────────────────────────────────────
+        // ── 花卉（花方块聚拢，对应原版自然栏"花"段）────────────────────
         acceptItem(output, FlowerItems.LAVENDER);
-        acceptBlock(output, "lavender_blossom_carpet");
-        acceptBlock(output, "lavender_basket");
         acceptBlock(output, "sunny_marigold");
         acceptBlock(output, "shady_marigold");
         acceptBlock(output, "tall_marigold");
+        acceptBlock(output, "small_marigold");
         acceptBlock(output, "amaranthus");
         acceptBlock(output, "chicory");
+        acceptBlock(output, "chicory_colony");
         acceptBlock(output, "nemophila");
         acceptBlock(output, "purple_african_daisy");
         acceptBlock(output, "yellow_african_daisy");
-        acceptBlock(output, "sunflower_seed_sack");
-        acceptItem(output, FlowerItems.LAVENDER_BLOSSOMS);
-        acceptItem(output, FlowerItems.LAVENDER_SALAD);
-        acceptItem(output, FlowerItems.LAVENDER_TEA);
-        acceptItem(output, FlowerItems.SUNFLOWER_SEEDS);
-
-        // ── P11：七色雏菊 ──────────────────────────────────────────────
+        // 七色雏菊（按染色方块序：粉→紫→品红→黄→橙→红→蓝 无标准色序，保持原声明序）
         acceptBlock(output, "pink_daisy");
         acceptBlock(output, "purple_daisy");
         acceptBlock(output, "magenta_daisy");
@@ -127,14 +127,7 @@ public class FlowerTabs {
         acceptBlock(output, "orange_daisy");
         acceptBlock(output, "red_daisy");
         acceptBlock(output, "blue_daisy");
-
-        // ── P11：蓝花楹变种（树叶三态 + 树苗）──────────────────────────
-        acceptBlock(output, "blue_jacaranda_leaves");
-        acceptBlock(output, "budding_blue_jacaranda_leaves");
-        acceptBlock(output, "flowering_blue_jacaranda_leaves");
-        acceptBlock(output, "blue_jacaranda_sapling");
-
-        // ── P11：新花 8 种 ────────────────────────────────────────────
+        // 新花 8 种
         acceptBlock(output, "begonia");
         acceptBlock(output, "carnation");
         acceptBlock(output, "chrysanthemum");
@@ -144,26 +137,35 @@ public class FlowerTabs {
         acceptBlock(output, "myosotis");
         acceptBlock(output, "heliconia");
 
-        // ── P11：菊苣群落 / 小金盏花 / 粉色花瓣地毯 ─────────────────────
-        acceptBlock(output, "chicory_colony");
-        acceptBlock(output, "small_marigold");
+        // ── 装饰 / 地毯 / 储物 ──────────────────────────────────────────
+        acceptBlock(output, "lavender_blossom_carpet");
         acceptBlock(output, "pink_blossom_carpet");
+        acceptBlock(output, "lavender_basket");
+        acceptBlock(output, "sunflower_seed_sack");
 
-        // ── P11：热带植被 ─────────────────────────────────────────────
+        // ── 蓝花楹变种（树叶三态 + 树苗）──────────────────────────────
+        acceptBlock(output, "blue_jacaranda_leaves");
+        acceptBlock(output, "budding_blue_jacaranda_leaves");
+        acceptBlock(output, "flowering_blue_jacaranda_leaves");
+        acceptBlock(output, "blue_jacaranda_sapling");
+
+        // ── 热带植被 ─────────────────────────────────────────────────
         acceptBlock(output, "thunbergia_vine");
         acceptBlock(output, "thunbergia_jungle_leaves");
         acceptBlock(output, "tropical_grass");
         acceptBlock(output, "tropical_fern");
 
-        // ── P11：配套物品 ─────────────────────────────────────────────
+        // ── 作物 / 种子 / 食材 ──────────────────────────────────────────
+        acceptItem(output, FlowerItems.SUNFLOWER_SEEDS);
+        acceptItem(output, FlowerItems.LAVENDER_BLOSSOMS);
         acceptItem(output, FlowerItems.CHICORY_ROOTS);
         acceptItem(output, FlowerItems.PINK_BLOSSOMS);
 
-        // ── Screecher 子项目 ─────────────────────────────────────────
-        acceptItem(output, FlowerItems.SCREECHER_TAIL);
-        acceptItem(output, FlowerItems.SCREECHER_SPAWN_EGG);
+        // ── 食物 ────────────────────────────────────────────────────
+        acceptItem(output, FlowerItems.LAVENDER_SALAD);
+        acceptItem(output, FlowerItems.LAVENDER_TEA);
 
-        // ── 咖啡子系统 ───────────────────────────────────────────────
+        // ── 咖啡链（方块→种子→生豆→熟豆→粉→成品，严格加工顺序）──────────
         acceptBlock(output, "coffee_shrub");
         acceptItem(output, FlowerItems.COFFEE_SEEDS);
         acceptItem(output, FlowerItems.COFFEE_BEANS);
@@ -173,6 +175,10 @@ public class FlowerTabs {
         acceptItem(output, FlowerItems.LATTE);
         acceptItem(output, FlowerItems.GROUND_CHICORY);
         acceptItem(output, FlowerItems.CHICORY_COFFEE);
+
+        // ── 生物 ────────────────────────────────────────────────────
+        acceptItem(output, FlowerItems.SCREECHER_TAIL);
+        acceptItem(output, FlowerItems.SCREECHER_SPAWN_EGG);
     }
 
     private static void acceptBlock(CreativeModeTab.Output output, String path) {
