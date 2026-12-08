@@ -1,0 +1,18 @@
+{
+  "feature": "bayou_blues:yamazakura_lily_pad",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 1
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "bayou_blues:heightmap_spread_double"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

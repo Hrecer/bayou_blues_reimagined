@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "bayou_blues:vertical_yamazakura_planks"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:yamazakura_planks",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+      "flag": "vertical_planks"
+    }
+  ]
+}

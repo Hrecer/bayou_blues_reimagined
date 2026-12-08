@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "bayou_blues:yamazakura_planks"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:yamazakura_button"
+  }
+}

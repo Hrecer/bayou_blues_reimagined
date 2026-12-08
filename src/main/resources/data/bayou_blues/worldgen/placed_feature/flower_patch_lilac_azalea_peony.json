@@ -1,0 +1,27 @@
+{
+  "feature": "bayou_blues:flower_patch_lilac_azalea_peony",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 2
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "bayou_blues:spread_32_above"
+    },
+    {
+      "type": "bayou_blues:count_feature_spread",
+      "base": -3,
+      "spread": 4
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

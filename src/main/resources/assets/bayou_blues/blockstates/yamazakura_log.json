@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=y":    { "model": "bayou_blues:block/yamazakura_log" },
+    "axis=z":     { "model": "bayou_blues:block/yamazakura_log", "x": 90 },
+    "axis=x":     { "model": "bayou_blues:block/yamazakura_log", "x": 90, "y": 90 }
+  }
+}

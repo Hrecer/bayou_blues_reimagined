@@ -1,0 +1,6 @@
+{
+  "parent": "bayou_blues:block/vertical_planks",
+  "textures": {
+    "all": "bayou_blues:block/yamazakura_planks"
+  }
+}

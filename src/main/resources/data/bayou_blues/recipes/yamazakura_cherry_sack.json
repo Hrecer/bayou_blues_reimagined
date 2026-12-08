@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:yamazakura_cherries"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:yamazakura_cherry_sack",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+      "flag": "apple_crate"
+    }
+  ]
+}

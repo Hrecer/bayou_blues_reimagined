@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "bayou_blues:block/yamazakura_ladder" },
+    "facing=east":  { "model": "bayou_blues:block/yamazakura_ladder", "y": 90 },
+    "facing=south": { "model": "bayou_blues:block/yamazakura_ladder", "y": 180 },
+    "facing=west":  { "model": "bayou_blues:block/yamazakura_ladder", "y": 270 }
+  }
+}

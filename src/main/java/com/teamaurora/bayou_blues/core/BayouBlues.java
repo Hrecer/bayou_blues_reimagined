@@ -93,6 +93,7 @@ public class BayouBlues {
         com.teamaurora.hanami.core.registry.HanamiParticles.PARTICLES.register(modEventBus);
         com.teamaurora.hanami.core.registry.HanamiTabs.TABS.register(modEventBus);
         com.teamaurora.hanami.common.world.gen.placement.HanamiPlacementModifiers.PLACEMENT_MODIFIER_TYPES.register(modEventBus);
+        com.teamaurora.hanami.core.registry.HanamiBlockEntities.register();
 
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
@@ -104,10 +105,12 @@ public class BayouBlues {
         LOGGER.info("Bayou Blues initialized");
     }
 
-    /** 注册实体属性（尖啸者：10 HP / 跟随 20 / 速度 0.25）。 */
+    /** 注册实体属性（尖啸者：10 HP / 跟随 20 / 速度 0.25；山樱花：1 HP）。 */
     private void onEntityAttributes(net.minecraftforge.event.entity.EntityAttributeCreationEvent event) {
         event.put(FlowerEntities.SCREECHER.get(),
                 com.teamaurora.bayou_blues.common.entity.living.Screecher.createScreecherAttributes().build());
+        event.put(com.teamaurora.hanami.core.registry.HanamiEntities.YAMAZAKURA_BLOSSOM.get(),
+                com.teamaurora.hanami.common.entity.YamazakuraBlossomEntity.createAttributes().build());
     }
 
     /**
@@ -147,6 +150,13 @@ public class BayouBlues {
 
             // ── 开花橡树（原 Fruitful，已并入）──────────────────────────────
             com.teamaurora.fruitful.core.other.FruitfulCompat.registerCompostables();
+
+            // ── 山樱森林（原 Hanami，已并入）────────────────────────────────
+            com.teamaurora.hanami.core.registry.HanamiBlocks.registerFlowerPots();
+            com.teamaurora.hanami.core.Hanami.registerFlammables();
+            com.teamaurora.hanami.core.Hanami.registerCompostables();
+            com.teamaurora.hanami.core.Hanami.registerDispensers();
+            com.teamaurora.hanami.core.registry.HanamiEffects.registerBrewingRecipes();
         });
     }
 

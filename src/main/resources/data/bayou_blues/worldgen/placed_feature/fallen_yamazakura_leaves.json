@@ -1,0 +1,18 @@
+{
+  "feature": "bayou_blues:fallen_yamazakura_leaves",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 32
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "bayou_blues:heightmap_spread_double"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

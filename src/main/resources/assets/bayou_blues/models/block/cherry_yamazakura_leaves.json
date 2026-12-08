@@ -1,0 +1,6 @@
+{
+  "parent": "block/leaves",
+  "textures": {
+    "all": "bayou_blues:block/cherry_yamazakura_leaves"
+  }
+}

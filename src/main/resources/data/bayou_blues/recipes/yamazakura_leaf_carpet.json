@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:yamazakura_leaves"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:yamazakura_leaf_carpet",
+    "count": 3
+  }
+}

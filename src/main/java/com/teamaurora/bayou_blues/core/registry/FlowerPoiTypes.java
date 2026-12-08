@@ -39,6 +39,7 @@ public final class FlowerPoiTypes {
         addStates(states, BayouBluesBlocks.CYPRESS_BEEHIVE);
         addStates(states, FlowerBlocks.JACARANDA_BEEHIVE);
         addStates(states, FlowerBlocks.REDBUD_BEEHIVE);
+        addStates(states, com.teamaurora.hanami.core.registry.HanamiBlocks.YAMAZAKURA_BEEHIVE);
         return states;
     }
 

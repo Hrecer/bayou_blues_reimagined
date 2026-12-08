@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "boat",
+  "pattern": [
+    "# #",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:yamazakura_planks"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:yamazakura_boat"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "feature": "bayou_blues:short_bamboo",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 20
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "bayou_blues:heightmap_spread_double"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

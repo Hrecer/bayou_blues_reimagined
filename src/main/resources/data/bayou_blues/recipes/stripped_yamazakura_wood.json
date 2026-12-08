@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "bark",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:stripped_yamazakura_log"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:stripped_yamazakura_wood",
+    "count": 3
+  }
+}
