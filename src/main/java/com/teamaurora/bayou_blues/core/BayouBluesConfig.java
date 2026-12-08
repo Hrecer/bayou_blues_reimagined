@@ -14,6 +14,7 @@ public class BayouBluesConfig {
         public final ForgeConfigSpec.ConfigValue<Boolean> doLiliesSpawn;
         public final ForgeConfigSpec.ConfigValue<Integer> bayouWeight;
         public final ForgeConfigSpec.ConfigValue<Integer> abundanceWeight;
+        public final ForgeConfigSpec.ConfigValue<Integer> yamazakuraWeight;
         public final ForgeConfigSpec.ConfigValue<Boolean> doSmallDarkOaksSpawn;
         public final ForgeConfigSpec.ConfigValue<Boolean> whitelist;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> flowerBiomes;
@@ -56,7 +57,17 @@ public class BayouBluesConfig {
                 "Abundance (flower fields) Region weight. Same dilution rule as bayou_weight: "
                 + "share = weight / (weight + 10 + other regions).")
                 .define("abundance_weight", 2);
-            
+
+            // Hanami（山樱森林）Region 的权重。合并后新增该 Region 会稀释各 Region 地盘：
+            // vanilla10 + bayou10 + abundance2 共 22（bayou 45.5%），加 yamazakura10 后总 32
+            // （bayou 31.25%）。这是用户已接受的行为，bayou_weight 保持 10 不动。
+            this.yamazakuraWeight = builder.comment(
+                "Hanami (yamazakura forest) Region weight. Adds a new region, diluting every "
+                + "existing region's world share: vanilla10+bayou10+abundance2=22 (bayou 45.5%) "
+                + "becomes 32 with yamazakura10 (bayou 31.25%). bayou_weight is intentionally "
+                + "left at 10; the dilution is accepted. Requires restart.")
+                .define("yamazakura_weight", 10);
+
             builder.pop();
 
             // ── 开花橡树（原 Fruitful，已并入）─────────────────────────────────
