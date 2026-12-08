@@ -14,8 +14,12 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * 三个效果（均为空壳）+ 三瓶药水。药水酿造配方在 H4。
+ * 两个效果（均为空壳）+ 三瓶药水。药水酿造配方在 H4。
  * 颜色/类别照 1.16（方案 §5.3）。
+ *
+ * <p><b>注意：原「滋养 nourishing」已删除（合并方案 D14 / §5.12）。</b>它与 Fruitful 的
+ * 「维持 sustaining」可观测行为完全一致（吃东西额外回饥饿），属重复种类；已整体并入
+ * {@code FruitfulEffects.SUSTAINING}，山樱桃汁 / 黑森林蛋糕改指向维持，图标沿用维持的苹果。
  */
 public class HanamiEffects {
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Hanami.MODID);
@@ -23,8 +27,6 @@ public class HanamiEffects {
 
     public static final RegistryObject<MobEffect> INSTABILITY = EFFECTS.register("instability",
             () -> new HanamiMobEffect(MobEffectCategory.NEUTRAL, 0xDEC685));
-    public static final RegistryObject<MobEffect> NOURISHING = EFFECTS.register("nourishing",
-            () -> new HanamiMobEffect(MobEffectCategory.BENEFICIAL, 0xFFF705));
     public static final RegistryObject<MobEffect> UNSALUTARY = EFFECTS.register("unsalutary",
             () -> new HanamiMobEffect(MobEffectCategory.HARMFUL, 0xB4D17D));
 
