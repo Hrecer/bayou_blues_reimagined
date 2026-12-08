@@ -22,8 +22,9 @@ public class BayouBluesTerraBlender {
         }
 
         // ── 山樱森林（原 Hanami，已并入）────────────────────────────────
-        // H1 注册空 addBiomes 的骨架 Region：TerraBlender 的 InitialLayer 会过滤掉不吐气候点
-        // 的 Region，故此时不进入权重表、不稀释 bayou 份额。H6 填三道筛子后才真正生效。
+        // 独立 Region（权重走 yamazakuraWeight，默认 10），只接管 forest 的精选气候子集
+        // （排除河谷/低地正区、只留近内陆）。加 Region 后 bayou 世界占比从 45.5% 稀释到 31.25%
+        // （用户已接受，bayou_weight 保持 10 不动）。详见 HanamiRegion。
         int yamazakuraWeight = BayouBluesConfig.COMMON.yamazakuraWeight.get();
         if (yamazakuraWeight > 0) {
             Regions.register(new HanamiRegion(yamazakuraWeight));
