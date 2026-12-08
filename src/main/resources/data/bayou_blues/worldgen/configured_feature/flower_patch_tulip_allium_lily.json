@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:simple_random_selector",
+  "config": {
+    "features": [
+      {
+        "feature": "bayou_blues:flower_patch_tulip",
+        "placement": []
+      },
+      {
+        "feature": "bayou_blues:flower_patch_allium",
+        "placement": []
+      },
+      {
+        "feature": "bayou_blues:flower_patch_lily_of_the_valley",
+        "placement": []
+      }
+    ]
+  }
+}

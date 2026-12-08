@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_pressure_plate",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "bayou_blues:yamazakura_planks"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:yamazakura_pressure_plate"
+  }
+}

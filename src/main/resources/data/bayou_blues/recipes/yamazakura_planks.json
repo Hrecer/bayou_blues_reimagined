@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "bayou_blues:yamazakura_logs"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:yamazakura_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "block/slab",
+  "textures": {
+    "bottom": "bayou_blues:block/yamazakura_planks",
+    "top": "bayou_blues:block/yamazakura_planks",
+    "side": "bayou_blues:block/yamazakura_planks"
+  }
+}

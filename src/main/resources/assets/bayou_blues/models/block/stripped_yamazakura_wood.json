@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "bayou_blues:block/stripped_yamazakura_log",
+    "side": "bayou_blues:block/stripped_yamazakura_log"
+  }
+}

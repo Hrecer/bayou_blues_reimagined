@@ -1,0 +1,6 @@
+{
+  "parent": "block/flower_pot_cross",
+  "textures": {
+    "plant": "bayou_blues:block/azalea_bush_pot"
+  }
+}

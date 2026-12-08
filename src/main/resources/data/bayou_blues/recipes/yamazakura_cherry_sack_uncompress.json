@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "bayou_blues:yamazakura_cherry_sack"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:yamazakura_cherries",
+    "count": 9
+  },
+  "conditions": [
+    {
+      "type": "quark:flag",
+      "flag": "apple_crate"
+    }
+  ]
+}

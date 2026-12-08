@@ -1,0 +1,22 @@
+{
+  "textures": {
+    "particle": "bayou_blues:block/black_forest_gateau_side",
+    "bottom": "bayou_blues:block/black_forest_gateau_bottom",
+    "top": "bayou_blues:block/black_forest_gateau_top",
+    "side": "bayou_blues:block/black_forest_gateau_side",
+    "inside": "bayou_blues:block/black_forest_gateau_inner"
+  },
+  "elements": [
+    {   "from": [ 13, 0, 1 ],
+      "to": [ 15, 15, 15 ],
+      "faces": {
+        "down":  { "texture": "#bottom", "cullface": "down" },
+        "up":    { "texture": "#top" },
+        "north": { "texture": "#side" },
+        "south": { "texture": "#side" },
+        "west":  { "texture": "#inside" },
+        "east":  { "texture": "#side" }
+      }
+    }
+  ]
+}

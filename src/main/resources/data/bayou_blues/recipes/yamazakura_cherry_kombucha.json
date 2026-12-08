@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "bayou_blues:yamazakura_cherry_juice"
+    },
+    {
+      "item": "bayou_blues:yamazakura_cherry_juice"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:spider_eye"
+    },
+    {
+      "item": "bayou_blues:yamazakura_flower"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:yamazakura_cherry_kombucha",
+    "count": 2
+  }
+}

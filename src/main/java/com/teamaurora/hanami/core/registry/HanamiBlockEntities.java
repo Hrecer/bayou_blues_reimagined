@@ -1,12 +1,34 @@
 package com.teamaurora.hanami.core.registry;
 
+import com.teamaurora.hanami.common.blockentity.YamazakuraBeehiveBlockEntity;
+import com.teamaurora.hanami.common.blockentity.YamazakuraChestBlockEntity;
+import com.teamaurora.hanami.common.blockentity.YamazakuraTrappedChestBlockEntity;
 import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
 
-/** 骨架（H1）：方块实体注册器，内容在 H3 填充。 */
+/**
+ * 方块实体注册表。普通箱/陷阱箱各一个类型（陷阱箱需独立类型才能注册
+ * trapped 贴图渲染器）；蜂巢一个类型。
+ *
+ * <p>{@link #register()} 必须在 {@link HanamiBlocks} 的方块条目就绪后调用（方块字段引用）。
+ */
 public class HanamiBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Hanami.MODID);
+
+    public static RegistryObject<BlockEntityType<YamazakuraChestBlockEntity>> YAMAZAKURA_CHEST;
+    public static RegistryObject<BlockEntityType<YamazakuraTrappedChestBlockEntity>> YAMAZAKURA_TRAPPED_CHEST;
+    public static RegistryObject<BlockEntityType<YamazakuraBeehiveBlockEntity>> YAMAZAKURA_BEEHIVE;
+
+    public static void register() {
+        YAMAZAKURA_CHEST = BLOCK_ENTITIES.register("yamazakura_chest", () -> BlockEntityType.Builder.of(
+                YamazakuraChestBlockEntity::new, HanamiBlocks.YAMAZAKURA_CHEST.get()).build(null));
+        YAMAZAKURA_TRAPPED_CHEST = BLOCK_ENTITIES.register("yamazakura_trapped_chest", () -> BlockEntityType.Builder.of(
+                YamazakuraTrappedChestBlockEntity::new, HanamiBlocks.YAMAZAKURA_TRAPPED_CHEST.get()).build(null));
+        YAMAZAKURA_BEEHIVE = BLOCK_ENTITIES.register("yamazakura_beehive", () -> BlockEntityType.Builder.of(
+                YamazakuraBeehiveBlockEntity::new, HanamiBlocks.YAMAZAKURA_BEEHIVE.get()).build(null));
+    }
 }

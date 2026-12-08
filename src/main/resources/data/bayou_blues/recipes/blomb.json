@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X#X",
+    "#X#",
+    "X#X"
+  ],
+  "key": {
+    "X": [
+      {
+        "item": "bayou_blues:yamazakura_flower"
+      }
+    ],
+    "#": {
+      "item": "minecraft:gunpowder"
+    }
+  },
+  "result": {
+    "item": "bayou_blues:blomb",
+    "count": 3
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "bayou_blues:single_state_patch",
+  "config": {
+    "tries": 64,
+    "xz_spread": 7,
+    "y_spread": 3,
+    "project": true,
+    "to_place": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "bayou_blues:azalea_bush"
+      }
+    }
+  }
+}
