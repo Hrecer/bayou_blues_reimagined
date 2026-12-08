@@ -31,9 +31,10 @@ import net.minecraftforge.common.ForgeHooks;
  * 薰衣草：三阶段生长（AGE 0–2）。
  * <ul>
  *   <li>AGE 0 为矮模型，AGE 1–2 为高模型；</li>
- *   <li>age 2 → 高薰衣草必须种在粗泥上；age 0→1、1→2 直接生长；</li>
+ *   <li>age 2 → 高薰衣草必须种在砂土（coarse_dirt）上；age 0→1、1→2 直接生长；</li>
  *   <li>右键 AGE &gt; 1 收获 1 个薰衣草并重置到 AGE 0；</li>
- *   <li>手持剪刀时不响应（留给剪刀剪取逻辑）。</li>
+ *   <li>手持骨粉时不响应（PASS，让骨粉的 useOn 接管催熟；否则 1.20.1 的 use() 先于 useOn()，
+ *       会把成熟株直接收掉、骨粉永远催不熟）。</li>
  * </ul>
  * <p>上游 1.16.5 的属性是 age 0–2，但生长判断写成 {@code j<3} / {@code j==2}（AGE_3 语义），
  * 直接照搬会得到「满级还能骨粉」「age 1→2 反而要粗泥」。这里按 AGE_2 自洽语义重写，
@@ -99,7 +100,9 @@ public class LavenderBlock extends BushBlock implements BonemealableBlock {
         if (age <= 1) {
             return super.use(state, level, pos, player, hand, hit);
         }
-        if (player.getItemInHand(hand).is(Items.SHEARS)) {
+        // 手持骨粉 → PASS，让 BoneMealItem.useOn 接管催熟。上游 1.16(mK=BONE_MEAL)/1.18 均如此；
+        // 若误写成 SHEARS，1.20.1 的 use() 会先于 useOn() 把成熟株收掉，骨粉永远催不熟。
+        if (player.getItemInHand(hand).is(Items.BONE_MEAL)) {
             return InteractionResult.PASS;
         }
         popResource(level, pos, new ItemStack(FlowerItems.LAVENDER.get(), 1));
