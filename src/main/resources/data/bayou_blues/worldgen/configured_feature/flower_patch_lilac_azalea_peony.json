@@ -3,7 +3,7 @@
   "config": {
     "features": [
       {
-        "feature": "bayou_blues:flower_patch_lilac",
+        "feature": "bayou_blues:yamazakura_flower_patch_lilac",
         "placement": []
       },
       {
@@ -11,7 +11,7 @@
         "placement": []
       },
       {
-        "feature": "bayou_blues:flower_patch_peony",
+        "feature": "bayou_blues:yamazakura_flower_patch_peony",
         "placement": []
       }
     ]
