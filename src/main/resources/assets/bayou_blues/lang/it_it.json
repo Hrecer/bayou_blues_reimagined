@@ -135,5 +135,6 @@
   "block.bayou_blues.flowering_oak_sapling": "Arboscello di quercia fiorente",
   "block.bayou_blues.potted_flowering_oak_sapling": "Arboscello di quercia fiorente in vaso",
   "effect.bayou_blues.sustaining": "Sostenimento",
-  "item.bayou_blues.baked_apple": "Mela al forno"
+  "item.bayou_blues.baked_apple": "Mela al forno",
+  "itemGroup.better_badlands": "Badlands Migliorati"
 }

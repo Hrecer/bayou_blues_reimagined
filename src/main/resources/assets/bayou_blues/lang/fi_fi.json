@@ -96,5 +96,6 @@
   "block.bayou_blues.beard_moss_block": "Naavakuutio",
   "block.bayou_blues.beard_moss": "Naava",
 
-  "block.bayou_blues.giant_fern": "Jättiläissaniainen"
+  "block.bayou_blues.giant_fern": "Jättiläissaniainen",
+  "itemGroup.better_badlands": "Paremmat Badlandsit"
 }
