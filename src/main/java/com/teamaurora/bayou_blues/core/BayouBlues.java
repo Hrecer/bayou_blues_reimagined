@@ -142,8 +142,8 @@ public class BayouBlues {
             FlowerCompat.registerCompostables();
             FlowerCompat.registerFlammables();
             FlowerEffects.registerBrewingRecipes();
-            DispenserBlock.registerBehavior(FlowerItems.JACARANDA_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.JACARANDA_BOAT.get()));
-            DispenserBlock.registerBehavior(FlowerItems.REDBUD_BOAT.get(), new FlowerBoatDispenseBehavior(() -> FlowerEntities.REDBUD_BOAT.get()));
+            DispenserBlock.registerBehavior(FlowerItems.JACARANDA_BOAT.get(), new FlowerBoatDispenseBehavior<>(() -> FlowerEntities.JACARANDA_BOAT.get(), com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity::new));
+            DispenserBlock.registerBehavior(FlowerItems.REDBUD_BOAT.get(), new FlowerBoatDispenseBehavior<>(() -> FlowerEntities.REDBUD_BOAT.get(), com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity::new));
 
             // ── 开花橡树（原 Fruitful，已并入）──────────────────────────────
             com.teamaurora.fruitful.core.other.FruitfulCompat.registerCompostables();

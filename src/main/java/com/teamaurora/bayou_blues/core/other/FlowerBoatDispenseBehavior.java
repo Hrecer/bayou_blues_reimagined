@@ -1,12 +1,13 @@
 package com.teamaurora.bayou_blues.core.other;
 
-import com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity;
+import com.teamaurora.bayou_blues.common.entity.BoatFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DispenserBlock;
@@ -16,13 +17,16 @@ import java.util.function.Supplier;
 
 /**
  * 船发射器行为，对齐原版 {@link net.minecraft.core.dispenser.BoatDispenseItemBehavior}。
+ * 通过实体工厂生成对应船种，供多种木材船复用。
  */
-public class FlowerBoatDispenseBehavior extends DefaultDispenseItemBehavior {
+public class FlowerBoatDispenseBehavior<T extends Boat> extends DefaultDispenseItemBehavior {
     private final DefaultDispenseItemBehavior defaultBehavior = new DefaultDispenseItemBehavior();
-    private final Supplier<EntityType<FlowerBoatEntity>> boatType;
+    private final Supplier<EntityType<T>> boatType;
+    private final BoatFactory<T> factory;
 
-    public FlowerBoatDispenseBehavior(Supplier<EntityType<FlowerBoatEntity>> boatType) {
+    public FlowerBoatDispenseBehavior(Supplier<EntityType<T>> boatType, BoatFactory<T> factory) {
         this.boatType = boatType;
+        this.factory = factory;
     }
 
     @Override
@@ -45,7 +49,7 @@ public class FlowerBoatDispenseBehavior extends DefaultDispenseItemBehavior {
             yOffset = 0.0D;
         }
 
-        FlowerBoatEntity boat = new FlowerBoatEntity(this.boatType.get(), level, x, y + yOffset, z);
+        T boat = this.factory.create(this.boatType.get(), level, x, y + yOffset, z);
         boat.setYRot(direction.toYRot());
         level.addFreshEntity(boat);
         stack.shrink(1);

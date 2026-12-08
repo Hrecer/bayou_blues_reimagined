@@ -3,7 +3,6 @@ package com.teamaurora.bayou_blues.client.renderer.boat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -13,14 +12,15 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.vehicle.Boat;
 import org.joml.Quaternionf;
 
 import javax.annotation.Nonnull;
 
 /**
- * 木材船渲染器：原版船模型 + 本模组贴图。
+ * 木材船渲染器：原版船模型 + 指定贴图。泛型化后可供多种木材船复用。
  */
-public class FlowerBoatRenderer extends EntityRenderer<FlowerBoatEntity> {
+public class FlowerBoatRenderer<T extends Boat> extends EntityRenderer<T> {
     // 1.20.1 只有 withDefaultNamespace 之外的写法可用，避免 1.21 API
     private static final ModelLayerLocation BOAT_LAYER =
             new ModelLayerLocation(new ResourceLocation("minecraft", "boat/oak"), "main");
@@ -36,7 +36,7 @@ public class FlowerBoatRenderer extends EntityRenderer<FlowerBoatEntity> {
     }
 
     @Override
-    public void render(FlowerBoatEntity boat, float entityYaw, float partialTicks, PoseStack poseStack,
+    public void render(T boat, float entityYaw, float partialTicks, PoseStack poseStack,
                        @Nonnull MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.375F, 0.0F);
@@ -68,7 +68,7 @@ public class FlowerBoatRenderer extends EntityRenderer<FlowerBoatEntity> {
 
     @Override
     @Nonnull
-    public ResourceLocation getTextureLocation(@Nonnull FlowerBoatEntity entity) {
+    public ResourceLocation getTextureLocation(@Nonnull T entity) {
         return this.texture;
     }
 }
