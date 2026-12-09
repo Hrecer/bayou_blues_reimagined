@@ -186,6 +186,10 @@ public class KindlingBurnData extends SavedData {
                 level.random.nextFloat() * 0.4F + 0.8F);
         for (Direction direction : Direction.values()) {
             BlockPos neighborPos = pos.relative(direction);
+            // 未加载区块的邻居不 getBlockState（会强制加载）；反正该区块没加载，玩家也看不到留火。
+            if (!level.hasChunksAt(neighborPos, neighborPos)) {
+                continue;
+            }
             BlockState neighbor = level.getBlockState(neighborPos);
             if (neighbor.isFlammable(level, neighborPos, direction.getOpposite())) {
                 level.setBlock(pos, Blocks.FIRE.defaultBlockState(), 3);
