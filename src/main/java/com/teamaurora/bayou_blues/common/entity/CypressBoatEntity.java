@@ -1,6 +1,5 @@
 package com.teamaurora.bayou_blues.common.entity;
 
-import com.teamaurora.bayou_blues.core.registry.BayouBluesEntities;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesItems;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.Boat;
@@ -17,8 +16,8 @@ public class CypressBoatEntity extends Boat {
         super(type, level);
     }
 
-    public CypressBoatEntity(Level level, double x, double y, double z) {
-        this(BayouBluesEntities.CYPRESS_BOAT.get(), level);
+    public CypressBoatEntity(EntityType<? extends Boat> type, Level level, double x, double y, double z) {
+        this(type, level);
         this.setPos(x, y, z);
         this.xo = x;
         this.yo = y;

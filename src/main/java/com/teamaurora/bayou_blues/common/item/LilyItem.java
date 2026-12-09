@@ -10,7 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -23,11 +22,11 @@ import java.util.function.Supplier;
  * @author Steven
  * @author ebo2022
  */
-public class LilyItem extends TabInsertBlockItem {
+public class LilyItem extends BlockItem {
     private final Supplier<Block> pottedFlower;
 
     public LilyItem(Supplier<Block> flower, Supplier<Block> pottedFlower, Item.Properties properties) {
-        super(() -> Items.WITHER_ROSE, flower.get(), properties);
+        super(flower.get(), properties);
         this.pottedFlower = pottedFlower;
     }
 

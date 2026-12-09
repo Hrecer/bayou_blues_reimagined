@@ -27,8 +27,8 @@ public class BayouBluesBlocks {
 
     public static final RegistryObject<Block> STRIPPED_CYPRESS_LOG = createBlock("stripped_cypress_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_LOG).mapColor(MapColor.COLOR_BROWN)));
     public static final RegistryObject<Block> STRIPPED_CYPRESS_WOOD = createBlock("stripped_cypress_wood", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD).mapColor(MapColor.COLOR_BROWN)));
-    public static final RegistryObject<Block> CYPRESS_LOG = createBlock("cypress_log", () -> new BBBlocks.LogBlock(() -> STRIPPED_CYPRESS_LOG.get(), BlockBehaviour.Properties.copy(Blocks.OAK_LOG).mapColor(MapColor.COLOR_BROWN)));
-    public static final RegistryObject<Block> CYPRESS_WOOD = createBlock("cypress_wood", () -> new BBBlocks.WoodBlock(() -> STRIPPED_CYPRESS_WOOD.get(), BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_BROWN)));
+    public static final RegistryObject<Block> CYPRESS_LOG = createBlock("cypress_log", () -> new StrippablePillarBlock(() -> STRIPPED_CYPRESS_LOG.get(), BlockBehaviour.Properties.copy(Blocks.OAK_LOG).mapColor(MapColor.COLOR_BROWN)));
+    public static final RegistryObject<Block> CYPRESS_WOOD = createBlock("cypress_wood", () -> new StrippablePillarBlock(() -> STRIPPED_CYPRESS_WOOD.get(), BlockBehaviour.Properties.copy(Blocks.OAK_WOOD).mapColor(MapColor.COLOR_BROWN)));
     public static final RegistryObject<Block> CYPRESS_PLANKS = createBlock("cypress_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS).mapColor(MapColor.WOOD)));
     public static final RegistryObject<Block> CYPRESS_SLAB = createBlock("cypress_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)));
     public static final RegistryObject<Block> CYPRESS_STAIRS = createBlock("cypress_stairs", () -> new StairBlock(CYPRESS_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)));

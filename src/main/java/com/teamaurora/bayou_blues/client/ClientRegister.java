@@ -1,7 +1,6 @@
 package com.teamaurora.bayou_blues.client;
 
 import com.teamaurora.bayou_blues.client.particle.TwigParticle;
-import com.teamaurora.bayou_blues.client.renderer.boat.CypressBoatRenderer;
 import com.teamaurora.bayou_blues.client.renderer.boat.FlowerBoatRenderer;
 import com.teamaurora.bayou_blues.client.renderer.entity.living.ScreecherRenderer;
 import com.teamaurora.bayou_blues.common.block.LeafCarpetBlock;
@@ -66,7 +65,8 @@ public class ClientRegister {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(BayouBluesEntities.CYPRESS_BOAT.get(), CypressBoatRenderer::new);
+        event.registerEntityRenderer(BayouBluesEntities.CYPRESS_BOAT.get(),
+                ctx -> new FlowerBoatRenderer<>(ctx, BayouBlues.location("textures/entity/boat/cypress.png")));
         BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
         BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
 
