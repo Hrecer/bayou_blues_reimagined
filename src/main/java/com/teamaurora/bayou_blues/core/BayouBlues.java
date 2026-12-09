@@ -5,7 +5,6 @@ import com.teamaurora.bayou_blues.core.forge.ConditionalBiomeModifier;
 import com.teamaurora.bayou_blues.core.forge.ConfigCondition;
 import com.teamaurora.bayou_blues.core.forge.CopyFeaturesBiomeModifier;
 import com.teamaurora.bayou_blues.core.other.BayouBluesCompat;
-import com.teamaurora.bayou_blues.core.other.CypressBoatDispenseBehavior;
 import com.teamaurora.bayou_blues.core.other.FlowerBoatDispenseBehavior;
 import com.teamaurora.bayou_blues.core.other.FlowerCompat;
 import com.teamaurora.bayou_blues.core.registry.*;
@@ -136,7 +135,9 @@ public class BayouBlues {
             BayouBluesCompat.replaceDarkOakGrower();
             BayouBluesBlocks.registerFlowerPots();
             BayouBluesEffects.registerBrewingRecipes();
-            DispenserBlock.registerBehavior(BayouBluesItems.CYPRESS_BOAT.get(), new CypressBoatDispenseBehavior());
+            DispenserBlock.registerBehavior(BayouBluesItems.CYPRESS_BOAT.get(),
+                    new FlowerBoatDispenseBehavior<>(() -> BayouBluesEntities.CYPRESS_BOAT.get(),
+                            com.teamaurora.bayou_blues.common.entity.CypressBoatEntity::new));
             BayouBluesTerraBlender.register();
             registerSignBlockEntities();
 

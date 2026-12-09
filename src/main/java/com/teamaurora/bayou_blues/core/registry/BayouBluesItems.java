@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core.registry;
 
+import com.teamaurora.bayou_blues.common.entity.CypressBoatEntity;
 import com.teamaurora.bayou_blues.common.item.*;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.world.food.FoodProperties;
@@ -15,7 +16,7 @@ import java.util.function.Supplier;
 public class BayouBluesItems {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BayouBlues.MOD_ID);
 
-    public static final RegistryObject<Item> CYPRESS_BOAT = ITEMS.register("cypress_boat", () -> new CypressBoatItem(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> CYPRESS_BOAT = ITEMS.register("cypress_boat", () -> new FlowerBoatItem<>(BayouBluesEntities.CYPRESS_BOAT, CypressBoatEntity::new, new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> CYPRESS_SIGN = createItem("cypress_sign", () -> new SignItem(new Item.Properties().stacksTo(16), BayouBluesBlocks.CYPRESS_SIGN.get(), BayouBluesBlocks.CYPRESS_WALL_SIGN.get()));
 
     public static final RegistryObject<Item> GOOSEBERRIES = createItem("gooseberries", () -> new Item(new Item.Properties().food(Foods.GOOSEBERRIES)));
