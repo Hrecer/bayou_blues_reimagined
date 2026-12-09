@@ -151,10 +151,11 @@ public class KindlingBurnData extends SavedData {
         // ① 向 6 邻居传播（无限接力：无 21 格上限，靠 map 去重防环）。
         for (Direction dir : Direction.values()) {
             BlockPos neighborPos = pos.relative(dir);
-            // 邻居所在区块未加载则不传播、也不 getBlockState（避免强制加载/误判空气）。
-            // 邻居会在其区块加载后由自身 onPlace/neighborChanged 或下次本格触发时补烧；
-            // 为稳妥，这里对未加载邻居跳过——链在该方向的接力延后到区块加载，不丢失。
             if (!level.hasChunksAt(neighborPos, neighborPos)) {
+                // 邻居在未加载区块：不能 getBlockState（会强制加载）也无法确认是否引火物，
+                // 但仍预约进队列（ignite 只写 map、不读方块、不加载）。等其区块加载后由 burnStep 处理：
+                // 是引火物则继续接力，不是则被 burnStep 的 instanceof 判断丢弃。这样链不会在区块边界断掉。
+                this.ignite(level, neighborPos);
                 continue;
             }
             BlockState neighbor = level.getBlockState(neighborPos);
