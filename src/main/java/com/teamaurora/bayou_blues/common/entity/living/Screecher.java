@@ -209,7 +209,7 @@ public class Screecher extends PathfinderMob implements GeoEntity {
         public void start() {
             this.screecher.setScreeching(true);
             this.screecher.level().playSound(null, this.screecher, this.screecher.getScreechSound(),
-                    SoundSource.NEUTRAL, 2.0F, this.screecher.getSoundVolume());
+                    SoundSource.NEUTRAL, 2.0F, this.screecher.getVoicePitch());
         }
 
         @Override
