@@ -96,11 +96,6 @@ public class KindlingBurnData extends SavedData {
         return tag;
     }
 
-    /** 该位置是否已在燃烧队列中。 */
-    public boolean isBurning(BlockPos pos) {
-        return this.burning.containsKey(pos);
-    }
-
     /**
      * 把某格加入燃烧队列（若尚未在队列）。返回 {@code true} 表示本次新加入（调用方据此决定是否设置
      * {@code BURN_DISTANCE=1} 的状态/触发方块更新），{@code false} 表示已在队列（幂等，防重入/防环）。
@@ -156,11 +151,18 @@ public class KindlingBurnData extends SavedData {
         // ① 向 6 邻居传播（无限接力：无 21 格上限，靠 map 去重防环）。
         for (Direction dir : Direction.values()) {
             BlockPos neighborPos = pos.relative(dir);
+            // 邻居所在区块未加载则不传播、也不 getBlockState（避免强制加载/误判空气）。
+            // 邻居会在其区块加载后由自身 onPlace/neighborChanged 或下次本格触发时补烧；
+            // 为稳妥，这里对未加载邻居跳过——链在该方向的接力延后到区块加载，不丢失。
+            if (!level.hasChunksAt(neighborPos, neighborPos)) {
+                continue;
+            }
             BlockState neighbor = level.getBlockState(neighborPos);
             if (neighbor.getBlock() instanceof IKindling) {
-                if (neighbor.getValue(IKindling.BURN_DISTANCE) == 0 && !this.burning.containsKey(neighborPos)) {
-                    // 邻居已在相邻 tick 内会由它的 onPlace 触发一次 ignite，这里显式排程保证传播。
-                    if (this.ignite(level, neighborPos)) {
+                // 只要邻居不在队列就补入队（不论其 BURN_DISTANCE 是否已>0）：
+                // 防止"状态残留 BURN_DISTANCE=1 却不在队列"的方块永不烧毁（存档加载/外部 setBlock 造成）。
+                if (!this.burning.containsKey(neighborPos) && this.ignite(level, neighborPos)) {
+                    if (neighbor.getValue(IKindling.BURN_DISTANCE) == 0) {
                         level.setBlock(neighborPos, neighbor.setValue(IKindling.BURN_DISTANCE, 1), 3);
                     }
                 }
