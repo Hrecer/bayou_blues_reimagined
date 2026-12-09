@@ -3,7 +3,6 @@ package com.teamaurora.bayou_blues.common.block.badlands;
 import com.teamaurora.bayou_blues.common.block.thatch.ThatchVerticalSlabBlock;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocksBadlands;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -41,11 +40,6 @@ public class KindlingVerticalSlabBlock extends ThatchVerticalSlabBlock implement
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean isMoving) {
         this.onPlaceKindling(state, level, pos, oldState, isMoving);
-    }
-
-    @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        this.tickKindling(state, level, pos, random);
     }
 
     @Override

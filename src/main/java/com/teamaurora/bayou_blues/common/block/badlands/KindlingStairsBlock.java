@@ -2,7 +2,6 @@ package com.teamaurora.bayou_blues.common.block.badlands;
 
 import com.teamaurora.bayou_blues.common.block.BBBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -68,12 +67,6 @@ public class KindlingStairsBlock extends BBBlocks.ThatchStairBlock implements IK
     public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos fromPos, boolean isMoving) {
         this.neighborChangedKindling(state, level, pos, block, fromPos, isMoving);
         super.neighborChanged(state, level, pos, block, fromPos, isMoving);
-    }
-
-    @Override
-    public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
-        this.tickKindling(state, level, pos, rand);
-        super.tick(state, level, pos, rand);
     }
 
     @Override

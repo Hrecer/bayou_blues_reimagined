@@ -1,6 +1,5 @@
 package com.teamaurora.bayou_blues.common.block.badlands;
 
-import com.teamaurora.bayou_blues.core.registry.BayouBluesParticles;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,45 +16,46 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.TntBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * 引火物接口，按 Better Badlands 1.16.5（master，1.0.5）逐行移植。
+ * 引火物接口。原按 Better Badlands 1.16.5 移植，燃烧链在 D18 改为<b>世界级集中调度</b>
+ * （{@link KindlingBurnData}），以支持<b>无限接力</b>并规避原版 {@code scheduleTick} 的
+ * 21 格上限与 (pos,block) 去重吞 tick 两大硬伤。详见 {@link KindlingBurnData} 类注释。
  *
- * <p>燃烧链：点燃（burn_distance=1）→ 30 tick 后向四邻蔓延（每格 +1，上限 21）
- * 并把自身置为 burned → 下一 tick 爆出碎枝粒子、移除自身；若此时邻接可燃方块，
- * 则在本格放火（原版的 <code>catchFire + setBlockState(FIRE)</code> 净效果）。
- * 邻接岩浆时方块无掉落销毁（放置/邻居更新两条路径）。
+ * <p>本接口只保留：状态属性、点燃统一入口、交互/邻居/放置/投射物/动画等<b>触发</b>逻辑；
+ * 真正的"何时烧毁、向哪传播、如何烧毁"全部下沉到 {@link KindlingBurnData#tick(ServerLevel)}。
  *
- * <p><b>与原版唯一的行为差异</b>：原版只在方块放置时安排一次 30 tick 计时器，
- * 若放置超时后再用打火石点燃，状态会停在 burn_distance=1 永远不推进（卡死缺陷）。
- * 这里在所有点燃路径（打火石/火焰弹/火焰邻居/投射物/邻火刻）都补了一次排程，
- * 保证燃烧链必然启动；其余数值（30 tick 节奏、1/21 上限、粒子与音效）与原版一致。
+ * <p>{@code BURN_DISTANCE} 现仅作"是否燃烧中(>0)"的视觉标记（驱动冒火动画），<b>不再有 21 上限含义</b>；
+ * 点燃时统一置 1，烧毁时整块变空气。{@code IS_BURNED} 保留以兼容旧存档状态与 blockstate 定义。
  */
 public interface IKindling {
     IntegerProperty BURN_DISTANCE = IntegerProperty.create("burn_distance", 0, 21);
     BooleanProperty IS_BURNED = BooleanProperty.create("is_burned");
-    int TO_SCHEDULE = 30;
 
-    /** 原版 getEquation：dist ≤ 21 时恒为 0，即自毁相位在下一 tick 执行。 */
-    static int getEquation(int x) {
-        int i = 8;
-        return (x * (x / 5)) / (25 * i);
-    }
-
-    default void ignite(Level level, BlockPos pos, BlockState state) {
-        level.setBlock(pos, state.setValue(BURN_DISTANCE, 1), 3);
-        level.scheduleTick(pos, state.getBlock(), TO_SCHEDULE);
+    /**
+     * 统一点燃入口：设 {@code BURN_DISTANCE=1} 并加入 {@link KindlingBurnData} 燃烧队列。
+     * 幂等——已在队列则无操作（防重入/防环）。仅服务端执行。
+     */
+    static void ignite(Level level, BlockPos pos) {
+        if (level.isClientSide || !(level instanceof ServerLevel serverLevel)) {
+            return;
+        }
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof IKindling)) {
+            return;
+        }
+        if (KindlingBurnData.get(serverLevel).ignite(serverLevel, pos)) {
+            level.setBlock(pos, state.setValue(BURN_DISTANCE, 1), 3);
+        }
     }
 
     default void onProjectileHitKindling(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         if (!level.isClientSide && projectile.isOnFire()) {
-            this.ignite(level, hit.getBlockPos(), state);
+            ignite(level, hit.getBlockPos());
         }
     }
 
@@ -64,7 +64,7 @@ public interface IKindling {
         if (stack.is(Items.FLINT_AND_STEEL) || stack.is(Items.FIRE_CHARGE)) {
             level.playSound(player, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.PLAYERS, 1.0F, level.getRandom().nextFloat() * 0.4F + 0.8F);
             if (!level.isClientSide) {
-                this.ignite(level, pos, state);
+                ignite(level, pos);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -88,7 +88,7 @@ public interface IKindling {
         if (lava) {
             level.destroyBlock(pos, false);
         } else if (fire) {
-            this.ignite(level, pos, state);
+            ignite(level, pos);
         }
     }
 
@@ -106,55 +106,10 @@ public interface IKindling {
         if (lava) {
             level.destroyBlock(pos, false);
         } else {
-            level.scheduleTick(pos, state.getBlock(), TO_SCHEDULE);
-        }
-    }
-
-    default void tickKindling(BlockState state, ServerLevel level, BlockPos pos, RandomSource rand) {
-        int dist = state.getValue(BURN_DISTANCE);
-        if (state.getValue(IS_BURNED)) {
-            VoxelShape shape = state.getShape(level, pos);
-            double x = pos.getX() + Math.min(shape.max(Direction.Axis.X), rand.nextDouble()) * 0.1D;
-            double y = pos.getY() + Math.min(shape.max(Direction.Axis.Y), rand.nextDouble());
-            double z = pos.getZ() + Math.min(shape.max(Direction.Axis.Z), rand.nextDouble()) * 0.1D;
-            level.sendParticles(ParticleTypes.LAVA, x, y, z, rand.nextInt(5) + 1, rand.nextFloat(), rand.nextFloat(), rand.nextFloat(), 0.0D);
-            level.sendParticles(BayouBluesParticles.TWIG.get(), x, y, z, rand.nextInt(10) + 5, rand.nextFloat(), rand.nextFloat(), rand.nextFloat(), 0.0D);
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
-            level.playSound(null, pos, SoundEvents.GENERIC_BURN, SoundSource.PLAYERS, 1.0F, rand.nextFloat() * 0.4F + 0.8F);
-            for (Direction direction : Direction.values()) {
-                BlockPos neighborPos = pos.relative(direction);
-                BlockState neighbor = level.getBlockState(neighborPos);
-                if (neighbor.isFlammable(level, neighborPos, direction.getOpposite())) {
-                    level.setBlock(pos, Blocks.FIRE.defaultBlockState(), 3);
-                    if (neighbor.getBlock() instanceof TntBlock) {
-                        level.setBlock(neighborPos, Blocks.AIR.defaultBlockState(), 3);
-                    }
-                }
-            }
-            return;
-        }
-        if (dist > 0) {
-            level.playSound(null, pos, SoundEvents.FIRE_AMBIENT, SoundSource.PLAYERS, 1.0F, rand.nextFloat() * 0.4F + 0.8F);
-            if (dist < 21) {
-                for (Direction dir : Direction.values()) {
-                    BlockPos neighborPos = pos.relative(dir);
-                    BlockState neighbor = level.getBlockState(neighborPos);
-                    if (neighbor.getBlock() instanceof IKindling) {
-                        if (neighbor.getValue(BURN_DISTANCE) == 0) {
-                            level.setBlock(neighborPos, neighbor.setValue(BURN_DISTANCE, dist + 1), 3);
-                            level.scheduleTick(neighborPos, neighbor.getBlock(), TO_SCHEDULE);
-                        }
-                    } else if (neighbor.getBlock() instanceof TntBlock) {
-                        neighbor.getBlock().onCaughtFire(neighbor, level, neighborPos, dir.getOpposite(), null);
-                    }
-                }
-            }
-            level.setBlock(pos, state.setValue(IS_BURNED, true), 3);
-            level.scheduleTick(pos, state.getBlock(), getEquation(dist));
-        } else {
+            // 邻接火则自动点燃（原版"放置时安排一次 tick 检查邻火"的等价语义）。
             for (Direction dir : Direction.values()) {
                 if (level.getBlockState(pos.relative(dir)).is(Blocks.FIRE)) {
-                    this.ignite(level, pos, state);
+                    ignite(level, pos);
                     break;
                 }
             }
