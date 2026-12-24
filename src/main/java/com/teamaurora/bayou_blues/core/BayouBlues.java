@@ -11,8 +11,11 @@ import com.teamaurora.bayou_blues.core.registry.*;
 import com.teamaurora.bayou_blues.core.terrablender.BayouBluesTerraBlender;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.DispenserBlock;
-import net.minecraft.world.level.block.SignBlock;
+import net.minecraft.world.level.block.StandingSignBlock;
+import net.minecraft.world.level.block.WallHangingSignBlock;
+import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.crafting.CraftingHelper;
@@ -162,24 +165,38 @@ public class BayouBlues {
     }
 
     /**
-     * 把本模组的告示牌并入原版 minecraft:sign 的 validBlocks，否则 BE 入区校验失败、告示牌不可用。
+     * 把本模组的告示牌并入原版 BE 的 validBlocks，否则 BE 入区校验失败、告示牌不可用。
      * 先读后写：与 Quark 同样追加而非覆盖，双方执行顺序无关。
+     * 立牌与挂牌必须分流：1.20.1 里 CeilingHangingSignBlock/WallHangingSignBlock 也 extends
+     * SignBlock，只按 SignBlock 判定会把挂牌塞进 SIGN（原 Enhanced Mushrooms 并入后带挂牌，
+     * 故在此一次性覆盖双方；宿主当前无挂牌，本次改写对现有内容等价）。
      */
     public static void registerSignBlockEntities() {
-        Set<Block> toAdd = new HashSet<>();
+        Set<Block> signs = new HashSet<>();
+        Set<Block> hanging = new HashSet<>();
         for (Block block : ForgeRegistries.BLOCKS.getValues()) {
             ResourceLocation id = ForgeRegistries.BLOCKS.getKey(block);
-            if (id != null && id.getNamespace().equals(MOD_ID) && block instanceof SignBlock) {
-                toAdd.add(block);
+            if (id == null || !id.getNamespace().equals(MOD_ID)) {
+                continue;
+            }
+            if (block instanceof StandingSignBlock || block instanceof WallSignBlock) {
+                signs.add(block);
+            } else if (block instanceof CeilingHangingSignBlock || block instanceof WallHangingSignBlock) {
+                hanging.add(block);
             }
         }
-        if (toAdd.isEmpty()) {
-            return;
+        if (!signs.isEmpty()) {
+            BlockEntityType.SIGN.validBlocks = ImmutableSet.<Block>builder()
+                    .addAll(BlockEntityType.SIGN.validBlocks)
+                    .addAll(signs)
+                    .build();
         }
-        BlockEntityType.SIGN.validBlocks = ImmutableSet.<Block>builder()
-                .addAll(BlockEntityType.SIGN.validBlocks)
-                .addAll(toAdd)
-                .build();
+        if (!hanging.isEmpty()) {
+            BlockEntityType.HANGING_SIGN.validBlocks = ImmutableSet.<Block>builder()
+                    .addAll(BlockEntityType.HANGING_SIGN.validBlocks)
+                    .addAll(hanging)
+                    .build();
+        }
     }
 
     public static ResourceLocation location(String path) {
