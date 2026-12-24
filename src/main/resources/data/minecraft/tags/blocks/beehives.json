@@ -13,6 +13,7 @@
       "id": "bayou_blues:redbud_beehive",
       "required": false
     },
-    "bayou_blues:yamazakura_beehive"
+    "bayou_blues:yamazakura_beehive",
+    "#blueprint:wooden_beehives"
   ]
 }

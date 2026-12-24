@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "bayou_blues:beehive"
+    "bayou_blues:beehive",
+    {"id": "bayou_blues:mushroom_beehive", "required": false}
   ]
 }

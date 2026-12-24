@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "bayou_blues:mushroom_beehive",
+      "required": false
+    },
+    {
+      "id": "bayou_blues:brown_mushroom_beehive",
+      "required": false
+    },
+    {
+      "id": "bayou_blues:glow_shroom_beehive",
+      "required": false
+    }
+  ]
+}

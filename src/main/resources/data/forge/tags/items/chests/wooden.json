@@ -4,6 +4,8 @@
     "bayou_blues:cypress_chest",
     "bayou_blues:cypress_trapped_chest",
     "bayou_blues:yamazakura_chest",
-    "bayou_blues:yamazakura_trapped_chest"
+    "bayou_blues:yamazakura_trapped_chest",
+    "#blueprint:wooden_chests",
+    "#blueprint:wooden_trapped_chests"
   ]
 }
