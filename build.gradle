@@ -255,6 +255,12 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:environmental:4.1.2")
     runtimeOnly fg.deobf("maven.modrinth:buzzier-bees:6.0.1")
     runtimeOnly fg.deobf("maven.modrinth:woodworks:3.0.2")
+    // Boatload（熔炉船/大船）：Enhanced Mushrooms 并入后 integration/EMBoatTypes 需要它的
+    // 编译类路径，故 compileOnly；mods.toml 声明为 mandatory=false，dev 另接 runtimeOnly 才能验收联动。
+    // 版本号 5.0.1 在此处解析到的就是 Forge 构建（已解包核对缓存 jar：含 META-INF/mods.toml、
+    // 无 fabric.mod.json），不同于 GeckoLib/JEI 那两条必须用 version ID 的坑。
+    compileOnly fg.deobf("maven.modrinth:boatload:5.0.1")
+    runtimeOnly fg.deobf("maven.modrinth:boatload:5.0.1")
     // Blueprint: Environmental / Buzzier Bees / Woodworks 的强制前置，仅 dev 运行时。
     runtimeOnly fg.deobf("maven.modrinth:blueprint:7.1.5")
 

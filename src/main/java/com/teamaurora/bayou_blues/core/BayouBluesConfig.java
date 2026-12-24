@@ -18,6 +18,8 @@ public class BayouBluesConfig {
         public final ForgeConfigSpec.ConfigValue<Boolean> doSmallDarkOaksSpawn;
         public final ForgeConfigSpec.ConfigValue<Boolean> whitelist;
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> flowerBiomes;
+        public final ForgeConfigSpec.ConfigValue<Boolean> capsStrippable;
+        public final ForgeConfigSpec.ConfigValue<Boolean> foodObtainable;
         
         Common(ForgeConfigSpec.Builder builder) {
             builder.comment("Common configurations for Bayou Blues")
@@ -84,6 +86,20 @@ public class BayouBluesConfig {
                         "minecraft:windswept_forest",
                         "minecraft:flower_forest"
                 ), o -> o instanceof String);
+
+            builder.pop();
+
+            // ── 蘑菇（原 Enhanced Mushrooms，已并入）──────────────────────────────
+            // 键名沿用原模组（strippable_mushroom_blocks / food_obtainable），字段名沿用
+            // EMConfig.Common（capsStrippable / foodObtainable），便于读取点逐行切换。
+            builder.comment("Enhanced Mushrooms (merged) configuration").push("enhanced_mushrooms");
+
+            this.capsStrippable = builder.comment(
+                "Whether giant mushroom caps (red/brown/glow shroom) should be strippable with an axe")
+                .define("strippable_mushroom_blocks", true);
+            this.foodObtainable = builder.comment(
+                "Whether the mod's food items are obtainable in survival")
+                .define("food_obtainable", true);
 
             builder.pop();
             builder.pop();

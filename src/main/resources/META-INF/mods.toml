@@ -83,6 +83,15 @@ versionRange = "[3.0,)"
 ordering = "AFTER"
 side = "BOTH"
 
+# Boatload 可选联动：蘑菇木种的熔炉船/大船配方与 #boatload:furnace_boats / #boatload:large_boats
+# 标签只在装了 Boatload 时生效（配方外层 forge:mod_loaded 短路），未装时零影响。
+[[dependencies.bayou_blues]]
+modId = "boatload"
+mandatory = false
+versionRange = "[5.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
 # ── 关于 Blueprint（Team Abnormals 前置库）─────────────────────────────────────────────────
 # 历史上 Better Badlands 1.16.5 强依赖 abnormals_core；该库在 1.18+ 更名为 Blueprint。
 # 本次移植【没有】把它作为依赖引入：AbnormalsCore 提供的那几个类在本模组里都有等价实现——
