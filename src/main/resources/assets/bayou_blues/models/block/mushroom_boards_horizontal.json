@@ -1,0 +1,6 @@
+{
+  "parent": "bayou_blues:block/template_boards_horizontal",
+  "textures": {
+    "all": "bayou_blues:block/mushroom_boards"
+  }
+}

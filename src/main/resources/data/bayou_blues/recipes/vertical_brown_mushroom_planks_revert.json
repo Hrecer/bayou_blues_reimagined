@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bayou_blues:vertical_brown_mushroom_planks"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:brown_mushroom_planks"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "bayou_blues:foods_enabled"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:campfire_cooking",
+        "category": "food",
+        "cookingtime": 600,
+        "experience": 0.35,
+        "ingredient": {
+          "item": "minecraft:brown_mushroom"
+        },
+        "result": "bayou_blues:roasted_mushrooms"
+      }
+    }
+  ]
+}

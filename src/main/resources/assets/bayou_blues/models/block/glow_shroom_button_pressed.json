@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "bayou_blues:block/glow_shroom_planks"
+  }
+}

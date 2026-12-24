@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "fd_cabinet",
+  "key": {
+    "D": {
+      "item": "bayou_blues:mushroom_trapdoor"
+    },
+    "_": {
+      "item": "bayou_blues:mushroom_slab"
+    }
+  },
+  "pattern": [
+    "___",
+    "D D",
+    "___"
+  ],
+  "result": {
+    "item": "bayou_blues:mushroom_cabinet"
+  },
+  "show_notification": true
+}

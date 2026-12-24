@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "ingredients": [
+    {
+      "item": "bayou_blues:glow_shroom_vertical_slab"
+    }
+  ],
+  "result": {
+    "item": "bayou_blues:glow_shroom_slab"
+  }
+}

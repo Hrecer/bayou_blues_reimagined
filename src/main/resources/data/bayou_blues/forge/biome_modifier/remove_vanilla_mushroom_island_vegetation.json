@@ -1,0 +1,6 @@
+{
+  "type": "forge:remove_features",
+  "biomes": "minecraft:mushroom_fields",
+  "features": "minecraft:mushroom_island_vegetation",
+  "steps": "vegetal_decoration"
+}

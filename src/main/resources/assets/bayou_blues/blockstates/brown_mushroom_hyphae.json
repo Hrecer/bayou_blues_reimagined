@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "bayou_blues:block/brown_mushroom_hyphae_horizontal",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "bayou_blues:block/brown_mushroom_hyphae"
+    },
+    "axis=z": {
+      "model": "bayou_blues:block/brown_mushroom_hyphae_horizontal",
+      "x": 90
+    }
+  }
+}

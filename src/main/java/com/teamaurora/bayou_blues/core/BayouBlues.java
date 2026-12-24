@@ -97,6 +97,10 @@ public class BayouBlues {
         com.teamaurora.hanami.common.world.gen.placement.HanamiPlacementModifiers.PLACEMENT_MODIFIER_TYPES.register(modEventBus);
         com.teamaurora.hanami.core.registry.HanamiBlockEntities.register();
 
+        // ── 蘑菇（原 Enhanced Mushrooms，已并入）──────────────────────────
+        // 单行入口，注册内容全在 EnhancedMushrooms.init() 内（等价性靠逐文件 diff 对拍 EM 源）。
+        com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms.init(modEventBus);
+
         CraftingHelper.register(ConfigCondition.Serializer.INSTANCE);
 
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, BayouBluesConfig.COMMON_SPEC);
@@ -161,6 +165,9 @@ public class BayouBlues {
             com.teamaurora.hanami.core.Hanami.registerCompostables();
             com.teamaurora.hanami.core.Hanami.registerDispensers();
             com.teamaurora.hanami.core.registry.HanamiEffects.registerBrewingRecipes();
+
+            // ── 蘑菇（原 Enhanced Mushrooms，已并入）──────────────────────
+            com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms.commonSetup(event);
         });
     }
 

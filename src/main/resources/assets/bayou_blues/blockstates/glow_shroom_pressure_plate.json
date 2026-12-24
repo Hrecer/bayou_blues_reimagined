@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "bayou_blues:block/glow_shroom_pressure_plate"
+    },
+    "powered=true": {
+      "model": "bayou_blues:block/glow_shroom_pressure_plate_down"
+    }
+  }
+}

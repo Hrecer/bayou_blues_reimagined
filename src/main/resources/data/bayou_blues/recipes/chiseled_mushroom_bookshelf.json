@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "chiseled_wooden_bookshelf",
+  "key": {
+    "#": {
+      "item": "bayou_blues:mushroom_planks"
+    },
+    "X": {
+      "item": "bayou_blues:mushroom_slab"
+    }
+  },
+  "pattern": [
+    "###",
+    "XXX",
+    "###"
+  ],
+  "result": {
+    "item": "bayou_blues:chiseled_mushroom_bookshelf"
+  },
+  "show_notification": true
+}

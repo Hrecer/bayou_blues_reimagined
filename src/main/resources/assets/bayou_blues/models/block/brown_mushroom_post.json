@@ -1,0 +1,6 @@
+{
+  "parent": "quark:block/post",
+  "textures": {
+    "texture": "bayou_blues:block/brown_mushroom_stem"
+  }
+}

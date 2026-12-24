@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/ladder",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "bayou_blues:block/mushroom_ladder",
+    "texture": "bayou_blues:block/mushroom_ladder"
+  }
+}

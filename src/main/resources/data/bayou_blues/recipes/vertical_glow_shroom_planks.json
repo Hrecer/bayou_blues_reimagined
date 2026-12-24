@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "vertical_planks",
+  "key": {
+    "#": {
+      "item": "bayou_blues:glow_shroom_planks"
+    }
+  },
+  "pattern": [
+    "#",
+    "#",
+    "#"
+  ],
+  "result": {
+    "count": 3,
+    "item": "bayou_blues:vertical_glow_shroom_planks"
+  },
+  "show_notification": true
+}

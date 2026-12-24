@@ -6,7 +6,9 @@
   "refmap": "bayou_blues.refmap.json",
   "mixins": [
     "BeeMixin",
-    "GameDataBlockCallbacksMixin"
+    "GameDataBlockCallbacksMixin",
+    "GlimmeringWealdModuleMixin",
+    "HugeGlowShroomBlockMixin"
   ],
   "client": [
     "client.SoundEngineMixin"

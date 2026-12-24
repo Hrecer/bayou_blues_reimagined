@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/chiseled_bookshelf_inventory",
+  "textures": {
+    "front": "bayou_blues:block/chiseled_mushroom_bookshelf_empty",
+    "side": "bayou_blues:block/chiseled_mushroom_bookshelf_side",
+    "top": "bayou_blues:block/chiseled_mushroom_bookshelf_top"
+  }
+}

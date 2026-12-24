@@ -1,0 +1,6 @@
+{
+  "type": "forge:add_features",
+  "biomes": "minecraft:mushroom_fields",
+  "features": "bayou_blues:mushroom_field_vegetation",
+  "step": "vegetal_decoration"
+}

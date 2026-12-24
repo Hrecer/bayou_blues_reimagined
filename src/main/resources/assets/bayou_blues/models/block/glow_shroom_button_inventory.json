@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_inventory",
+  "textures": {
+    "texture": "bayou_blues:block/glow_shroom_planks"
+  }
+}

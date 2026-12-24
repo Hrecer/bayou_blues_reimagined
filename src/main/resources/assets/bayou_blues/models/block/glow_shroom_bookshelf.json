@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "bayou_blues:block/glow_shroom_planks",
+    "side": "bayou_blues:block/glow_shroom_bookshelf"
+  }
+}

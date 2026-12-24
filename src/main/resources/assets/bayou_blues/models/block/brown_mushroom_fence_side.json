@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_side",
+  "textures": {
+    "texture": "bayou_blues:block/brown_mushroom_planks"
+  }
+}

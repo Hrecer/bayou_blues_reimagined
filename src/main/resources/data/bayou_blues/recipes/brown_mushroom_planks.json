@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "bayou_blues:brown_mushroom_stems"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "bayou_blues:brown_mushroom_planks"
+  }
+}

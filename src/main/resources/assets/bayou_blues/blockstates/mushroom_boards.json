@@ -1,0 +1,14 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "bayou_blues:block/mushroom_boards_horizontal",
+      "y": 270
+    },
+    "axis=y": {
+      "model": "bayou_blues:block/mushroom_boards"
+    },
+    "axis=z": {
+      "model": "bayou_blues:block/mushroom_boards_horizontal"
+    }
+  }
+}

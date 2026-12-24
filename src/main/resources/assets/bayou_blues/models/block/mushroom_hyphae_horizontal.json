@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column_horizontal",
+  "textures": {
+    "end": "bayou_blues:block/mushroom_stem",
+    "side": "bayou_blues:block/mushroom_stem"
+  }
+}

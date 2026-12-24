@@ -15,7 +15,7 @@ import static com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks.*;
 public class EMCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, EnhancedMushrooms.MOD_ID);
 
-    public static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("main", () -> CreativeModeTab.builder()
+    public static final RegistryObject<CreativeModeTab> MAIN = CREATIVE_TABS.register("enhanced_mushrooms", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup.enhanced_mushrooms"))
             .icon(() -> new ItemStack(EMItems.MUSHROOM_STEM.get()))
             .displayItems((parameters, output) -> {

@@ -22,7 +22,7 @@ public class EMPoiTypes {
     // PoiType 是 record，状态集为空的实例彼此相等；无蜂巢时若仍注册，会与 Blueprint 的同型空 POI 撞成“同一对象双名字”而阻断启动。
     public static void register(IEventBus bus) {
         if (EMUtil.compatLoaded("buzzier_bees")) {
-            BEEHIVE = POI_TYPES.register("beehive", EMPoiTypes::collectBeehiveStates);
+            BEEHIVE = POI_TYPES.register("mushroom_beehive", EMPoiTypes::collectBeehiveStates);
         }
         POI_TYPES.register(bus);
     }

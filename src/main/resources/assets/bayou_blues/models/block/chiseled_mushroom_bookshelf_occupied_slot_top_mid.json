@@ -1,0 +1,6 @@
+{
+  "parent": "bayou_blues:block/chiseled_mushroom_bookshelf_slot_top_mid",
+  "textures": {
+    "texture": "bayou_blues:block/chiseled_mushroom_bookshelf_occupied"
+  }
+}

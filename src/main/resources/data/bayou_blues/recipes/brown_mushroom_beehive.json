@@ -1,0 +1,35 @@
+{
+  "type": "forge:conditional",
+  "recipes": [
+    {
+      "conditions": [
+        {
+          "type": "forge:mod_loaded",
+          "modid": "buzzier_bees"
+        }
+      ],
+      "recipe": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "group": "wooden_beehive",
+        "key": {
+          "H": {
+            "item": "minecraft:honeycomb"
+          },
+          "P": {
+            "item": "bayou_blues:brown_mushroom_planks"
+          }
+        },
+        "pattern": [
+          "PPP",
+          "HHH",
+          "PPP"
+        ],
+        "result": {
+          "item": "bayou_blues:brown_mushroom_beehive"
+        },
+        "show_notification": true
+      }
+    }
+  ]
+}

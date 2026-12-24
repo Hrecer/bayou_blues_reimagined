@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right_open",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "bayou_blues:block/glow_shroom_door_bottom",
+    "top": "bayou_blues:block/glow_shroom_door_top"
+  }
+}
