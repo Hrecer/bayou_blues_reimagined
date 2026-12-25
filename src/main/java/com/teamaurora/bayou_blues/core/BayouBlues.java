@@ -165,9 +165,6 @@ public class BayouBlues {
             com.teamaurora.hanami.core.Hanami.registerCompostables();
             com.teamaurora.hanami.core.Hanami.registerDispensers();
             com.teamaurora.hanami.core.registry.HanamiEffects.registerBrewingRecipes();
-
-            // ── 蘑菇（原 Enhanced Mushrooms，已并入）──────────────────────
-            com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms.commonSetup(event);
         });
     }
 

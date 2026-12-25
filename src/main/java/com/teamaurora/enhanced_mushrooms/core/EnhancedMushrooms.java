@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core;
 
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.enhanced_mushrooms.core.other.EMCompat;
 import com.teamaurora.enhanced_mushrooms.core.other.EMData;
 import com.teamaurora.enhanced_mushrooms.core.other.EMEvents;
@@ -28,7 +29,7 @@ import org.apache.logging.log4j.Logger;
  * 被接管的原版菌柄必须留在原版命名空间，不许改成 bayou_blues。
  */
 public class EnhancedMushrooms {
-    public static final String MOD_ID = "bayou_blues";
+    public static final String MOD_ID = BayouBlues.MOD_ID;
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
     public static final EMRegistry REGISTRY_HELPER = new EMRegistry(MOD_ID);
     public static final EMRegistry VANILLA_HELPER = new EMRegistry("minecraft");

@@ -1,6 +1,7 @@
 package com.teamaurora.hanami.core;
 
 import com.teamaurora.bayou_blues.common.util.ModUtil;
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.hanami.common.data.YamazakuraBlossomDispenseBehavior;
 import com.teamaurora.hanami.common.entity.HanamiBoatEntity;
 import com.teamaurora.hanami.core.registry.HanamiBlocks;
@@ -17,7 +18,7 @@ import org.apache.logging.log4j.Logger;
  * 所有 {@code Hanami.MODID}/{@code Hanami.location(...)} 引用自动指向新命名空间。
  */
 public class Hanami {
-    public static final String MODID = "bayou_blues";
+    public static final String MODID = BayouBlues.MOD_ID;
     public static final Logger LOGGER = LogManager.getLogger();
 
     public static ResourceLocation location(String path) {

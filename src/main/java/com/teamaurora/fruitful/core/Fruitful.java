@@ -1,6 +1,7 @@
 package com.teamaurora.fruitful.core;
 
 import com.mojang.logging.LogUtils;
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 
@@ -12,7 +13,7 @@ import org.slf4j.Logger;
  * {@code Fruitful.resLoc(...)} 引用零改动。{@link #MODID} 即宿主 modid。
  */
 public final class Fruitful {
-    public static final String MODID = "bayou_blues";
+    public static final String MODID = BayouBlues.MOD_ID;
     public static final Logger LOGGER = LogUtils.getLogger();
 
     private Fruitful() {
