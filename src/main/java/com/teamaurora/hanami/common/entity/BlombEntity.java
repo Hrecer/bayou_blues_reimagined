@@ -108,10 +108,9 @@ public class BlombEntity extends PrimedTnt {
                     this.getParticleOffset(this.getX()), this.getParticleOffset(this.getY()), this.getParticleOffset(this.getZ()),
                     this.getRandWithMagnitude(0.25), this.getRandWithMagnitude(0.25), this.getRandWithMagnitude(0.25));
         }
-        if (this.level().isClientSide) {
+        if (!this.level().isClientSide) {
             this.level().playSound(null, this.getX(), this.getY(0.0625), this.getZ(), SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS,
                     4.0F, (1.0F + (this.level().random.nextFloat() - this.level().random.nextFloat()) * 0.2F) * 0.7F);
-        } else {
             double radius = 5.0D;
             Vec3 center = this.position();
             AABB explosionBB = this.getBoundingBox().inflate(radius);

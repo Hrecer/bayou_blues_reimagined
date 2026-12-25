@@ -80,7 +80,7 @@ public final class HanamiEvents {
 
         BlockPos playerBlockPos = BlockPos.containing(player.position());
         for (BlockPos pos : BlockPos.betweenClosed(playerBlockPos.offset(-10, -10, -10), playerBlockPos.offset(10, 10, 10))) {
-            if (pos.getY() <= 1 || pos.getY() >= level.getHeight()) continue;
+            if (pos.getY() <= level.getMinBuildHeight() + 1 || pos.getY() >= level.getMaxBuildHeight()) continue;
             var state = level.getBlockState(pos);
             if (!state.is(HanamiBlocks.YAMAZAKURA_LEAVES.get()) || state.getValue(LeavesBlock.PERSISTENT)) continue;
             if (!level.getBlockState(pos.below()).isAir() || !level.getBlockState(pos.below().north()).isAir()) continue;

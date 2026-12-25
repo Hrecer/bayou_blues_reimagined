@@ -9,7 +9,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:gooseberries"
+                "items": [
+                  "bayou_blues:gooseberries"
+                ]
               }
             }
           },
@@ -17,7 +19,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:gooseberry_juice"
+                "items": [
+                  "bayou_blues:gooseberry_juice"
+                ]
               }
             }
           },
@@ -25,7 +29,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:gooseberry_pie"
+                "items": [
+                  "bayou_blues:gooseberry_pie"
+                ]
               }
             }
           },
@@ -33,7 +39,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:honey_glazed_gooseberries"
+                "items": [
+                  "bayou_blues:honey_glazed_gooseberries"
+                ]
               }
             }
           },
@@ -41,7 +49,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:gooseberry_jam"
+                "items": [
+                  "bayou_blues:gooseberry_jam"
+                ]
               }
             }
           },
@@ -49,7 +59,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:gooseberry_jam_cookie"
+                "items": [
+                  "bayou_blues:gooseberry_jam_cookie"
+                ]
               }
             }
           },
@@ -57,7 +69,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:lavender_salad"
+                "items": [
+                  "bayou_blues:lavender_salad"
+                ]
               }
             }
           },
@@ -65,7 +79,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:lavender_tea"
+                "items": [
+                  "bayou_blues:lavender_tea"
+                ]
               }
             }
           },
@@ -73,7 +89,9 @@
             "trigger": "minecraft:consume_item",
             "conditions": {
               "item": {
-                "item": "bayou_blues:sunflower_seeds"
+                "items": [
+                  "bayou_blues:sunflower_seeds"
+                ]
               }
             }
           }

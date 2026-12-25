@@ -1,5 +1,7 @@
 package com.teamaurora.bayou_blues.core.other;
 
+import com.teamaurora.bayou_blues.common.block.CypressKneeBlock;
+import com.teamaurora.bayou_blues.common.block.DoubleCypressKneeBlock;
 import com.teamaurora.bayou_blues.common.block.LilyFlowerBlock;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.bayou_blues.core.BayouBluesConfig;
@@ -8,7 +10,6 @@ import com.teamaurora.bayou_blues.core.registry.BayouBluesEffects;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -55,17 +56,21 @@ public class BayouBluesEvents {
     @SubscribeEvent
     public static void onLivingDamage(LivingDamageEvent event) {
         if (event.getSource().is(DamageTypes.FALL)) {
-            BlockPos pos = event.getEntity().blockPosition().below();
-            Level level = event.getEntity().level();
-            BlockState state = level.getBlockState(pos);
-            Block block = state.getBlock();
-
-            if (block instanceof com.teamaurora.bayou_blues.common.block.CypressKneeBlock 
-                    || block instanceof com.teamaurora.bayou_blues.common.block.DoubleCypressKneeBlock) {
-                // Landing on cypress knees doubles the incoming generic damage.
-                event.getEntity().hurt(level.damageSources().generic(), event.getAmount() * 2.0F);
+            LivingEntity entity = event.getEntity();
+            Level level = entity.level();
+            BlockPos pos = entity.blockPosition();
+            // 实体站在不满一格的膝根上时 blockPosition() 就是膝根那格；
+            // 大膝根上/下半截的落脚格也可能落在下一格，两处都要检查。
+            if (isCypressKnee(level.getBlockState(pos))
+                    || isCypressKnee(level.getBlockState(pos.below()))) {
+                event.setAmount(event.getAmount() * 2.0F);
             }
         }
+    }
+
+    private static boolean isCypressKnee(BlockState state) {
+        Block block = state.getBlock();
+        return block instanceof CypressKneeBlock || block instanceof DoubleCypressKneeBlock;
     }
 
     /**
@@ -109,16 +114,15 @@ public class BayouBluesEvents {
                 // 装了 Environmental 且为开阔水面时改长它的大睡莲
                 if (!level.isClientSide) {
                     BayouBluesEnvironmentalCompat.tryGrowLargeLilyPad(level, pos);
-                    event.setResult(Event.Result.ALLOW);
                 }
             } else {
                 Block lily = LilyFlowerBlock.getRandomLily(level.getRandom());
 
                 if (!level.isClientSide) {
                     level.setBlock(pos, lily.defaultBlockState(), 3);
-                    event.setResult(Event.Result.ALLOW);
                 }
             }
+            event.setResult(Event.Result.ALLOW);
         }
 
         // Lily flower bonemeal behavior (duplicate item)
