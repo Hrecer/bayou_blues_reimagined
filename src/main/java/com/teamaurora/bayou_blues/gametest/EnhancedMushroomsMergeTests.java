@@ -5,7 +5,12 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.CeilingHangingSignBlock;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
@@ -116,6 +121,117 @@ public class EnhancedMushroomsMergeTests {
             helper.fail("牌子 validBlocks 归位异常 " + bad.size() + " 个: " + bad);
         }
         helper.succeed();
+    }
+
+    /**
+     * 三条共享静态表的并入后对账（R3 的常驻网）。全部是 E6 运行期实测值，改坏必红：
+     * 1) EM 的 GlimmeringWealdModuleMixin 只顶替 quark 菌柄，菌盖与原版红/棕菌块必须仍是 Quark/原版类；
+     * 2) E4 并集的标签两侧条目都在（宿主 cypress 与 EM mushroom 同标签并存）——含 P3 的两个 POI；
+     * 3) ComposterBlock.COMPOSTABLES 里 EM 与宿主的键互不覆盖，EM 的配方确实进到了 RecipeManager。
+     */
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void quarkStemSubstitutionIsSurgical(GameTestHelper helper) {
+        List<String> bad = new ArrayList<>();
+        Block stem = BuiltInRegistries.BLOCK.getOptional(RL("quark:glow_shroom_stem")).orElse(null);
+        if (stem == null) {
+            helper.fail("quark:glow_shroom_stem 不在册——Quark 是宿主强制依赖，这条不该失败");
+        } else if (!stem.getClass().getName().startsWith("com.teamaurora.enhanced_mushrooms")) {
+            bad.add("菌柄未被顶替，仍是 " + stem.getClass().getName());
+        }
+        for (String n : new String[]{"quark:glow_shroom_block", "minecraft:red_mushroom_block", "minecraft:brown_mushroom_block"}) {
+            Block bl = BuiltInRegistries.BLOCK.getOptional(RL(n)).orElse(null);
+            if (bl == null) {
+                bad.add(n + " 不在册");
+            } else if (bl.getClass().getName().startsWith("com.teamaurora.enhanced_mushrooms")) {
+                bad.add("越界顶替：" + n + " = " + bl.getClass().getName());
+            }
+        }
+        if (!bad.isEmpty()) {
+            helper.fail("跨模组方块顶替越界 " + bad.size() + " 项: " + bad);
+        }
+        helper.succeed();
+    }
+
+    /** 条目 = {命名空间, 注册名, 标签 id}；宿主侧同类条目成对写在同一张表里，漏并任何一侧都会红。 */
+    private static final String[][] TAG_PAIRS = {
+            {"bayou_blues:mushroom_boat", "minecraft:boats"}, {"bayou_blues:cypress_boat", "minecraft:boats"},
+            {"bayou_blues:mushroom_chest", "forge:chests/wooden"}, {"bayou_blues:cypress_chest", "forge:chests/wooden"},
+            {"bayou_blues:mushroom_trapped_chest", "forge:chests/trapped"}, {"bayou_blues:cypress_trapped_chest", "forge:chests/trapped"},
+            {"bayou_blues:mushroom_beehive", "minecraft:beehives"}, {"bayou_blues:cypress_beehive", "minecraft:beehives"},
+            {"bayou_blues:mushroom_ladder", "quark:ladders"}, {"bayou_blues:cypress_ladder", "quark:ladders"},
+            {"bayou_blues:mushroom_planks", "minecraft:planks"}, {"bayou_blues:cypress_planks", "minecraft:planks"}};
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void mergedTagsHoldBothSides(GameTestHelper helper) {
+        List<String> miss = new ArrayList<>();
+        for (String[] pr : TAG_PAIRS) {
+            ResourceLocation id = RL(pr[0]);
+            Item it = BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+            Block bl = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+            TagKey<Item> itk = TagKey.create(Registries.ITEM, RL(pr[1]));
+            TagKey<Block> btk = TagKey.create(Registries.BLOCK, RL(pr[1]));
+            boolean in = it != null && it.builtInRegistryHolder().is(itk)
+                    || bl != null && bl.builtInRegistryHolder().is(btk);
+            if (!in) {
+                miss.add(pr[0] + " 不在 #" + pr[1]);
+            }
+        }
+        for (String[] pr : new String[][]{{"bayou_blues:mushroom_beehive", "minecraft:bee_home"},
+                {"bayou_blues:beehive", "minecraft:bee_home"}}) {
+            var poi = BuiltInRegistries.POINT_OF_INTEREST_TYPE.getOptional(RL(pr[0])).orElse(null);
+            if (poi == null || !BuiltInRegistries.POINT_OF_INTEREST_TYPE.wrapAsHolder(poi)
+                    .is(TagKey.create(Registries.POINT_OF_INTEREST_TYPE, RL(pr[1])))) {
+                miss.add("POI " + pr[0] + " 不在 #" + pr[1] + "（P3 蜂巢链断）");
+            }
+        }
+        if (!miss.isEmpty()) {
+            helper.fail("并集标签运行期缺 " + miss.size() + " 条: " + miss);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void mergedMapsAndRecipesSurviveMerge(GameTestHelper helper) {
+        List<String> bad = new ArrayList<>();
+        Item roasted = BuiltInRegistries.ITEM.getOptional(RL("bayou_blues:roasted_mushrooms")).orElse(null);
+        Item cypressSapling = BuiltInRegistries.ITEM.getOptional(RL("bayou_blues:cypress_sapling")).orElse(null);
+        if (roasted == null || Math.abs(ComposterBlock.COMPOSTABLES.getFloat(roasted) - 0.85F) > 1e-4F) {
+            bad.add("EM 堆肥值丢失：roasted_mushrooms = "
+                    + (roasted == null ? "物品不在册" : ComposterBlock.COMPOSTABLES.getFloat(roasted)));
+        }
+        if (cypressSapling == null || Math.abs(ComposterBlock.COMPOSTABLES.getFloat(cypressSapling) - 0.3F) > 1e-4F) {
+            bad.add("宿主堆肥值被覆盖：cypress_sapling = "
+                    + (cypressSapling == null ? "物品不在册" : ComposterBlock.COMPOSTABLES.getFloat(cypressSapling)));
+        }
+        if (Math.abs(ComposterBlock.COMPOSTABLES.getFloat(Items.OAK_SAPLING) - 0.3F) > 1e-4F) {
+            bad.add("原版堆肥值被改坏：oak_sapling = " + ComposterBlock.COMPOSTABLES.getFloat(Items.OAK_SAPLING));
+        }
+        var recipes = helper.getLevel().getServer().getRecipeManager();
+        for (String id : new String[]{"bayou_blues:mushroom_planks", "bayou_blues:mushroom_boat",
+                "bayou_blues:mushroom_chest", "bayou_blues:chiseled_mushroom_bookshelf",
+                "bayou_blues:brown_mushroom_cabinet", "bayou_blues:mushroom_post",
+                "bayou_blues:crafting/food/roasted_mushrooms", "bayou_blues:cypress_planks"}) {
+            if (recipes.byKey(RL(id)).isEmpty()) {
+                bad.add("配方未加载 " + id);
+            }
+        }
+        int ours = 0;
+        for (ResourceLocation k : (Iterable<ResourceLocation>) recipes.getRecipeIds()::iterator) {
+            if ("bayou_blues".equals(k.getNamespace())) {
+                ours++;
+            }
+        }
+        if (ours < 460) {
+            bad.add("bayou_blues 配方 id 总数 " + ours + " < 460（并入前基线约 308，EM 带来 162）");
+        }
+        if (!bad.isEmpty()) {
+            helper.fail("并集静态表/配方对账失败 " + bad.size() + " 项: " + bad);
+        }
+        helper.succeed();
+    }
+
+    private static ResourceLocation RL(String s) {
+        return ResourceLocation.tryParse(s);
     }
 
     private static int hits(String ns, String path) {
