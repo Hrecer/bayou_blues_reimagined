@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.ComposterBlock;
@@ -48,7 +49,8 @@ public class EnhancedMushroomsMergeTests {
             "glow_shroom_fence", "glow_shroom_fence_gate", "glow_shroom_door", "glow_shroom_trapdoor", "vertical_glow_shroom_planks",
             "glow_shroom_vertical_slab", "glow_shroom_bookshelf", "glow_shroom_ladder", "glow_shroom_chest", "glow_shroom_trapped_chest",
             "glow_shroom_post", "stripped_glow_shroom_post", "mushroom_beehive", "brown_mushroom_beehive", "glow_shroom_beehive",
-            "mushroom_furnace_boat", "large_mushroom_boat", "brown_mushroom_boat", "glow_shroom_boat", "roasted_mushrooms",
+            "mushroom_chest_boat", "mushroom_furnace_boat", "large_mushroom_boat", "brown_mushroom_boat", "glow_shroom_boat",
+            "roasted_mushrooms",
             "beef_stew", "enhanced_mushrooms", "mushroom_sign", "mushroom_wall_sign", "mushroom_hanging_sign",
             "mushroom_wall_hanging_sign", "brown_mushroom_sign", "brown_mushroom_wall_sign", "glow_shroom_sign", "glow_shroom_wall_sign"
     };
@@ -226,6 +228,40 @@ public class EnhancedMushroomsMergeTests {
         }
         if (!bad.isEmpty()) {
             helper.fail("并集静态表/配方对账失败 " + bad.size() + " 项: " + bad);
+        }
+        helper.succeed();
+    }
+
+    /**
+     * 每个 EM 方块都必须能解析出自己的物品，否则创造栏会出现空槽、配方产物会变成空气。
+     * 本批往创造栏补了 bayou_blues:brown_mushroom_stem（它走 createBlockNoItem + EMItems 里手写的
+     * BlockItem 这条二段路），正是靠这条断言兜住。
+     */
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void mergedBlockItemsResolveNonEmpty(GameTestHelper helper) {
+        List<String> air = new ArrayList<>();
+        int checked = 0;
+        for (String n : EM_NAMES) {
+            Block bl = BuiltInRegistries.BLOCK.getOptional(RL("bayou_blues:" + n)).orElse(null);
+            if (bl == null) {
+                continue;
+            }
+            checked++;
+            ItemStack st = new ItemStack(bl);
+            if (st.isEmpty() || st.getItem() == Items.AIR) {
+                air.add(n);
+            }
+        }
+        if (checked < 60) {
+            helper.fail("只有 " + checked + " 个并入名能在 BLOCK 表查到，本测试失去意义");
+        }
+        Block stem = BuiltInRegistries.BLOCK.getOptional(RL("bayou_blues:brown_mushroom_stem")).orElse(null);
+        Item stemItem = BuiltInRegistries.ITEM.getOptional(RL("bayou_blues:brown_mushroom_stem")).orElse(null);
+        if (stem == null || stemItem == null || stem.asItem() != stemItem) {
+            air.add("brown_mushroom_stem 的 方块→物品 映射断裂（block=" + stem + " item=" + stemItem + "）");
+        }
+        if (!air.isEmpty()) {
+            helper.fail("方块物品解析失败 " + air.size() + " 个: " + air);
         }
         helper.succeed();
     }

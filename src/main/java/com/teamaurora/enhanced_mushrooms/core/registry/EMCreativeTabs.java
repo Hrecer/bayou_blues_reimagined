@@ -46,6 +46,8 @@ public class EMCreativeTabs {
                 output.accept(TRAPPED_MUSHROOM_CHEST.get());
                 output.accept(MUSHROOM_CABINET.get());
 
+                // 棕色菌杆原表漏收：它是整套棕色菌木料的原料，放段首凑成 杆→肉→去皮杆→去皮肉
+                output.accept(BROWN_MUSHROOM_STEM.get());
                 output.accept(BROWN_MUSHROOM_HYPHAE.get());
                 output.accept(STRIPPED_BROWN_MUSHROOM_STEM.get());
                 output.accept(STRIPPED_BROWN_MUSHROOM_HYPHAE.get());
