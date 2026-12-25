@@ -5,7 +5,6 @@ import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
 import com.teamaurora.bayou_blues.common.block.StrippablePillarBlock;
-import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.hanami.common.block.AzaleaBushBlock;
 import com.teamaurora.hanami.common.block.BlackForestGateauBlock;
 import com.teamaurora.hanami.common.block.BlombBlock;
@@ -16,6 +15,7 @@ import com.teamaurora.hanami.common.blockentity.YamazakuraBeehiveBlockEntity;
 import com.teamaurora.hanami.common.blockentity.YamazakuraChestBlockEntity;
 import com.teamaurora.hanami.common.blockentity.YamazakuraTrappedChestBlockEntity;
 import com.teamaurora.hanami.common.util.HanamiBlockUtils;
+import com.teamaurora.bayou_blues.core.registry.QuarkWoodFactory;
 import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SignItem;
@@ -40,9 +40,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
-import org.violetmoon.quark.content.building.block.VariantLadderBlock;
-import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
 /**
  * 32 个方块。声明顺序严格照 1.16 {@code HanamiBlocks} 的字段顺序，
@@ -96,8 +93,8 @@ public class HanamiBlocks {
     // ── 叶组 5 ──────────────────────────────────────────────────────────
     public static final RegistryObject<Block> YAMAZAKURA_LEAVES = HanamiBlockUtils.createBlock("yamazakura_leaves",
             () -> new YamazakuraLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)));
-    public static final RegistryObject<Block> YAMAZAKURA_LEAF_CARPET = HanamiBlockUtils.createBlock("yamazakura_leaf_carpet",
-            () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("yamazakura_leaf_carpet", YAMAZAKURA_LEAVES.get(), null));
+    public static final RegistryObject<Block> YAMAZAKURA_LEAF_CARPET = QuarkWoodFactory.leafCarpet(BLOCKS, ITEMS,
+            "yamazakura_leaf_carpet", YAMAZAKURA_LEAVES, -1);
     public static final RegistryObject<Block> YAMAZAKURA_SAPLING = HanamiBlockUtils.createBlock("yamazakura_sapling",
             () -> new SaplingBlock(new YamazakuraTreeGrower(), BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED)
                     .noCollission().randomTicks().instabreak().sound(SoundType.GRASS)));
@@ -105,30 +102,22 @@ public class HanamiBlocks {
             () -> new FlowerPotBlock(YAMAZAKURA_SAPLING.get(), BlockBehaviour.Properties.of().instabreak().noOcclusion()));
 
     // ── Quark 兼容 4（袋装樱桃在末尾，照源码）─────────────────────────────
-    public static final RegistryObject<Block> VERTICAL_YAMAZAKURA_PLANKS = HanamiBlockUtils.createBlock("vertical_yamazakura_planks",
-            () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
-    public static final RegistryObject<Block> YAMAZAKURA_VERTICAL_SLAB = HanamiBlockUtils.createBlock("yamazakura_vertical_slab",
-            () -> new VerticalSlabBlock(YAMAZAKURA_PLANKS, BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)));
-    public static final RegistryObject<Block> YAMAZAKURA_BOOKSHELF = HanamiBlockUtils.createBlock("yamazakura_bookshelf",
-            () -> new VariantBookshelfBlock("yamazakura", null, true, SoundType.WOOD));
-    public static final RegistryObject<Block> YAMAZAKURA_LADDER = HanamiBlockUtils.createBlock("yamazakura_ladder",
-            () -> new VariantLadderBlock("yamazakura", null, BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion(), true));
+    public static final RegistryObject<Block> VERTICAL_YAMAZAKURA_PLANKS = QuarkWoodFactory.verticalPlanks(BLOCKS, ITEMS,
+            "vertical_yamazakura_planks", -1);
+    public static final RegistryObject<Block> YAMAZAKURA_VERTICAL_SLAB = QuarkWoodFactory.verticalSlab(BLOCKS, ITEMS,
+            "yamazakura_vertical_slab", YAMAZAKURA_PLANKS, -1);
+    public static final RegistryObject<Block> YAMAZAKURA_BOOKSHELF = QuarkWoodFactory.bookshelf(BLOCKS, ITEMS,
+            "yamazakura_bookshelf", "yamazakura", -1);
+    public static final RegistryObject<Block> YAMAZAKURA_LADDER = QuarkWoodFactory.ladder(BLOCKS, ITEMS,
+            "yamazakura_ladder", "yamazakura", -1);
 
     // ── 箱 / 陷阱箱 2（宿主 Quark 范式）─────────────────────────────────
-    public static final RegistryObject<Block> YAMAZAKURA_CHEST = BLOCKS.register("yamazakura_chest",
-            () -> new FlowerChestBlock("yamazakura", () -> (net.minecraft.world.level.block.entity.BlockEntityType) HanamiBlockEntities.YAMAZAKURA_CHEST.get(),
-                    YamazakuraChestBlockEntity::new,
-                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)));
-    public static final RegistryObject<Block> YAMAZAKURA_TRAPPED_CHEST = BLOCKS.register("yamazakura_trapped_chest",
-            () -> new FlowerTrappedChestBlock("yamazakura", () -> (net.minecraft.world.level.block.entity.BlockEntityType) HanamiBlockEntities.YAMAZAKURA_TRAPPED_CHEST.get(),
-                    YamazakuraTrappedChestBlockEntity::new,
-                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)));
-    static {
-        ITEMS.register("yamazakura_chest", () -> new FlowerChestItem(YAMAZAKURA_CHEST.get(),
-                new Item.Properties(), () -> HanamiBlockEntities.YAMAZAKURA_CHEST.get()));
-        ITEMS.register("yamazakura_trapped_chest", () -> new FlowerChestItem(YAMAZAKURA_TRAPPED_CHEST.get(),
-                new Item.Properties(), () -> HanamiBlockEntities.YAMAZAKURA_TRAPPED_CHEST.get()));
-    }
+    public static final RegistryObject<Block> YAMAZAKURA_CHEST = QuarkWoodFactory.chest(BLOCKS, ITEMS,
+            "yamazakura_chest", "yamazakura", false,
+            () -> HanamiBlockEntities.YAMAZAKURA_CHEST.get(), YamazakuraChestBlockEntity::new);
+    public static final RegistryObject<Block> YAMAZAKURA_TRAPPED_CHEST = QuarkWoodFactory.chest(BLOCKS, ITEMS,
+            "yamazakura_trapped_chest", "yamazakura", true,
+            () -> HanamiBlockEntities.YAMAZAKURA_TRAPPED_CHEST.get(), YamazakuraTrappedChestBlockEntity::new);
 
     // ── 樱桃叶（源码在箱子之后）──────────────────────────────────────────
     public static final RegistryObject<Block> CHERRY_YAMAZAKURA_LEAVES = HanamiBlockUtils.createBlock("cherry_yamazakura_leaves",
@@ -155,8 +144,8 @@ public class HanamiBlocks {
     /** 与丝柏/花田/EM 一致：仅在装有 Buzzier Bees 时注册蜂箱方块与物品。 */
     public static void registerBeehive() {
         if (net.minecraftforge.fml.ModList.get().isLoaded(CompatMods.BUZZIER_BEES)) {
-            YAMAZAKURA_BEEHIVE = HanamiBlockUtils.createBlock("yamazakura_beehive",
-                    () -> new FlowerBeehiveBlock(YamazakuraBeehiveBlockEntity::new, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
+            YAMAZAKURA_BEEHIVE = QuarkWoodFactory.beehive(BLOCKS, ITEMS, "yamazakura_beehive",
+                    YamazakuraBeehiveBlockEntity::new, -1);
         }
     }
 

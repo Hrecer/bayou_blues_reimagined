@@ -1,42 +1,34 @@
 package com.teamaurora.bayou_blues.core.registry;
 
 import com.teamaurora.bayou_blues.core.other.CompatMods;
-import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
-import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
-import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
-import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaChestBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.RedbudBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.RedbudChestBlockEntity;
 import com.teamaurora.bayou_blues.core.BayouBlues;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SignItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.RegistryObject;
-import org.violetmoon.quark.content.building.block.HedgeBlock;
-import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
-import org.violetmoon.quark.content.building.block.VariantLadderBlock;
-import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
+import java.util.function.BiFunction;
 import java.util.function.Supplier;
 
 /**
  * P3：Quark 木制品 / 箱子 / 告示牌 / 蜂箱。
  *
- * <p>Quark 的 VariantBookshelfBlock / HedgeBlock 在传入非 null module 时会通过 Zeta
- * 自注册一个 {@code quark:} 命名空间的重复物品（无模型、混入创造栏）。本模组自己注册
- * 物品与渲染，因此传 null 抑制自注册；传 null 只跳过创造栏注入和 Zeta 渲染层注册，
- * 方块行为不受影响。
+ * <p>Quark 木制品统一经 {@link QuarkWoodFactory} 单组件方法注册（D11），保持原逐行顺序与燃烧值；
+ * 传 {@code null} module 抑制 Quark 的 Zeta 自注册（本模组自己注册物品与渲染，方块行为不受影响）。
  */
 public final class FlowerCompatBlocks {
 
@@ -60,46 +52,35 @@ public final class FlowerCompatBlocks {
         boolean redbud = wood.equals("redbud");
 
         // Quark 木制品
-        createFuel(wood + "_bookshelf",
-                () -> new VariantBookshelfBlock(wood, null, true, SoundType.WOOD), 300);
-        createFuel("vertical_" + wood + "_planks",
-                () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)), 300);
-        createFuel(wood + "_vertical_slab",
-                () -> new VerticalSlabBlock(() -> FlowerWoodBlocks.get(wood + "_planks").get(),
-                        BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)), 150);
-        createFuel(wood + "_ladder",
-                () -> new VariantLadderBlock(wood, null, BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion(), true), 300);
+        QuarkWoodFactory.bookshelf(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_bookshelf", wood, 300);
+        QuarkWoodFactory.verticalPlanks(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, "vertical_" + wood + "_planks", 300);
+        QuarkWoodFactory.verticalSlab(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_vertical_slab",
+                () -> FlowerWoodBlocks.get(wood + "_planks").get(), 150);
+        QuarkWoodFactory.ladder(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_ladder", wood, 300);
 
         // 木柱（自研，支持挂锁链）
-        RegistryObject<Block> strippedPost = createFuel("stripped_" + wood + "_post",
-                () -> new WoodPostBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE)), 300);
-        createFuel(wood + "_post",
-                () -> new WoodPostBlock(strippedPost, BlockBehaviour.Properties.copy(Blocks.OAK_FENCE)), 300);
+        RegistryObject<Block> strippedPost = QuarkWoodFactory.post(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS,
+                "stripped_" + wood + "_post", null, 300);
+        QuarkWoodFactory.post(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_post", strippedPost, 300);
 
         // 树篱三态（Quark HedgeBlock）
-        createFuel(wood + "_hedge",
-                () -> new HedgeBlock(wood + "_hedge", null,
-                        FlowerWoodBlocks.get(wood + "_leaves").get(),
-                        FlowerWoodBlocks.get(wood + "_leaves").get()), 300);
-        createFuel("budding_" + wood + "_hedge",
-                () -> new HedgeBlock("budding_" + wood + "_hedge", null,
-                        FlowerWoodBlocks.get("budding_" + wood + "_leaves").get(),
-                        FlowerWoodBlocks.get(wood + "_leaves").get()), 300);
-        createFuel("flowering_" + wood + "_hedge",
-                () -> new HedgeBlock("flowering_" + wood + "_hedge", null,
-                        FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(),
-                        FlowerWoodBlocks.get(wood + "_leaves").get()), 300);
+        QuarkWoodFactory.hedge(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_hedge",
+                () -> FlowerWoodBlocks.get(wood + "_leaves").get(),
+                () -> FlowerWoodBlocks.get(wood + "_leaves").get(), 300);
+        QuarkWoodFactory.hedge(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, "budding_" + wood + "_hedge",
+                () -> FlowerWoodBlocks.get("budding_" + wood + "_leaves").get(),
+                () -> FlowerWoodBlocks.get(wood + "_leaves").get(), 300);
+        QuarkWoodFactory.hedge(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, "flowering_" + wood + "_hedge",
+                () -> FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(),
+                () -> FlowerWoodBlocks.get(wood + "_leaves").get(), 300);
 
         // 树叶地毯三态（复用 Quark LeafCarpetBlock，对齐新版 Quark：strength(0F)/ignitedByLava/canSurvive）
-        createFuel(wood + "_leaf_carpet",
-                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock(wood + "_leaf_carpet",
-                        FlowerWoodBlocks.get(wood + "_leaves").get(), null), 300);
-        createFuel("budding_" + wood + "_leaf_carpet",
-                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("budding_" + wood + "_leaf_carpet",
-                        FlowerWoodBlocks.get("budding_" + wood + "_leaves").get(), null), 300);
-        createFuel("flowering_" + wood + "_leaf_carpet",
-                () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("flowering_" + wood + "_leaf_carpet",
-                        FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(), null), 300);
+        QuarkWoodFactory.leafCarpet(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, wood + "_leaf_carpet",
+                () -> FlowerWoodBlocks.get(wood + "_leaves").get(), 300);
+        QuarkWoodFactory.leafCarpet(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, "budding_" + wood + "_leaf_carpet",
+                () -> FlowerWoodBlocks.get("budding_" + wood + "_leaves").get(), 300);
+        QuarkWoodFactory.leafCarpet(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, "flowering_" + wood + "_leaf_carpet",
+                () -> FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(), 300);
 
         // 箱子 / 陷阱箱（每套木材各一个 BE 类型，与丝柏/山樱/EM 一致）
         Supplier<BlockEntityType<?>> chestType = redbud
@@ -108,16 +89,13 @@ public final class FlowerCompatBlocks {
         Supplier<BlockEntityType<?>> trappedChestType = redbud
                 ? () -> FlowerBlockEntities.REDBUD_TRAPPED_CHEST.get()
                 : () -> FlowerBlockEntities.JACARANDA_TRAPPED_CHEST.get();
-        RegistryObject<Block> chest = createChest(wood + "_chest",
-                () -> new FlowerChestBlock(wood, () -> (BlockEntityType) chestType.get(),
-                        redbud ? RedbudChestBlockEntity::new : JacarandaChestBlockEntity::new,
-                        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)),
-                chestType);
-        RegistryObject<Block> trappedChest = createChest(wood + "_trapped_chest",
-                () -> new FlowerTrappedChestBlock(wood, () -> (BlockEntityType) trappedChestType.get(),
-                        redbud ? RedbudChestBlockEntity::new : JacarandaChestBlockEntity::new,
-                        BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)),
-                trappedChestType);
+        BiFunction<BlockPos, BlockState, BlockEntity> chestBEFactory = redbud
+                ? RedbudChestBlockEntity::new
+                : JacarandaChestBlockEntity::new;
+        RegistryObject<Block> chest = QuarkWoodFactory.chest(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS,
+                wood + "_chest", wood, false, chestType, chestBEFactory);
+        RegistryObject<Block> trappedChest = QuarkWoodFactory.chest(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS,
+                wood + "_trapped_chest", wood, true, trappedChestType, chestBEFactory);
         if (redbud) {
             FlowerBlocks.REDBUD_CHEST = chest;
             FlowerBlocks.REDBUD_TRAPPED_CHEST = trappedChest;
@@ -136,9 +114,9 @@ public final class FlowerCompatBlocks {
     }
 
     private static void registerBeehive(String wood, Supplier<BlockEntityType<?>> type,
-                                        java.util.function.BiFunction<net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.world.level.block.entity.BlockEntity> beFactory) {
-        RegistryObject<Block> beehive = createFuel(wood + "_beehive",
-                () -> new FlowerBeehiveBlock(beFactory, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)), 300);
+                                        BiFunction<BlockPos, BlockState, BlockEntity> beFactory) {
+        RegistryObject<Block> beehive = QuarkWoodFactory.beehive(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS,
+                wood + "_beehive", beFactory, 300);
         if (wood.equals("redbud")) {
             FlowerBlocks.REDBUD_BEEHIVE = beehive;
         } else {
@@ -148,14 +126,5 @@ public final class FlowerCompatBlocks {
 
     private static RegistryObject<Block> createNoItem(String name, Supplier<? extends Block> supplier) {
         return FlowerBlocks.createBlockNoItem(name, supplier);
-    }
-
-    private static RegistryObject<Block> createFuel(String name, Supplier<? extends Block> supplier, int burnTime) {
-        return BlockFactory.fuel(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, burnTime);
-    }
-
-    private static RegistryObject<Block> createChest(String name, Supplier<? extends Block> supplier,
-                                                     Supplier<BlockEntityType<?>> beType) {
-        return BlockFactory.chest(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, beType);
     }
 }

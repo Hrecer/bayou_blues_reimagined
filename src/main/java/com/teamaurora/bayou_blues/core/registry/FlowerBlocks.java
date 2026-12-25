@@ -19,6 +19,9 @@ public class FlowerBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, BayouBlues.MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, BayouBlues.MOD_ID);
 
+    /** 注册名 → 方块 的 O(1) 索引，在 {@link #registerAll()} 末尾一次性构建（D12）。 */
+    private static final java.util.Map<String, RegistryObject<Block>> BY_NAME = new java.util.HashMap<>();
+
     // P3 方块字段（由 FlowerCompatBlocks 填充）
     public static RegistryObject<Block> JACARANDA_CHEST;
     public static RegistryObject<Block> JACARANDA_TRAPPED_CHEST;
@@ -44,6 +47,10 @@ public class FlowerBlocks {
         FlowerCompatBlocks.register();
         FlowerPlantBlocks.register();
         CoffeeBlocks.register();
+        BY_NAME.clear();
+        for (RegistryObject<Block> block : BLOCKS.getEntries()) {
+            BY_NAME.put(block.getId().getPath(), block);
+        }
     }
 
     public static RegistryObject<Block> createBlock(String name, Supplier<? extends Block> supplier) {
@@ -54,14 +61,13 @@ public class FlowerBlocks {
         return BlockFactory.noItem(BLOCKS, name, supplier);
     }
 
-    /** 按注册名查方块（供 Compat 等需要引用未暴露字段的方块时使用）。 */
+    /** 按注册名查方块（O(1) 索引；未知名仍抛 {@link IllegalStateException}）。 */
     public static RegistryObject<Block> get(String name) {
-        for (RegistryObject<Block> block : BLOCKS.getEntries()) {
-            if (block.getId().getPath().equals(name)) {
-                return block;
-            }
+        RegistryObject<Block> block = BY_NAME.get(name);
+        if (block == null) {
+            throw new IllegalStateException("Unknown flower block: " + name);
         }
-        throw new IllegalStateException("Unknown flower block: " + name);
+        return block;
     }
 
     /**
