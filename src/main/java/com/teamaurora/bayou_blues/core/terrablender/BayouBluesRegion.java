@@ -2,9 +2,7 @@ package com.teamaurora.bayou_blues.core.terrablender;
 
 import com.mojang.datafixers.util.Pair;
 import com.teamaurora.bayou_blues.core.BayouBlues;
-import com.teamaurora.bayou_blues.core.BayouBluesConfig;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBiomes;
-import com.teamaurora.bayou_blues.core.registry.FlowerBiomes;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -37,16 +35,11 @@ public class BayouBluesRegion extends Region {
         ModifiedVanillaOverworldBuilder builder = new ModifiedVanillaOverworldBuilder();
         builder.replaceBiome(Biomes.MANGROVE_SWAMP, BayouBluesBiomes.BAYOU);
 
-        boolean includeNemophila = BayouBluesConfig.COMMON.abundanceWeight.get() > 0;
-
         for (Pair<Climate.ParameterPoint, ResourceKey<Biome>> pair : builder.build()) {
             Climate.ParameterPoint point = pair.getFirst();
             ResourceKey<Biome> biome = pair.getSecond();
             if (biome == Biomes.BEACH && isCoastalShallowWater(point)) {
                 biome = BayouBluesBiomes.BAYOU;
-            } else if (includeNemophila && biome.equals(Biomes.SUNFLOWER_PLAINS)
-                    && FlowerRegion.keepAsNemophila(point)) {
-                biome = FlowerBiomes.NEMOPHILA_FIELDS;
             }
             mapper.accept(Pair.of(point, biome));
         }

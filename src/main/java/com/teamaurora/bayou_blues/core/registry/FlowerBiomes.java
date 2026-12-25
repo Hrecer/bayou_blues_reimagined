@@ -17,6 +17,4 @@ public class FlowerBiomes {
             ResourceKey.create(Registries.BIOME, BayouBlues.location("lavender_fields"));
     public static final ResourceKey<Biome> LAVENDER_FOREST =
             ResourceKey.create(Registries.BIOME, BayouBlues.location("lavender_forest"));
-    public static final ResourceKey<Biome> NEMOPHILA_FIELDS =
-            ResourceKey.create(Registries.BIOME, BayouBlues.location("nemophila_fields"));
 }
