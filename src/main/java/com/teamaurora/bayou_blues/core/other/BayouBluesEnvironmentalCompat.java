@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * Environmental 联动的运行时入口。
  * <p>
  * 独立成类以隔离对 Environmental 类的引用：本类只在
- * {@code ModList.isLoaded("environmental")} 为真时才被调用，
+ * {@code ModList.isLoaded(CompatMods.ENVIRONMENTAL)} 为真时才被调用，
  * 方法体内解析的 Environmental 类引用不会在缺席时触发类加载。
  */
 public final class BayouBluesEnvironmentalCompat {

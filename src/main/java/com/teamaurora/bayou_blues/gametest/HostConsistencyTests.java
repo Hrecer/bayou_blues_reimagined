@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.gametest;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.common.entity.CypressBoatEntity;
 import com.teamaurora.bayou_blues.common.entity.FlowerBoatEntity;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocks;
@@ -36,7 +37,7 @@ public class HostConsistencyTests {
 
     @GameTest(template = "empty", timeoutTicks = 600)
     public void beehiveRegistrationGatedConsistently(GameTestHelper helper) {
-        boolean bb = ModList.get().isLoaded("buzzier_bees");
+        boolean bb = ModList.get().isLoaded(CompatMods.BUZZIER_BEES);
         String[] beehives = {"cypress_beehive", "jacaranda_beehive", "redbud_beehive", "yamazakura_beehive",
                 "mushroom_beehive", "brown_mushroom_beehive", "glow_shroom_beehive"};
         List<String> bad = new ArrayList<>();
@@ -88,6 +89,20 @@ public class HostConsistencyTests {
         checkBoat(new HanamiBoatEntity(HanamiEntities.YAMAZAKURA_BOAT.get(), level),
                 HanamiItems.YAMAZAKURA_BOAT.get(), HanamiBlocks.YAMAZAKURA_PLANKS.get(), bad);
         if (!bad.isEmpty()) helper.fail("船掉落不一致: " + bad);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void compatBeAndStemReplacementActive(GameTestHelper helper) {
+        Block stem = BuiltInRegistries.BLOCK.get(new ResourceLocation("minecraft", "mushroom_stem"));
+        if (!(stem instanceof com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock)) {
+            helper.fail("minecraft:mushroom_stem 未被自家 MushroomStemBlock 替换: " + stem.getClass());
+        }
+        var cabinetType = vectorwing.farmersdelight.common.registry.ModBlockEntityTypes.CABINET.get();
+        if (!cabinetType.isValid(com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks.MUSHROOM_CABINET.get().defaultBlockState())
+                || !cabinetType.isValid(com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks.BROWN_MUSHROOM_CABINET.get().defaultBlockState())) {
+            helper.fail("农夫乐事 cabinet BE validBlocks 缺少蘑菇柜子");
+        }
         helper.succeed();
     }
 

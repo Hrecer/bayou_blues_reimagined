@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.mojang.datafixers.util.Pair;
 import com.teamaurora.enhanced_mushrooms.common.block.EMBeehiveBlock;
 import com.teamaurora.enhanced_mushrooms.common.block.EMChestBlock;
@@ -113,7 +114,7 @@ public class EMBlocks {
     public static RegistryObject<Block> GLOWSHROOM_BEEHIVE;
 
     public static void registerCompat() {
-        if (EMUtil.compatLoaded("buzzier_bees")) {
+        if (EMUtil.compatLoaded(CompatMods.BUZZIER_BEES)) {
             MUSHROOM_BEEHIVE = HELPER.createBlock("mushroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.MUSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.MUSHROOM_BEEHIVE.get(), EMProperties.MUSHROOM.beehive()));
             BROWN_MUSHROOM_BEEHIVE = HELPER.createBlock("brown_mushroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.BROWN_MUSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.BROWN_MUSHROOM_BEEHIVE.get(), EMProperties.BROWN.beehive()));
             GLOWSHROOM_BEEHIVE = HELPER.createBlock("glow_shroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.GLOWSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.GLOWSHROOM_BEEHIVE.get(), EMProperties.GLOWSHROOM.beehive()));

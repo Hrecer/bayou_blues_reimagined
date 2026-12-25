@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMBeehiveBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChestBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChiseledBookShelfBlockEntity;
@@ -60,7 +61,7 @@ public class EMBlockEntities {
     }
 
     public static void registerBeehives() {
-        if (!EMUtil.compatLoaded("buzzier_bees")) return;
+        if (!EMUtil.compatLoaded(CompatMods.BUZZIER_BEES)) return;
         MUSHROOM_BEEHIVE = beehiveType("mushroom_beehive", "mushroom_beehive");
         BROWN_MUSHROOM_BEEHIVE = beehiveType("brown_mushroom_beehive", "brown_mushroom_beehive");
         GLOWSHROOM_BEEHIVE = beehiveType("glow_shroom_beehive", "glow_shroom_beehive");

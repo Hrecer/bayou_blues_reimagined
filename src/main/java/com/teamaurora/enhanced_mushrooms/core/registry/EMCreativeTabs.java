@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.core.BayouBluesConfig;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import net.minecraft.core.registries.Registries;
@@ -102,7 +103,7 @@ public class EMCreativeTabs {
 
                 output.accept(EMItems.MUSHROOM_BOAT.getFirst().get());
                 output.accept(EMItems.MUSHROOM_BOAT.getSecond().get());
-                if (ModList.get().isLoaded("boatload")) {
+                if (ModList.get().isLoaded(CompatMods.BOATLOAD)) {
                     output.accept(EMItems.MUSHROOM_FURNACE_BOAT.get());
                     output.accept(EMItems.LARGE_MUSHROOM_BOAT.get());
                 }

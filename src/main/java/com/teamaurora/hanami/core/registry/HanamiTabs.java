@@ -1,6 +1,5 @@
 package com.teamaurora.hanami.core.registry;
 
-import com.teamaurora.hanami.common.util.HanamiBlockUtils;
 import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -87,12 +86,11 @@ public class HanamiTabs {
         output.accept(HanamiItems.YAMAZAKURA_BOAT.get());
     }
 
-    /** 按路径取方块物品，保留兼容过滤（quark / buzzier_bees 未加载时不展示）。 */
+    /** 按路径取方块物品加入当前页。 */
     private static void blockItem(CreativeModeTab.Output output, String path) {
         HanamiBlocks.ITEMS.getEntries().stream()
                 .filter(r -> r.getId().getPath().equals(path))
                 .findFirst()
-                .filter(HanamiBlockUtils::isAvailableForTab)
                 .ifPresent(r -> output.accept(r.get()));
     }
 }

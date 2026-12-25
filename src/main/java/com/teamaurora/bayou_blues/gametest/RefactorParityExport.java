@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.gametest;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.google.gson.GsonBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -39,7 +40,7 @@ public class RefactorParityExport {
         }
         try {
             Map<String, Object> snap = new LinkedHashMap<>();
-            snap.put("loadedBuzzierBees", ModList.get().isLoaded("buzzier_bees"));
+            snap.put("loadedBuzzierBees", ModList.get().isLoaded(CompatMods.BUZZIER_BEES));
 
             List<String> blockOrder = new ArrayList<>();
             Map<String, String> blockClasses = new TreeMap<>();

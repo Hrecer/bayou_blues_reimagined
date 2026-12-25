@@ -1,5 +1,6 @@
 package com.teamaurora.hanami.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
@@ -104,13 +105,13 @@ public class HanamiBlocks {
             () -> new FlowerPotBlock(YAMAZAKURA_SAPLING.get(), BlockBehaviour.Properties.of().instabreak().noOcclusion()));
 
     // ── Quark 兼容 4（袋装樱桃在末尾，照源码）─────────────────────────────
-    public static final RegistryObject<Block> VERTICAL_YAMAZAKURA_PLANKS = HanamiBlockUtils.createCompatBlock("quark", "vertical_yamazakura_planks",
+    public static final RegistryObject<Block> VERTICAL_YAMAZAKURA_PLANKS = HanamiBlockUtils.createBlock("vertical_yamazakura_planks",
             () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
-    public static final RegistryObject<Block> YAMAZAKURA_VERTICAL_SLAB = HanamiBlockUtils.createCompatBlock("quark", "yamazakura_vertical_slab",
+    public static final RegistryObject<Block> YAMAZAKURA_VERTICAL_SLAB = HanamiBlockUtils.createBlock("yamazakura_vertical_slab",
             () -> new VerticalSlabBlock(YAMAZAKURA_PLANKS, BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)));
-    public static final RegistryObject<Block> YAMAZAKURA_BOOKSHELF = HanamiBlockUtils.createCompatBlock("quark", "yamazakura_bookshelf",
+    public static final RegistryObject<Block> YAMAZAKURA_BOOKSHELF = HanamiBlockUtils.createBlock("yamazakura_bookshelf",
             () -> new VariantBookshelfBlock("yamazakura", null, true, SoundType.WOOD));
-    public static final RegistryObject<Block> YAMAZAKURA_LADDER = HanamiBlockUtils.createCompatBlock("quark", "yamazakura_ladder",
+    public static final RegistryObject<Block> YAMAZAKURA_LADDER = HanamiBlockUtils.createBlock("yamazakura_ladder",
             () -> new VariantLadderBlock("yamazakura", null, BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion(), true));
 
     // ── 箱 / 陷阱箱 2（宿主 Quark 范式）─────────────────────────────────
@@ -148,13 +149,13 @@ public class HanamiBlocks {
             () -> new BlombBlock(BlockBehaviour.Properties.copy(Blocks.TNT)));
 
     // ── 袋装樱桃（源码最后）─────────────────────────────────────────────
-    public static final RegistryObject<Block> YAMAZAKURA_CHERRY_SACK = HanamiBlockUtils.createCompatBlock("quark", "yamazakura_cherry_sack",
+    public static final RegistryObject<Block> YAMAZAKURA_CHERRY_SACK = HanamiBlockUtils.createBlock("yamazakura_cherry_sack",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.WOOL)));
 
     /** 与丝柏/花田/EM 一致：仅在装有 Buzzier Bees 时注册蜂箱方块与物品。 */
     public static void registerBeehive() {
-        if (net.minecraftforge.fml.ModList.get().isLoaded("buzzier_bees")) {
-            YAMAZAKURA_BEEHIVE = HanamiBlockUtils.createCompatBlock("buzzier_bees", "yamazakura_beehive",
+        if (net.minecraftforge.fml.ModList.get().isLoaded(CompatMods.BUZZIER_BEES)) {
+            YAMAZAKURA_BEEHIVE = HanamiBlockUtils.createBlock("yamazakura_beehive",
                     () -> new FlowerBeehiveBlock(YamazakuraBeehiveBlockEntity::new, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
         }
     }

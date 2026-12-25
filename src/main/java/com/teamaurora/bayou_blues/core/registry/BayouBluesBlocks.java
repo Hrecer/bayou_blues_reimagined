@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.common.block.*;
 import com.teamaurora.bayou_blues.common.block.trees.CypressTree;
 import com.teamaurora.bayou_blues.core.BayouBlues;
@@ -125,7 +126,7 @@ public class BayouBluesBlocks {
 
     public static void registerCompatBlocks() {
         BayouBluesBlocksQuark.register();
-        if (ModList.get().isLoaded("buzzier_bees")) {
+        if (ModList.get().isLoaded(CompatMods.BUZZIER_BEES)) {
             BayouBluesBlocksBuzzierBees.register();
             CYPRESS_BEEHIVE = BayouBluesBlocksBuzzierBees.CYPRESS_BEEHIVE;
             BayouBlues.LOGGER.info("Buzzier Bees compatibility blocks registered successfully");

@@ -102,7 +102,7 @@ public class BayouBluesEvents {
         if (state.getBlock() == Blocks.LILY_PAD
                 && BayouBluesConfig.COMMON.lilyBonemealBehavior.get() == 1) {
 
-            if (ModList.get().isLoaded("environmental")
+            if (ModList.get().isLoaded(CompatMods.ENVIRONMENTAL)
                     && !level.getRandom().nextBoolean()
                     && !checkAdjacentForSolid(level, pos.below())) {
                 // 装了 Environmental 且为开阔水面时改长它的大睡莲

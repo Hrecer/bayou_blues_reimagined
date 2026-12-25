@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.common.block.FlowerBeehiveBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerChestBlock;
 import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
@@ -54,7 +55,7 @@ public final class FlowerCompatBlocks {
         // 代价：全模组 7 张 *_beehive 战利品表无条件加载，未装 BB 时其 name 字段引用不存在的
         // 蜂箱物品，Forge 会报 "Couldn't parse element loot_tables ... unknown string"。
         // 仅日志、不崩溃；未装 BB 时蜂箱方块本就不存在，零功能影响。刻意接受。
-        if (ModList.get().isLoaded("buzzier_bees")) {
+        if (ModList.get().isLoaded(CompatMods.BUZZIER_BEES)) {
             BayouBlues.LOGGER.info("Buzzier Bees detected - registering beehives");
             FlowerBlockEntities.registerBeehives();
             registerBeehive("jacaranda", () -> FlowerBlockEntities.JACARANDA_BEEHIVE.get(), JacarandaBeehiveBlockEntity::new);

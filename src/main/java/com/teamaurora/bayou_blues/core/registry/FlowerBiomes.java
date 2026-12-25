@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.biome.Biome;
 
 /**
- * 群系资源键。群系本体是 datapack JSON（{@code data/abundance/worldgen/biome/*.json}）。
+ * 群系资源键。群系本体是 datapack JSON（{@code data/bayou_blues/worldgen/biome/*.json}）。
  */
 public class FlowerBiomes {
 

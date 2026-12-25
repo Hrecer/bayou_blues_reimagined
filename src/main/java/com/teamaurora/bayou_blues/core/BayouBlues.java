@@ -56,7 +56,6 @@ public class BayouBlues {
         BayouBluesBlocks.registerCompatBlocks();
         BayouBluesFeatures.FEATURES.register(modEventBus);
         BayouBluesFeatures.TREE_DECORATORS.register(modEventBus);
-        BayouBluesBiomes.BIOMES.register(modEventBus);
         ConditionalBiomeModifier.SERIALIZERS.register(modEventBus);
         CopyFeaturesBiomeModifier.SERIALIZERS.register(modEventBus);
 

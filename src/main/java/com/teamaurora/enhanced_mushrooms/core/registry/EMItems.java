@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.registry;
 
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.mojang.datafixers.util.Pair;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import com.teamaurora.enhanced_mushrooms.core.util.EMRegistry;
@@ -20,8 +21,8 @@ public class EMItems {
     public static final RegistryObject<Item> BROWN_MUSHROOM_STEM = HELPER.createItem("brown_mushroom_stem", () -> new BlockItem(EMBlocks.BROWN_MUSHROOM_STEM.get(), new Item.Properties()));
 
     public static final Pair<RegistryObject<Item>, RegistryObject<Item>> MUSHROOM_BOAT = HELPER.createBoatAndChestBoatItem("mushroom");
-    public static final RegistryObject<Item> MUSHROOM_FURNACE_BOAT = HELPER.createItem("mushroom_furnace_boat", ModList.get().isLoaded("boatload") ? EMBoatTypes.MUSHROOM_FURNACE_BOAT : () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> LARGE_MUSHROOM_BOAT = HELPER.createItem("large_mushroom_boat", ModList.get().isLoaded("boatload") ? EMBoatTypes.LARGE_MUSHROOM_BOAT : () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> MUSHROOM_FURNACE_BOAT = HELPER.createItem("mushroom_furnace_boat", ModList.get().isLoaded(CompatMods.BOATLOAD) ? EMBoatTypes.MUSHROOM_FURNACE_BOAT : () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> LARGE_MUSHROOM_BOAT = HELPER.createItem("large_mushroom_boat", ModList.get().isLoaded(CompatMods.BOATLOAD) ? EMBoatTypes.LARGE_MUSHROOM_BOAT : () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> BROWN_MUSHROOM_BOAT = HELPER.createBoatItem("brown_mushroom_boat",
             () -> EMEntities.BROWN_MUSHROOM_BOAT.get(), () -> boatItem("brown_mushroom_boat"), () -> EMBlocks.BROWN_MUSHROOM_PLANKS.get().asItem());
