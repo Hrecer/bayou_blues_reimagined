@@ -111,9 +111,7 @@ public class MegaCypressFeature extends Feature<TreeConfiguration> {
         for (DirectionalBlockPos log : logs) {
             TreeUtil.placeDirectionalLogAt(world, log.pos, log.direction, rand, config);
         }
-        for (BlockPos leaf : leavesClean) {
-            TreeUtil.placeLeafAt(world, leaf, rand, config);
-        }
+        TreeUtil.placeLeaves(world, leavesClean, logs, rand, config);
 
         List<BlockPos> logsPos = new ArrayList<>();
         for (DirectionalBlockPos log : logs) {

@@ -10,6 +10,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.LevelSimulatedRW;
 import net.minecraft.world.level.LevelSimulatedReader;
+import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.LevelWriter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -19,6 +20,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 
+import java.util.ArrayDeque;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 /**
  * @author JustinPlayzz
  * @author Steven
@@ -27,6 +35,49 @@ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfigurati
 public final class TreeUtil {
     public static void placeDirectionalLogAt(LevelWriter level, BlockPos pos, Direction direction, RandomSource rand, TreeConfiguration config) {
         setForcedState(level, pos, config.trunkProvider.getState(rand, pos).setValue(RotatedPillarBlock.AXIS, direction.getAxis()));
+    }
+
+    /**
+     * 按真实原木距离放置树叶：邻居原木为距离 1，向外逐级 +1；距离超过 6 的孤立叶
+     * 直接不放置，避免区块加载后 LeavesBlock 腐烂并把树苗/木棍爆成水面掉落物。
+     */
+    public static void placeLeaves(WorldGenLevel world, List<BlockPos> leaves, List<DirectionalBlockPos> logs,
+                                   RandomSource rand, TreeConfiguration config) {
+        Set<BlockPos> logSet = new HashSet<>();
+        for (DirectionalBlockPos log : logs) {
+            logSet.add(log.pos);
+        }
+        Set<BlockPos> leafSet = new HashSet<>(leaves);
+        Map<BlockPos, Integer> distances = new HashMap<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        for (BlockPos log : logSet) {
+            for (Direction dir : Direction.values()) {
+                BlockPos neighbor = log.relative(dir);
+                if (leafSet.contains(neighbor) && !distances.containsKey(neighbor)) {
+                    distances.put(neighbor, 1);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        while (!queue.isEmpty()) {
+            BlockPos pos = queue.poll();
+            int distance = distances.get(pos);
+            if (distance >= 6) continue;
+            for (Direction dir : Direction.values()) {
+                BlockPos neighbor = pos.relative(dir);
+                if (leafSet.contains(neighbor) && !distances.containsKey(neighbor)) {
+                    distances.put(neighbor, distance + 1);
+                    queue.add(neighbor);
+                }
+            }
+        }
+        for (BlockPos leaf : leaves) {
+            Integer distance = distances.get(leaf);
+            if (distance == null) continue;
+            if (isAirOrLeaves(world, leaf)) {
+                setForcedState(world, leaf, config.foliageProvider.getState(rand, leaf).setValue(LeavesBlock.DISTANCE, distance));
+            }
+        }
     }
 
     public static void placeLeafAt(LevelSimulatedRW world, BlockPos pos, RandomSource rand, TreeConfiguration config) {

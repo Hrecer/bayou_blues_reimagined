@@ -136,10 +136,8 @@ public class WaterCypressFeature extends Feature<TreeConfiguration> {
             TreeUtil.placeDirectionalLogAt(world, log.pos, log.direction, rand, config);
         }
 
-        // Place leaves
-        for (BlockPos leaf : leavesClean) {
-            TreeUtil.placeLeafAt(world, leaf, rand, config);
-        }
+        // Place leaves with real log distance so no leaf decays into dropped items on water
+        TreeUtil.placeLeaves(world, leavesClean, logs, rand, config);
 
         // Apply decorators
         List<BlockPos> logsPos = new ArrayList<>();

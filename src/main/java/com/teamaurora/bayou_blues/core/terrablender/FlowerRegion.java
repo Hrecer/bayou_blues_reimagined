@@ -46,10 +46,11 @@ import java.util.function.Consumer;
  *       实机 F3 证实 {@code Biome builder PV: Low C: Mid inland E: 2 T: 2 H: 0} + {@code W: 0.125}
  *       （0.125 正落低地切片）——一整片低地全是 nemophila。</li>
  * </ol>
- * 因此改为<b>精选子集</b>：排除河谷、排除低地切片、排除海岸/近岸（只留近内陆及更内陆），
- * 让 nemophila 只落在「内陆、非低地、非河谷」的地块上。保留的点数在运行时日志中打印
+ * 因此改为<b>精选子集</b>：排除河谷、排除低地切片中的 E2~E6 平坦低地、排除海岸/近岸（只留近内陆及更内陆），
+ * 让 nemophila 只落在「内陆、非河谷、非平坦低地」的地块上。保留的点数在运行时日志中打印
  * （{@code nemophila_fields: N curated climate points ...}），仍远多于 /locate 可达下限
- * （对比：只留 1 点会稀有到不可达）。
+ * （对比：只留 1 点会稀有到不可达）。BayouBluesRegion 也用同一个 {@link #keepAsNemophila} 判定
+ * 接管原版 sunflower_plains 槽位，提高出现频次并缩短 /locate 平均距离。</p>
  */
 public class FlowerRegion extends Region {
 
@@ -59,9 +60,11 @@ public class FlowerRegion extends Region {
     private static final long VALLEY_W_MAX = Climate.quantizeCoord(0.05F);
     /** 低地负区 weirdness 切片 [-0.26666668, -0.05]：低洼盆地，薰衣草两群系排除（方案 A）。 */
     private static final long LOW_NEG_W_MIN = Climate.quantizeCoord(-0.26666668F);
-    /** 低地正区 weirdness 切片 [0.05, 0.26666668]：内陆最大连片区，nemophila 排除。 */
+    /** 低地正区 weirdness 切片 [0.05, 0.26666668]：内陆连片区，高侵蚀部分排除。 */
     private static final long LOW_SLICE_W_MIN = Climate.quantizeCoord(0.05F);
     private static final long LOW_SLICE_W_MAX = Climate.quantizeCoord(0.26666668F);
+    /** 低地切片内仅放行 E0~E1（erosion <= -0.375，有起伏的边缘地形），排除 E2~E6 平坦低地。 */
+    private static final long LOW_SLICE_HILLY_E_MAX = Climate.quantizeCoord(-0.375F);
     /** 近内陆 continentalness 起点 -0.11：低于此值即海岸/海洋，排除以避免低洼水域。 */
     private static final long NEAR_INLAND_C_MIN = Climate.quantizeCoord(-0.11F);
 
@@ -139,9 +142,9 @@ public class FlowerRegion extends Region {
 
     /**
      * 判断某个 sunflower_plains 气候点是否应改造成 nemophila_fields。
-     * 排除：河谷切片（河流）、低地切片（巨大连片）、海岸/海洋（低洼水域）。
+     * 排除：河谷切片（河流）、低地切片中的 E2~E6 平坦低地、海岸/海洋（低洼水域）。
      */
-    private static boolean keepAsNemophila(Climate.ParameterPoint point) {
+    public static boolean keepAsNemophila(Climate.ParameterPoint point) {
         long wMin = point.weirdness().min();
         long wMax = point.weirdness().max();
 
@@ -149,8 +152,9 @@ public class FlowerRegion extends Region {
         if (wMin >= VALLEY_W_MIN && wMax <= VALLEY_W_MAX) {
             return false;
         }
-        // 2. 排除低地切片 [0.05, 0.26666668]：内陆最大连片区，否则整片平原都是 nemophila
-        if (wMin >= LOW_SLICE_W_MIN && wMax <= LOW_SLICE_W_MAX) {
+        // 2. 低地切片 [0.05, 0.26666668]：仅排除 E2~E6 平坦低地，放行 E0~E1 使单块面积增至约 1.5 倍
+        if (wMin >= LOW_SLICE_W_MIN && wMax <= LOW_SLICE_W_MAX
+                && point.erosion().max() > LOW_SLICE_HILLY_E_MAX) {
             return false;
         }
         // 3. 只保留近内陆及更内陆（排除海岸/海洋），避免低洼水域

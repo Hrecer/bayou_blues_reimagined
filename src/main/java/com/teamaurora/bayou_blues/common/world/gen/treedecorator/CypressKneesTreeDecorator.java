@@ -7,8 +7,8 @@ import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocks;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesFeatures;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelSimulatedReader;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -75,7 +75,7 @@ public class CypressKneesTreeDecorator extends TreeDecorator {
                                         .setValue(CypressKneeBlock.WATERLOGGED, false));
                             }
                         }
-                    } else if (isWater(level, target) && isSolid(level, target.below())) {
+                    } else if (isWater(level, target) && isSturdySupport(level, target.below())) {
                         if (rand.nextInt(8) == 0) {
                             if (rand.nextInt(4) != 0 && isAir(level, target.above())) {
                                 placeLargeKnee(context, level, target);
@@ -108,10 +108,13 @@ public class CypressKneesTreeDecorator extends TreeDecorator {
     }
 
     private static boolean isWater(LevelSimulatedReader level, BlockPos pos) {
-        return level.isStateAtPosition(pos, state -> state.getFluidState().is(FluidTags.WATER));
+        return level.isStateAtPosition(pos, state -> state.is(Blocks.WATER));
     }
 
-    private static boolean isSolid(LevelSimulatedReader level, BlockPos pos) {
-        return level.isStateAtPosition(pos, BlockState::isSolid);
+    private static boolean isSturdySupport(LevelSimulatedReader level, BlockPos pos) {
+        if (level instanceof BlockGetter getter) {
+            return getter.getBlockState(pos).isFaceSturdy(getter, pos, Direction.UP);
+        }
+        return level.isStateAtPosition(pos, state -> state.isSolid());
     }
 }
