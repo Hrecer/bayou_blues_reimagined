@@ -1,5 +1,4 @@
 {
-  "_comment": "Cypress",
   "block.bayou_blues.stripped_cypress_log": "Kuorittu sypressihalko",
   "block.bayou_blues.cypress_log": "Sypressihalko",
   "block.bayou_blues.stripped_cypress_wood": "Kuorittu sypressipuu",
@@ -37,7 +36,6 @@
   "block.bayou_blues.large_cypress_knee": "Suuri sypressipolvi",
 
 
-  "_comment1": "Gooseberries",
   "item.bayou_blues.gooseberries": "Karviaiset",
   "item.bayou_blues.gooseberry_juice": "Karviaismehu",
   "item.bayou_blues.gooseberry_pie": "Karviaispiirakka",
@@ -50,14 +48,10 @@
   "item.bayou_blues.gooseberry_jam_cookie": "Karviaishillokeksi",
 
 
-  "_comment2": "Biome & Slabfish",
   "biome.bayou_blues.bayou": "Lutakko",
-  "biome.bayou_blues.bayou_hills": "Lutakkokukkulat",
-
-  "entity.bayou_blues.slabfish.type.bayou": "Lutakko",
 
 
-  "_comment3": "Lily Flowers",
+
   "block.bayou_blues.blue_lily": "Sininen lumme",
   "block.bayou_blues.light_gray_lily": "Vaaleanharmaa lumme",
   "block.bayou_blues.cyan_lily": "Syaani lumme",
@@ -86,7 +80,6 @@
   "item.bayou_blues.white_lily": "Valkoinen lumme",
 
 
-  "_comment4": "Other Vegetation",
   "block.bayou_blues.algae": "Levä",
   "block.bayou_blues.algae_thatch": "Leväkuutio",
   "block.bayou_blues.algae_thatch_slab": "Levälaatta",
