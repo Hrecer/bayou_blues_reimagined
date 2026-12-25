@@ -2,10 +2,6 @@ package com.teamaurora.bayou_blues.core.registry;
 
 import com.teamaurora.bayou_blues.common.block.badlands.*;
 import com.teamaurora.bayou_blues.common.block.trees.SaguaroCactusTree;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
@@ -13,7 +9,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -72,23 +67,14 @@ public final class BayouBluesBlocksBadlands {
     public static void bootstrap() {}
 
     private static RegistryObject<Block> createBlock(String name, Supplier<Block> supplier) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(BayouBluesBlocks.BLOCKS, BayouBluesBlocks.ITEMS, name, supplier);
     }
 
     private static RegistryObject<Block> createFuelBlock(String name, Supplier<Block> supplier, int burnTime) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
-        return block;
+        return BlockFactory.fuel(BayouBluesBlocks.BLOCKS, BayouBluesBlocks.ITEMS, name, supplier, burnTime);
     }
 
     private static RegistryObject<Block> createBlockNoItem(String name, Supplier<Block> supplier) {
-        return BayouBluesBlocks.BLOCKS.register(name, supplier);
+        return BlockFactory.noItem(BayouBluesBlocks.BLOCKS, name, supplier);
     }
 }

@@ -4,7 +4,9 @@ import com.teamaurora.bayou_blues.common.blockentity.CypressBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.CypressChestBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.CypressTrappedChestBlockEntity;
 import com.teamaurora.bayou_blues.core.BayouBlues;
+import com.teamaurora.bayou_blues.core.other.CompatMods;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -19,6 +21,10 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>与全模组一致，丝柏箱子与陷阱箱分成两个 BE 类型以精确绑定各自的 validBlocks；
  * 客户端陷阱箱贴图由 {@link com.teamaurora.bayou_blues.client.ChestSkinRenderer} 按方块判定。
+ *
+ * <p>{@code CYPRESS_BEEHIVE} 改为 {@code static final} 直注册（D10）：仅在 Buzzier Bees 存在时
+ * 于字段内三目登记（缺席时字段为 null，等价于原先未被回填）。条目顺序为 箱/陷阱箱/蜂箱，
+ * 与基线一致；类初始化由 {@code BLOCK_ENTITIES.register(modEventBus)} 触发，早于 RegistryEvent。
  */
 public class BayouBluesBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
@@ -34,16 +40,10 @@ public class BayouBluesBlockEntities {
                     CypressTrappedChestBlockEntity::new,
                     BayouBluesBlocks.CYPRESS_TRAPPED_CHEST.get()).build(null));
 
-    public static RegistryObject<BlockEntityType<CypressBeehiveBlockEntity>> CYPRESS_BEEHIVE;
-
-    /**
-     * cypress_beehive 的 BE 类型，仅当 Buzzier Bees 存在时由
-     * {@link BayouBluesBlocksBuzzierBees#register()} 调用注册：
-     * DeferredRegister 已在构造阶段挂上事件总线，此时再补登记条目
-     * 仍会在 RegistryEvent.Register 之前完成，BB 缺席时不注册即可。
-     */
-    public static RegistryObject<BlockEntityType<CypressBeehiveBlockEntity>> registerCypressBeehive() {
-        return CYPRESS_BEEHIVE = BLOCK_ENTITIES.register("cypress_beehive", () -> BlockEntityType.Builder.of(
-                CypressBeehiveBlockEntity::new, BayouBluesBlocks.CYPRESS_BEEHIVE.get()).build(null));
-    }
+    public static final RegistryObject<BlockEntityType<CypressBeehiveBlockEntity>> CYPRESS_BEEHIVE =
+            ModList.get().isLoaded(CompatMods.BUZZIER_BEES)
+                    ? BLOCK_ENTITIES.register("cypress_beehive", () -> BlockEntityType.Builder.of(
+                            CypressBeehiveBlockEntity::new,
+                            BayouBluesBlocks.CYPRESS_BEEHIVE.get()).build(null))
+                    : null;
 }

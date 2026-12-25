@@ -4,10 +4,7 @@ import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.bayou_blues.common.block.*;
 import com.teamaurora.bayou_blues.common.block.trees.CypressTree;
 import com.teamaurora.bayou_blues.core.BayouBlues;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
@@ -16,7 +13,6 @@ import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 import java.util.function.Supplier;
@@ -96,13 +92,11 @@ public class BayouBluesBlocks {
     public static RegistryObject<Block> CYPRESS_BEEHIVE;
 
     private static RegistryObject<Block> createBlock(String name, Supplier<Block> supplier) {
-        RegistryObject<Block> block = BLOCKS.register(name, supplier);
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(BLOCKS, ITEMS, name, supplier);
     }
 
     private static RegistryObject<Block> createBlockNoItem(String name, Supplier<Block> supplier) {
-        return BLOCKS.register(name, supplier);
+        return BlockFactory.noItem(BLOCKS, name, supplier);
     }
 
     public static void registerFlowerPots() {
@@ -114,14 +108,7 @@ public class BayouBluesBlocks {
     }
 
     private static RegistryObject<Block> createFuelBlock(String name, Supplier<Block> supplier, int burnTime) {
-        RegistryObject<Block> block = BLOCKS.register(name, supplier);
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
-        return block;
+        return BlockFactory.fuel(BLOCKS, ITEMS, name, supplier, burnTime);
     }
 
     public static void registerCompatBlocks() {

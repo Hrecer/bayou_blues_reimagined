@@ -9,13 +9,9 @@ import com.teamaurora.bayou_blues.common.blockentity.JacarandaBeehiveBlockEntity
 import com.teamaurora.bayou_blues.common.blockentity.JacarandaChestBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.RedbudBeehiveBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.RedbudChestBlockEntity;
-import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.bayou_blues.core.BayouBlues;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SignItem;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -27,7 +23,6 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.HedgeBlock;
 import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
 import org.violetmoon.quark.content.building.block.VariantLadderBlock;
@@ -48,7 +43,6 @@ public final class FlowerCompatBlocks {
     private FlowerCompatBlocks() {}
 
     static void register() {
-        FlowerBlockEntities.registerChests();
         registerSet("jacaranda", FlowerWoodTypes.JACARANDA);
         registerSet("redbud", FlowerWoodTypes.REDBUD);
         // 蜂箱与丝柏/山樱/EM 一致：仅在 Buzzier Bees 存在时注册（见 §3.1c）。
@@ -57,7 +51,6 @@ public final class FlowerCompatBlocks {
         // 仅日志、不崩溃；未装 BB 时蜂箱方块本就不存在，零功能影响。刻意接受。
         if (ModList.get().isLoaded(CompatMods.BUZZIER_BEES)) {
             BayouBlues.LOGGER.info("Buzzier Bees detected - registering beehives");
-            FlowerBlockEntities.registerBeehives();
             registerBeehive("jacaranda", () -> FlowerBlockEntities.JACARANDA_BEEHIVE.get(), JacarandaBeehiveBlockEntity::new);
             registerBeehive("redbud", () -> FlowerBlockEntities.REDBUD_BEEHIVE.get(), RedbudBeehiveBlockEntity::new);
         }
@@ -158,20 +151,11 @@ public final class FlowerCompatBlocks {
     }
 
     private static RegistryObject<Block> createFuel(String name, Supplier<? extends Block> supplier, int burnTime) {
-        RegistryObject<Block> block = FlowerBlocks.BLOCKS.register(name, supplier);
-        FlowerBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
-        return block;
+        return BlockFactory.fuel(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, burnTime);
     }
 
     private static RegistryObject<Block> createChest(String name, Supplier<? extends Block> supplier,
                                                      Supplier<BlockEntityType<?>> beType) {
-        RegistryObject<Block> block = FlowerBlocks.BLOCKS.register(name, supplier);
-        FlowerBlocks.ITEMS.register(name, () -> new FlowerChestItem(block.get(), new Item.Properties(), beType));
-        return block;
+        return BlockFactory.chest(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, beType);
     }
 }

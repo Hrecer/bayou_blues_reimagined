@@ -1,7 +1,6 @@
 package com.teamaurora.bayou_blues.core.registry;
 
 import com.teamaurora.bayou_blues.core.BayouBlues;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -48,13 +47,11 @@ public class FlowerBlocks {
     }
 
     public static RegistryObject<Block> createBlock(String name, Supplier<? extends Block> supplier) {
-        RegistryObject<Block> block = BLOCKS.register(name, supplier);
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(BLOCKS, ITEMS, name, supplier);
     }
 
     public static RegistryObject<Block> createBlockNoItem(String name, Supplier<? extends Block> supplier) {
-        return BLOCKS.register(name, supplier);
+        return BlockFactory.noItem(BLOCKS, name, supplier);
     }
 
     /** 按注册名查方块（供 Compat 等需要引用未暴露字段的方块时使用）。 */

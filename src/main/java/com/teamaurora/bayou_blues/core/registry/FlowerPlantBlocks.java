@@ -10,9 +10,6 @@ import com.teamaurora.bayou_blues.common.block.TallLavenderBlock;
 import com.teamaurora.bayou_blues.common.block.TallMarigoldBlock;
 import com.teamaurora.bayou_blues.common.block.ThiccFlowerBlock;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BushBlock;
@@ -27,7 +24,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -176,14 +172,7 @@ public final class FlowerPlantBlocks {
     }
 
     private static RegistryObject<Block> create(String name, Supplier<? extends Block> supplier, int burnTime) {
-        RegistryObject<Block> block = FlowerBlocks.BLOCKS.register(name, supplier);
-        FlowerBlocks.ITEMS.register(name, () -> new net.minecraft.world.item.BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
-        return block;
+        return BlockFactory.fuel(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, burnTime);
     }
 
     private static RegistryObject<Block> createNoItem(String name, Supplier<? extends Block> supplier) {

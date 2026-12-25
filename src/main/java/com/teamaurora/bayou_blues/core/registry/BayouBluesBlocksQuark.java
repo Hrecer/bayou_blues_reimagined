@@ -6,12 +6,7 @@ import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.block.thatch.ThatchVerticalSlabBlock;
 import com.teamaurora.bayou_blues.common.blockentity.CypressChestBlockEntity;
 import com.teamaurora.bayou_blues.common.blockentity.CypressTrappedChestBlockEntity;
-import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.bayou_blues.core.BayouBlues;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -19,7 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.HedgeBlock;
 import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
 import org.violetmoon.quark.content.building.block.VariantLadderBlock;
@@ -49,25 +43,14 @@ public class BayouBluesBlocksQuark {
     }
 
     private static RegistryObject<Block> createChestBlock(String name, Supplier<Block> supplier, Supplier<BlockEntityType<?>> tileSupplier) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new FlowerChestItem(block.get(), new Item.Properties(), tileSupplier));
-        return block;
+        return BlockFactory.chest(BayouBluesBlocks.BLOCKS, BayouBluesBlocks.ITEMS, name, supplier, tileSupplier);
     }
 
     private static RegistryObject<Block> createBlock(String name, Supplier<Block> supplier) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(BayouBluesBlocks.BLOCKS, BayouBluesBlocks.ITEMS, name, supplier);
     }
 
     private static RegistryObject<Block> createQuarkFuelBlock(String name, Supplier<Block> supplier, int burnTime) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
-        return block;
+        return BlockFactory.fuel(BayouBluesBlocks.BLOCKS, BayouBluesBlocks.ITEMS, name, supplier, burnTime);
     }
 }

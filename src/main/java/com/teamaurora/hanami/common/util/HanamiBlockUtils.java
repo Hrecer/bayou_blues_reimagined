@@ -1,8 +1,7 @@
 package com.teamaurora.hanami.common.util;
 
+import com.teamaurora.bayou_blues.core.registry.BlockFactory;
 import com.teamaurora.hanami.core.registry.HanamiBlocks;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.registries.RegistryObject;
 
@@ -16,13 +15,11 @@ public final class HanamiBlockUtils {
 
     /** 方块 + 同名 BlockItem。 */
     public static <B extends Block> RegistryObject<B> createBlock(String name, Supplier<? extends B> supplier) {
-        RegistryObject<B> block = HanamiBlocks.BLOCKS.register(name, supplier);
-        HanamiBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(HanamiBlocks.BLOCKS, HanamiBlocks.ITEMS, name, supplier);
     }
 
     /** 只有方块、无物品（盆栽、蛋糕本体等）。 */
     public static <B extends Block> RegistryObject<B> createBlockNoItem(String name, Supplier<? extends B> supplier) {
-        return HanamiBlocks.BLOCKS.register(name, supplier);
+        return BlockFactory.noItem(HanamiBlocks.BLOCKS, name, supplier);
     }
 }

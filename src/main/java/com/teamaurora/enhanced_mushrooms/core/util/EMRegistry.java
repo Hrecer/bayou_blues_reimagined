@@ -1,6 +1,7 @@
 package com.teamaurora.enhanced_mushrooms.core.util;
 
 import com.mojang.datafixers.util.Pair;
+import com.teamaurora.bayou_blues.core.registry.BlockFactory;
 import com.teamaurora.enhanced_mushrooms.common.block.EMChestBlock;
 import com.teamaurora.enhanced_mushrooms.common.block.EMTrappedChestBlock;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChestBlockEntity;
@@ -62,13 +63,11 @@ public final class EMRegistry {
     }
 
     public <B extends Block> RegistryObject<B> createBlock(String name, Supplier<? extends B> supplier) {
-        RegistryObject<B> block = this.blocks.register(name, supplier);
-        this.items.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
+        return BlockFactory.block(this.blocks, this.items, name, supplier);
     }
 
     public <B extends Block> RegistryObject<B> createBlockNoItem(String name, Supplier<? extends B> supplier) {
-        return this.blocks.register(name, supplier);
+        return BlockFactory.noItem(this.blocks, name, supplier);
     }
 
     public <B extends Block> RegistryObject<B> createFuelBlock(String name, Supplier<? extends B> supplier, int burnTime) {

@@ -7,10 +7,6 @@ import com.teamaurora.bayou_blues.common.block.trees.BlueJacarandaTree;
 import com.teamaurora.bayou_blues.common.block.trees.FloweringRedbudTree;
 import com.teamaurora.bayou_blues.common.block.trees.JacarandaTree;
 import com.teamaurora.bayou_blues.common.block.trees.RedbudTree;
-import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ButtonBlock;
@@ -30,7 +26,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraftforge.registries.RegistryObject;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Supplier;
 
@@ -144,14 +139,8 @@ public final class FlowerWoodBlocks {
     }
 
     private static RegistryObject<Block> createFuel(String name, Supplier<? extends Block> supplier, int burnTime) {
-        RegistryObject<Block> block = FlowerBlocks.BLOCKS.register(name, supplier);
+        RegistryObject<Block> block = BlockFactory.fuel(FlowerBlocks.BLOCKS, FlowerBlocks.ITEMS, name, supplier, burnTime);
         REGISTERED.put(name, block);
-        FlowerBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()) {
-            @Override
-            public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-                return burnTime;
-            }
-        });
         return block;
     }
 }
