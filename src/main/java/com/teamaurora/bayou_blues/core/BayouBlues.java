@@ -80,7 +80,7 @@ public class BayouBlues {
         com.teamaurora.fruitful.core.other.FruitfulBiomeModifier.SERIALIZERS.register(modEventBus);
 
         // ── 山樱森林（原 Hanami，已并入）──────────────────────────────────
-        // H1：仅注册空 DR 骨架，不注册任何内容（H3 填充）。
+        // 注册 Hanami 全部 DR（方块/物品/BE/实体/效果/特性/粒子/创造页/放置修饰器）。
         com.teamaurora.hanami.core.registry.HanamiBlocks.BLOCKS.register(modEventBus);
         com.teamaurora.hanami.core.registry.HanamiBlocks.ITEMS.register(modEventBus);
         com.teamaurora.hanami.core.registry.HanamiItems.ITEMS.register(modEventBus);

@@ -4,7 +4,6 @@ import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,12 +26,7 @@ public class HanamiTabs {
                     .build());
 
     private static ItemStack makeIcon() {
-        for (RegistryObject<Item> item : HanamiItems.ITEMS.getEntries()) {
-            if (item.getId().getPath().equals("yamazakura_flower")) {
-                return new ItemStack(item.get());
-            }
-        }
-        return ItemStack.EMPTY;
+        return new ItemStack(HanamiItems.YAMAZAKURA_FLOWER.get());
     }
 
     private static void displayItems(CreativeModeTab.ItemDisplayParameters parameters, CreativeModeTab.Output output) {

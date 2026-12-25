@@ -11,7 +11,6 @@ import com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock;
 import com.teamaurora.enhanced_mushrooms.common.util.EMRegistry;
 import com.teamaurora.bayou_blues.common.util.ModUtil;
 import com.teamaurora.enhanced_mushrooms.common.util.EMWoodProperties;
-import com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import com.teamaurora.enhanced_mushrooms.integration.farmers_delight.EMFDCompat;
 import net.minecraft.world.level.block.*;

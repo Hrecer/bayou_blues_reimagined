@@ -1,7 +1,7 @@
 package com.teamaurora.enhanced_mushrooms.client;
 
 import com.teamaurora.bayou_blues.client.ChestSkinRenderer;
-import com.teamaurora.enhanced_mushrooms.client.renderer.boat.EMBoatRenderer;
+import com.teamaurora.bayou_blues.client.renderer.boat.FlowerBoatRenderer;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlockEntities;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks;
@@ -51,8 +51,8 @@ public final class EMClientSetup {
                                                        EntityType<T> type, boolean chest, String wood) {
         ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID,
                 chest ? "textures/entity/chest_boat/" + wood + ".png" : "textures/entity/boat/" + wood + ".png");
-        event.registerEntityRenderer(type, ctx -> new EMBoatRenderer<>(ctx,
-                chest ? new ChestBoatModel(ctx.bakeLayer(EMBoatRenderer.boatLayer(true)))
-                      : new BoatModel(ctx.bakeLayer(EMBoatRenderer.boatLayer(false))), texture));
+        event.registerEntityRenderer(type, ctx -> new FlowerBoatRenderer<>(ctx,
+                chest ? new ChestBoatModel(ctx.bakeLayer(FlowerBoatRenderer.boatLayer(true)))
+                      : new BoatModel(ctx.bakeLayer(FlowerBoatRenderer.boatLayer(false))), texture));
     }
 }

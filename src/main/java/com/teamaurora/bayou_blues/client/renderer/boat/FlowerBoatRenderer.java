@@ -21,17 +21,22 @@ import javax.annotation.Nonnull;
  * 木材船渲染器：原版船模型 + 指定贴图。泛型化后可供多种木材船复用。
  */
 public class FlowerBoatRenderer<T extends Boat> extends EntityRenderer<T> {
-    // 1.20.1 只有 withDefaultNamespace 之外的写法可用，避免 1.21 API
-    private static final ModelLayerLocation BOAT_LAYER =
-            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("minecraft", "boat/oak"), "main");
+    // 复用原版橡木船模型层（ModelLayerLocation + fromNamespaceAndPath）
+    public static ModelLayerLocation boatLayer(boolean chest) {
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("minecraft", chest ? "chest_boat/oak" : "boat/oak"), "main");
+    }
 
     private final BoatModel model;
     private final ResourceLocation texture;
 
     public FlowerBoatRenderer(EntityRendererProvider.Context context, ResourceLocation texture) {
+        this(context, new BoatModel(context.bakeLayer(boatLayer(false))), texture);
+    }
+
+    public FlowerBoatRenderer(EntityRendererProvider.Context context, BoatModel model, ResourceLocation texture) {
         super(context);
         this.shadowRadius = 0.8F;
-        this.model = new BoatModel(context.bakeLayer(BOAT_LAYER));
+        this.model = model;
         this.texture = texture;
     }
 

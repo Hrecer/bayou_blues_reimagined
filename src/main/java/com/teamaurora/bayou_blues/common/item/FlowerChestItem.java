@@ -38,10 +38,15 @@ public class FlowerChestItem extends BlockItem {
     public void initializeClient(Consumer<IClientItemExtensions> consumer) {
         // DistExecutor 保证匿名类（引用客户端类）只在客户端加载
         DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> consumer.accept(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer bewlr;
+
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return new org.violetmoon.zeta.client.SimpleWithoutLevelRenderer(
-                        FlowerChestItem.this.beType.get(), FlowerChestItem.this.getBlock().defaultBlockState());
+                if (this.bewlr == null) {
+                    this.bewlr = new org.violetmoon.zeta.client.SimpleWithoutLevelRenderer(
+                            FlowerChestItem.this.beType.get(), FlowerChestItem.this.getBlock().defaultBlockState());
+                }
+                return this.bewlr;
             }
         }));
     }

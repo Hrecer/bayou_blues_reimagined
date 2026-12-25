@@ -1,6 +1,5 @@
 package com.teamaurora.bayou_blues.common.blockentity;
 
-import com.teamaurora.bayou_blues.core.registry.FlowerBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -20,9 +19,8 @@ import org.violetmoon.quark.content.building.block.be.VariantChestBlockEntity;
  *
  * <p>陷阱箱的红石信号：Quark 的 VariantTrappedChestBlock 自身不发信号，按方块类型补上。
  *
- * <p>全模组四套木材统一为普通箱/陷阱箱各一个 BE 类型（精确 validBlocks 校验）；
- * 客户端贴图由 {@link com.teamaurora.bayou_blues.client.ChestSkinRenderer} 按方块判定，
- * 不依赖 BE 类型拆分。
+ * <p>每套木材各自注册普通箱/陷阱箱两个 BE 类型（精确 validBlocks 校验）；
+ * 客户端贴图由 {@link com.teamaurora.bayou_blues.client.ChestSkinRenderer} 按方块判定。
  */
 public abstract class FlowerChestBlockEntity extends VariantChestBlockEntity {
 

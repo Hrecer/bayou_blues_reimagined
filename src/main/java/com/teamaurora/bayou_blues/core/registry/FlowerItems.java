@@ -57,7 +57,7 @@ public class FlowerItems {
             () -> new net.minecraftforge.common.ForgeSpawnEggItem(FlowerEntities.SCREECHER, 0x74A837, 0xB76CCB,
                     new Item.Properties()));
 
-    // ── 咖啡子系统────────────────
+    // ── 咖啡子系统 ────────────────────────────────────────────────
     // 12 张贴图全部来自 1.18 上游遗留；4 张方块图曾被作者删除，已从 Git 恢复。
     /** 咖啡种子：种植用，也是咖啡灌木未熟时的掉落物。<b>必须是 ItemNameBlockItem 才能右键种下</b>。 */
     public static final RegistryObject<Item> COFFEE_SEEDS = createItem("coffee_seeds",

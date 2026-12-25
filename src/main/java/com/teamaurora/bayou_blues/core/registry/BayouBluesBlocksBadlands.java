@@ -64,6 +64,10 @@ public final class BayouBluesBlocksBadlands {
         return BlockBehaviour.Properties.copy(Blocks.TERRACOTTA);
     }
 
+    /**
+     * 空方法，仅用于在 mod 构造期强制触发本类静态初始化：上方方块条目必须早于 RegisterEvent 登记，
+     * 否则首个引用点（如 SaguaroFlowerItem）在事件派发中途触发 &lt;clinit&gt; 会被 DeferredRegister 拒绝。
+     */
     public static void bootstrap() {}
 
     private static RegistryObject<Block> createBlock(String name, Supplier<Block> supplier) {

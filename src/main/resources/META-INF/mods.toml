@@ -15,7 +15,7 @@ logoFile = "logo.png"
 [[dependencies.bayou_blues]]
 modId = "forge"
 mandatory = true
-versionRange = "[47,)"
+versionRange = "[47.3.1,)"
 ordering = "NONE"
 side = "BOTH"
 
@@ -103,7 +103,7 @@ side = "BOTH"
 #       → 本模组 com.teamaurora.bayou_blues.common.util.TreeUtil
 # 因此本模组既不声明 blueprint 依赖，也不引用 blueprint 的任何一个类。
 # 环境里同时装有 Blueprint 时：Blueprint 是独立 modId（blueprint）、独立命名空间、
-# 独立 mixin 配置（blueprint.mixins.json，34 个 mixin，与本模组空 mixin 列表无交集），
+# 独立 mixin 配置（blueprint.mixins.json，34 个 mixin，与本模组 bayou_blues.mixins.json 的 5 个 mixin 无交集），
 # 两者互不干扰。已实测：同时加载 Blueprint 1.20.1-7.1.3 可正常进入世界。
 
 

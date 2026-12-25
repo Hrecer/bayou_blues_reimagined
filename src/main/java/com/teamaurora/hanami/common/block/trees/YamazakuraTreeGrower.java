@@ -1,5 +1,6 @@
 package com.teamaurora.hanami.common.block.trees;
 
+import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
@@ -22,10 +23,10 @@ public class YamazakuraTreeGrower extends AbstractTreeGrower {
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> NORMAL =
             ResourceKey.create(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE,
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bayou_blues", "yamazakura_tree"));
+                    Hanami.location("yamazakura_tree"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> DENSE =
             ResourceKey.create(net.minecraft.core.registries.Registries.CONFIGURED_FEATURE,
-                    net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("bayou_blues", "yamazakura_tree_dense"));
+                    Hanami.location("yamazakura_tree_dense"));
 
     @Nullable
     @Override

@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.mixin.client;
 
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.resources.ResourceLocation;
@@ -51,7 +52,7 @@ public class SoundEngineMixin {
 
     private static MobEffect bayouBlues$deafness() {
         if (bayouBlues$deafnessEffect == null) {
-            bayouBlues$deafnessEffect = ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.fromNamespaceAndPath("bayou_blues", "deafness"));
+            bayouBlues$deafnessEffect = ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.fromNamespaceAndPath(BayouBlues.MOD_ID, "deafness"));
         }
         return bayouBlues$deafnessEffect;
     }

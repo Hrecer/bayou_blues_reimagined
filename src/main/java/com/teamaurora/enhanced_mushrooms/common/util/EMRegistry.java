@@ -8,8 +8,8 @@ import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChestBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMTrappedChestBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.entity.EMBoatEntity;
 import com.teamaurora.enhanced_mushrooms.common.entity.EMChestBoatEntity;
-import com.teamaurora.enhanced_mushrooms.common.item.EMBoatItem;
-import com.teamaurora.enhanced_mushrooms.common.item.EMChestItem;
+import com.teamaurora.bayou_blues.common.item.FlowerBoatItem;
+import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMEntities;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMItems;
@@ -106,7 +106,7 @@ public final class EMRegistry {
                                                           BEFactory beFactory) {
         RegistryObject<EMChestBlock> block = this.blocks.register(name,
                 () -> new EMChestBlock(materialName, beType, (pos, state) -> beFactory.create(beType.get(), pos, state), properties));
-        this.items.register(name, () -> new EMChestItem(block.get(), new Item.Properties(), () -> beType.get()));
+        this.items.register(name, () -> new FlowerChestItem(block.get(), new Item.Properties(), () -> beType.get()));
         return block;
     }
 
@@ -115,22 +115,22 @@ public final class EMRegistry {
                                                                         BEFactory beFactory) {
         RegistryObject<EMTrappedChestBlock> block = this.blocks.register(name,
                 () -> new EMTrappedChestBlock(materialName, beType, (pos, state) -> beFactory.create(beType.get(), pos, state), properties));
-        this.items.register(name, () -> new EMChestItem(block.get(), new Item.Properties(), () -> beType.get()));
+        this.items.register(name, () -> new FlowerChestItem(block.get(), new Item.Properties(), () -> beType.get()));
         return block;
     }
 
     public RegistryObject<Item> createBoatItem(String name, Supplier<EntityType<EMBoatEntity>> entityType, Supplier<Item> dropItem, Supplier<Item> plankItem) {
-        return this.items.register(name, () -> new EMBoatItem<>(entityType,
+        return this.items.register(name, () -> new FlowerBoatItem<>(entityType,
                 (type, level, x, y, z) -> new EMBoatEntity(type, level, x, y, z, dropItem, plankItem), simpleItemProperty(1)));
     }
 
     public Pair<RegistryObject<Item>, RegistryObject<Item>> createBoatAndChestBoatItem(String wood) {
         Supplier<Item> planks = () -> EMBlocks.MUSHROOM_PLANKS.get().asItem();
-        RegistryObject<Item> boat = this.items.register(wood + "_boat", () -> new EMBoatItem<>(
+        RegistryObject<Item> boat = this.items.register(wood + "_boat", () -> new FlowerBoatItem<>(
                 () -> EMEntities.MUSHROOM_BOAT.get(),
                 (type, level, x, y, z) -> new EMBoatEntity(type, level, x, y, z, () -> EMItems.MUSHROOM_BOAT.getFirst().get(), planks),
                 simpleItemProperty(1)));
-        RegistryObject<Item> chestBoat = this.items.register(wood + "_chest_boat", () -> new EMBoatItem<>(
+        RegistryObject<Item> chestBoat = this.items.register(wood + "_chest_boat", () -> new FlowerBoatItem<>(
                 () -> EMEntities.MUSHROOM_CHEST_BOAT.get(),
                 (type, level, x, y, z) -> new EMChestBoatEntity(type, level, x, y, z, () -> EMItems.MUSHROOM_BOAT.getSecond().get(), planks),
                 simpleItemProperty(1)));
