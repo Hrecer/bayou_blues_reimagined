@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -40,14 +41,20 @@ public final class TreeUtil {
     /**
      * 按真实原木距离放置树叶：邻居原木为距离 1，向外逐级 +1；距离超过 6 的孤立叶
      * 直接不放置，避免区块加载后 LeavesBlock 腐烂并把树苗/木棍爆成水面掉落物。
+     * 返回实际放置的坐标，供装饰器使用，避免垂叶/须藓/藤蔓挂到空气上。
      */
-    public static void placeLeaves(WorldGenLevel world, List<BlockPos> leaves, List<DirectionalBlockPos> logs,
-                                   RandomSource rand, TreeConfiguration config) {
+    public static List<BlockPos> placeLeaves(WorldGenLevel world, List<BlockPos> leaves, List<DirectionalBlockPos> logs,
+                                             RandomSource rand, TreeConfiguration config) {
         Set<BlockPos> logSet = new HashSet<>();
         for (DirectionalBlockPos log : logs) {
             logSet.add(log.pos);
         }
-        Set<BlockPos> leafSet = new HashSet<>(leaves);
+        Set<BlockPos> leafSet = new HashSet<>();
+        for (BlockPos leaf : leaves) {
+            if (isAirOrLeaves(world, leaf)) {
+                leafSet.add(leaf);
+            }
+        }
         Map<BlockPos, Integer> distances = new HashMap<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
         for (BlockPos log : logSet) {
@@ -71,13 +78,14 @@ public final class TreeUtil {
                 }
             }
         }
+        List<BlockPos> placed = new ArrayList<>();
         for (BlockPos leaf : leaves) {
             Integer distance = distances.get(leaf);
             if (distance == null) continue;
-            if (isAirOrLeaves(world, leaf)) {
-                setForcedState(world, leaf, config.foliageProvider.getState(rand, leaf).setValue(LeavesBlock.DISTANCE, distance));
-            }
+            setForcedState(world, leaf, config.foliageProvider.getState(rand, leaf).setValue(LeavesBlock.DISTANCE, distance));
+            placed.add(leaf);
         }
+        return placed;
     }
 
     public static void placeLeafAt(LevelSimulatedRW world, BlockPos pos, RandomSource rand, TreeConfiguration config) {

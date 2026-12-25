@@ -86,7 +86,7 @@ public class CypressFeature extends Feature<TreeConfiguration> {
         for (DirectionalBlockPos log : logs) {
             TreeUtil.placeDirectionalLogAt(world, log.pos, log.direction, rand, config);
         }
-        TreeUtil.placeLeaves(world, leavesClean, logs, rand, config);
+        List<BlockPos> placedLeaves = TreeUtil.placeLeaves(world, leavesClean, logs, rand, config);
 
         List<BlockPos> logsPos = new ArrayList<>();
         for (DirectionalBlockPos log : logs) {
@@ -95,9 +95,9 @@ public class CypressFeature extends Feature<TreeConfiguration> {
         
         if (!config.decorators.isEmpty()) {
             logsPos.sort(Comparator.comparingInt(BlockPos::getY));
-            leavesClean.sort(Comparator.comparingInt(BlockPos::getY));
+            placedLeaves.sort(Comparator.comparingInt(BlockPos::getY));
             Set<BlockPos> logsSet = new HashSet<>(logsPos);
-            Set<BlockPos> leavesSet = new HashSet<>(leavesClean);
+            Set<BlockPos> leavesSet = new HashSet<>(placedLeaves);
             Set<BlockPos> decorators = new HashSet<>();
             TreeDecorator.Context decoratorContext = new TreeDecorator.Context(world, (pos, state) -> world.setBlock(pos, state, 3), rand, logsSet, leavesSet, decorators);
             config.decorators.forEach(decorator -> decorator.place(decoratorContext));
