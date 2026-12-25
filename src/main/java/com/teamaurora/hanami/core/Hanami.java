@@ -9,20 +9,20 @@ import com.teamaurora.hanami.core.registry.HanamiEntities;
 import com.teamaurora.hanami.core.registry.HanamiItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.DispenserBlock;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
 
 /**
  * Hanami 并入宿主后的常量/工具类（原 {@code @Mod} 主类已拆除，注册逻辑拆入
- * {@link com.teamaurora.bayou_blues.core.BayouBlues}）。{@code MODID} 已改 {@code "bayou_blues"}，
- * 所有 {@code Hanami.MODID}/{@code Hanami.location(...)} 引用自动指向新命名空间。
+ * {@link com.teamaurora.bayou_blues.core.BayouBlues}）。{@code MOD_ID} 已改 {@code "bayou_blues"}，
+ * 所有 {@code Hanami.MOD_ID}/{@code Hanami.location(...)} 引用自动指向新命名空间。
  */
 public class Hanami {
-    public static final String MODID = BayouBlues.MOD_ID;
-    public static final Logger LOGGER = LogManager.getLogger();
+    public static final String MOD_ID = BayouBlues.MOD_ID;
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public static ResourceLocation location(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+        return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
     }
 
     /** 可燃 15（复用宿主 ModUtil）。 */

@@ -1,7 +1,7 @@
 package com.teamaurora.hanami.core.registry;
 
 import com.teamaurora.bayou_blues.common.potion.PotionMixingBrewingRecipe;
-import com.teamaurora.hanami.common.effect.HanamiMobEffect;
+import com.teamaurora.hanami.common.potion.HanamiMobEffect;
 import com.teamaurora.hanami.core.Hanami;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -22,8 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code FruitfulEffects.SUSTAINING}，山樱桃汁 / 黑森林蛋糕改指向维持，图标沿用维持的苹果。
  */
 public class HanamiEffects {
-    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Hanami.MODID);
-    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(ForgeRegistries.POTIONS, Hanami.MODID);
+    public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, Hanami.MOD_ID);
+    public static final DeferredRegister<Potion> POTIONS = DeferredRegister.create(ForgeRegistries.POTIONS, Hanami.MOD_ID);
 
     public static final RegistryObject<MobEffect> INSTABILITY = EFFECTS.register("instability",
             () -> new HanamiMobEffect(MobEffectCategory.NEUTRAL, 0xDEC685));

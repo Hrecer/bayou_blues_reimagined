@@ -5,10 +5,10 @@ import com.teamaurora.bayou_blues.client.renderer.boat.FlowerBoatRenderer;
 import com.teamaurora.hanami.client.model.YamazakuraBlossomModel;
 import com.teamaurora.hanami.client.particle.BlossomParticle;
 import com.teamaurora.hanami.client.particle.BlossomPetalParticle;
-import com.teamaurora.hanami.client.render.entity.BlombRenderer;
-import com.teamaurora.hanami.client.render.entity.ThrownYamazakuraBlossomRender;
-import com.teamaurora.hanami.client.render.entity.YamazakuraBlossomRender;
-import com.teamaurora.hanami.client.render.entity.YamazakuraItemEntityRenderer;
+import com.teamaurora.hanami.client.renderer.entity.BlombRenderer;
+import com.teamaurora.hanami.client.renderer.entity.ThrownYamazakuraBlossomRender;
+import com.teamaurora.hanami.client.renderer.entity.YamazakuraBlossomRender;
+import com.teamaurora.hanami.client.renderer.entity.YamazakuraItemEntityRenderer;
 import com.teamaurora.hanami.core.Hanami;
 import com.teamaurora.hanami.core.registry.HanamiBlockEntities;
 import com.teamaurora.hanami.core.registry.HanamiBlocks;
@@ -33,7 +33,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
  * <p>合并后：箱子走 {@link ChestSkinRenderer}（Quark 变体箱渲染器的修正版，贴图 quark_variant_chests/yamazakura），
  * 船走泛型化宿主 {@link FlowerBoatRenderer}（贴图 bayou_blues:textures/entity/boat/yamazakura）。
  */
-@Mod.EventBusSubscriber(modid = Hanami.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = Hanami.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class HanamiClientSetup {
 
     private HanamiClientSetup() {}

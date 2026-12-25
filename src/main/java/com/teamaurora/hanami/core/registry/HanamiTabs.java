@@ -17,7 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
  * 后独立物品（HanamiItems.ITEMS）。
  */
 public class HanamiTabs {
-    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Hanami.MODID);
+    public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Hanami.MOD_ID);
 
     public static final RegistryObject<CreativeModeTab> HANAMI_TAB = TABS.register("hanami", () ->
             CreativeModeTab.builder()

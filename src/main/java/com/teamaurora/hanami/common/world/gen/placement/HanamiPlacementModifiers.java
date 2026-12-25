@@ -15,7 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 public class HanamiPlacementModifiers {
 
     public static final DeferredRegister<PlacementModifierType<?>> PLACEMENT_MODIFIER_TYPES =
-            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, Hanami.MODID);
+            DeferredRegister.create(Registries.PLACEMENT_MODIFIER_TYPE, Hanami.MOD_ID);
 
     public static final RegistryObject<PlacementModifierType<HeightmapSpreadDoublePlacement>> HEIGHTMAP_SPREAD_DOUBLE =
             register("heightmap_spread_double", HeightmapSpreadDoublePlacement.CODEC);

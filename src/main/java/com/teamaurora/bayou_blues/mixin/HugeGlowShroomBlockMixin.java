@@ -92,7 +92,7 @@ public class HugeGlowShroomBlockMixin {
     }
 
     private static BlockState enhanced_mushrooms$hyphaeState() {
-        Block hyphae = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(EnhancedMushrooms.MOD_ID, "glow_shroom_hyphae"));
+        Block hyphae = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "glow_shroom_hyphae"));
         return hyphae == null ? null : hyphae.defaultBlockState();
     }
 }

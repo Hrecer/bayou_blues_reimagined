@@ -25,7 +25,7 @@ public class GameDataBlockCallbacksMixin {
     )
     private void enhanced_mushrooms$allowMushroomStemReplacement(IForgeRegistryInternal<Block> owner, RegistryManager stage, int id, ResourceKey<Block> key, Block block, Block oldBlock, CallbackInfo ci) {
         if (oldBlock != null && block.getClass() == MushroomStemBlock.class
-                    && key.location().equals(new ResourceLocation("minecraft", "mushroom_stem"))) {
+                    && key.location().equals(ResourceLocation.fromNamespaceAndPath("minecraft", "mushroom_stem"))) {
             ci.cancel();
         }
     }

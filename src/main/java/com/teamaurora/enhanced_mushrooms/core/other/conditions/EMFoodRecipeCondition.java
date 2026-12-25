@@ -25,7 +25,7 @@ public class EMFoodRecipeCondition implements ICondition {
     }
 
     public static class Serializer implements IConditionSerializer<EMFoodRecipeCondition> {
-        public static final ResourceLocation ID = new ResourceLocation(EnhancedMushrooms.MOD_ID, "foods_enabled");
+        public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "foods_enabled");
 
         @Override
         public void write(JsonObject json, EMFoodRecipeCondition value) {}

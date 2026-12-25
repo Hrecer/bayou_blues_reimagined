@@ -7,11 +7,11 @@ import net.minecraft.world.level.block.Block;
 
 public final class EMExternalTags {
     private static TagKey<Block> blockTag(String ns, String path) {
-        return TagKey.create(Registries.BLOCK, new net.minecraft.resources.ResourceLocation(ns, path));
+        return TagKey.create(Registries.BLOCK, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ns, path));
     }
 
     private static TagKey<Item> itemTag(String ns, String path) {
-        return TagKey.create(Registries.ITEM, new net.minecraft.resources.ResourceLocation(ns, path));
+        return TagKey.create(Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(ns, path));
     }
 
     public static final TagKey<Block> WOODEN_BOARDS = blockTag("woodworks", "wooden_boards");

@@ -1,4 +1,4 @@
-package com.teamaurora.enhanced_mushrooms.core.util;
+package com.teamaurora.enhanced_mushrooms.common.util;
 
 import com.teamaurora.enhanced_mushrooms.common.entity.EMBoatEntity;
 import com.teamaurora.enhanced_mushrooms.common.entity.EMChestBoatEntity;

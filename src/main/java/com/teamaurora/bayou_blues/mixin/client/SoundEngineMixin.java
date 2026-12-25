@@ -51,7 +51,7 @@ public class SoundEngineMixin {
 
     private static MobEffect bayouBlues$deafness() {
         if (bayouBlues$deafnessEffect == null) {
-            bayouBlues$deafnessEffect = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("bayou_blues", "deafness"));
+            bayouBlues$deafnessEffect = ForgeRegistries.MOB_EFFECTS.getValue(ResourceLocation.fromNamespaceAndPath("bayou_blues", "deafness"));
         }
         return bayouBlues$deafnessEffect;
     }

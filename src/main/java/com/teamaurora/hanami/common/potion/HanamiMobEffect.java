@@ -1,4 +1,4 @@
-package com.teamaurora.hanami.common.effect;
+package com.teamaurora.hanami.common.potion;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;

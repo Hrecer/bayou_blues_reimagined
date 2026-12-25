@@ -12,7 +12,7 @@ import net.minecraftforge.registries.RegistryObject;
  * 客户端工厂注册见 {@code HanamiClientSetup#registerParticleProviders}。
  */
 public class HanamiParticles {
-    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, Hanami.MODID);
+    public static final DeferredRegister<ParticleType<?>> PARTICLES = DeferredRegister.create(Registries.PARTICLE_TYPE, Hanami.MOD_ID);
 
     public static final RegistryObject<SimpleParticleType> BLOSSOM_PETAL = PARTICLES.register("blossom_petal",
             () -> new SimpleParticleType(true));

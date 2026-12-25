@@ -50,8 +50,8 @@ import net.minecraftforge.registries.RegistryObject;
  * 在场时由 {@link #registerBeehive()} 注册），告示牌直接用原版 {@link StandingSignBlock}/{@link WallSignBlock}。
  */
 public class HanamiBlocks {
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Hanami.MODID);
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Hanami.MODID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Hanami.MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Hanami.MOD_ID);
 
     // ── 木套装 15（13 + 立牌/墙牌）────────────────────────────────────────
     public static final RegistryObject<Block> STRIPPED_YAMAZAKURA_LOG = HanamiBlockUtils.createBlock("stripped_yamazakura_log",

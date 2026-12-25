@@ -29,7 +29,7 @@ public class EMBoatRenderer<T extends Boat> extends EntityRenderer<T> {
     }
 
     public static ModelLayerLocation boatLayer(boolean chest) {
-        return new ModelLayerLocation(new ResourceLocation("minecraft", chest ? "chest_boat/oak" : "boat/oak"), "main");
+        return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("minecraft", chest ? "chest_boat/oak" : "boat/oak"), "main");
     }
 
     @Override

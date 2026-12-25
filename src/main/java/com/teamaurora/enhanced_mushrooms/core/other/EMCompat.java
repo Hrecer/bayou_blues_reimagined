@@ -1,6 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.other;
 
-import com.teamaurora.enhanced_mushrooms.core.util.EMUtil;
+import com.teamaurora.bayou_blues.common.util.ModUtil;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks;
 import com.teamaurora.enhanced_mushrooms.integration.farmers_delight.EMFDCompat;
 import net.minecraft.resources.ResourceLocation;
@@ -25,7 +25,7 @@ public class EMCompat {
     }
 
     public static Block quarkGlowShroomStem() {
-        Block stem = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("quark", "glow_shroom_stem"));
+        Block stem = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("quark", "glow_shroom_stem"));
         if (stem == null || stem == Blocks.AIR) {
             throw new IllegalStateException("Missing required block quark:glow_shroom_stem");
         }
@@ -70,28 +70,28 @@ public class EMCompat {
                                        Supplier<Block> planks, Supplier<Block> stairs, Supplier<Block> slab, Supplier<Block> fence, Supplier<Block> fenceGate,
                                        Supplier<Block> beehive, Supplier<Block> boards, Supplier<Block> bookshelf,
                                        Supplier<Block> verticalPlanks, Supplier<Block> verticalSlab, Supplier<Block> post, Supplier<Block> strippedPost) {
-        EMUtil.registerFlammable(stem.get(), 5, 5);
-        EMUtil.registerFlammable(hyphae.get(), 5, 5);
-        EMUtil.registerFlammable(strippedStem.get(), 5, 5);
-        EMUtil.registerFlammable(strippedHyphae.get(), 5, 5);
+        ModUtil.registerFlammable(stem.get(), 5, 5);
+        ModUtil.registerFlammable(hyphae.get(), 5, 5);
+        ModUtil.registerFlammable(strippedStem.get(), 5, 5);
+        ModUtil.registerFlammable(strippedHyphae.get(), 5, 5);
 
-        EMUtil.registerFlammable(planks.get(), 5, 20);
-        EMUtil.registerFlammable(stairs.get(), 5, 20);
-        EMUtil.registerFlammable(slab.get(), 5, 20);
-        EMUtil.registerFlammable(fence.get(), 5, 20);
-        EMUtil.registerFlammable(fenceGate.get(), 5, 20);
+        ModUtil.registerFlammable(planks.get(), 5, 20);
+        ModUtil.registerFlammable(stairs.get(), 5, 20);
+        ModUtil.registerFlammable(slab.get(), 5, 20);
+        ModUtil.registerFlammable(fence.get(), 5, 20);
+        ModUtil.registerFlammable(fenceGate.get(), 5, 20);
         if (beehive != null) {
-            EMUtil.registerFlammable(beehive.get(), 5, 20);
+            ModUtil.registerFlammable(beehive.get(), 5, 20);
         }
         if (boards != null) {
-            EMUtil.registerFlammable(boards.get(), 5, 20);
+            ModUtil.registerFlammable(boards.get(), 5, 20);
         }
-        EMUtil.registerFlammable(bookshelf.get(), 30, 20);
+        ModUtil.registerFlammable(bookshelf.get(), 30, 20);
 
-        EMUtil.registerFlammable(verticalPlanks.get(), 5, 20);
-        EMUtil.registerFlammable(verticalSlab.get(), 5, 5);
-        EMUtil.registerFlammable(post.get(), 5, 20);
-        EMUtil.registerFlammable(strippedPost.get(), 5, 20);
+        ModUtil.registerFlammable(verticalPlanks.get(), 5, 20);
+        ModUtil.registerFlammable(verticalSlab.get(), 5, 5);
+        ModUtil.registerFlammable(post.get(), 5, 20);
+        ModUtil.registerFlammable(strippedPost.get(), 5, 20);
     }
 
     private record PostPair(Supplier<Block> post, Supplier<Block> stripped) {}

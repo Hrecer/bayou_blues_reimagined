@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 
 public class EMItemTags {
     private static TagKey<Item> itemTag(String name) {
-        return TagKey.create(Registries.ITEM, new ResourceLocation(EnhancedMushrooms.MOD_ID, name));
+        return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, name));
     }
 
     public static final TagKey<Item> MUSHROOM_STEMS = itemTag("mushroom_stems");

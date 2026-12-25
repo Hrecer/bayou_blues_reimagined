@@ -6,7 +6,7 @@ import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChestBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMChiseledBookShelfBlockEntity;
 import com.teamaurora.enhanced_mushrooms.common.blockentity.EMTrappedChestBlockEntity;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
-import com.teamaurora.enhanced_mushrooms.core.util.EMUtil;
+import com.teamaurora.bayou_blues.common.util.ModUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -40,7 +40,7 @@ public class EMBlockEntities {
     public static Supplier<BlockEntityType<?>> GLOWSHROOM_BEEHIVE;
 
     private static Block block(String path) {
-        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(EnhancedMushrooms.MOD_ID, path));
+        Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, path));
         if (block == null) throw new IllegalStateException("Missing required block bayou_blues:" + path);
         return block;
     }
@@ -61,7 +61,7 @@ public class EMBlockEntities {
     }
 
     public static void registerBeehives() {
-        if (!EMUtil.compatLoaded(CompatMods.BUZZIER_BEES)) return;
+        if (!ModUtil.isModLoaded(CompatMods.BUZZIER_BEES)) return;
         MUSHROOM_BEEHIVE = beehiveType("mushroom_beehive", "mushroom_beehive");
         BROWN_MUSHROOM_BEEHIVE = beehiveType("brown_mushroom_beehive", "brown_mushroom_beehive");
         GLOWSHROOM_BEEHIVE = beehiveType("glow_shroom_beehive", "glow_shroom_beehive");

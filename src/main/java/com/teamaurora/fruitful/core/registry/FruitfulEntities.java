@@ -10,7 +10,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 public class FruitfulEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
-            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Fruitful.MODID);
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Fruitful.MOD_ID);
 
     public static final RegistryObject<EntityType<FallingAppleEntity>> FALLING_APPLE = ENTITIES.register("falling_apple",
             () -> EntityType.Builder.<FallingAppleEntity>of(FallingAppleEntity::new, MobCategory.MISC)

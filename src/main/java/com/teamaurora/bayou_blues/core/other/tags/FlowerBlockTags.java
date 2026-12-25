@@ -11,14 +11,14 @@ import net.minecraft.world.level.block.Block;
  */
 public final class FlowerBlockTags {
     public static final TagKey<Block> JACARANDA_LOGS =
-            TagKey.create(Registries.BLOCK, new ResourceLocation(BayouBlues.MOD_ID, "jacaranda_logs"));
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(BayouBlues.MOD_ID, "jacaranda_logs"));
     public static final TagKey<Block> REDBUD_LOGS =
-            TagKey.create(Registries.BLOCK, new ResourceLocation(BayouBlues.MOD_ID, "redbud_logs"));
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(BayouBlues.MOD_ID, "redbud_logs"));
 
     // 断树补全判定用的超集：三套木材的原木与木（含去皮、开花变种）。
     // 与上面两个 tag 分开，是因为前者另有配方/合成组用途，不适合当通用白名单。
     public static final TagKey<Block> TREE_LOGS =
-            TagKey.create(Registries.BLOCK, new ResourceLocation(BayouBlues.MOD_ID, "tree_logs"));
+            TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(BayouBlues.MOD_ID, "tree_logs"));
 
     private FlowerBlockTags() {
     }

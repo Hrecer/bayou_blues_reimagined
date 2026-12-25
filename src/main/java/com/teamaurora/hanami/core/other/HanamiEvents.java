@@ -28,7 +28,7 @@ import net.minecraftforge.fml.common.Mod;
  * 「维持 sustaining」，其"吃东西额外回饥饿"由 {@code FruitfulEvents.livingEntityUseItemFinish}
  * 统一负责。若这里保留旧的加饥饿块，喝樱桃汁/吃蛋糕时会与 Fruitful 各加一次 → 双重结算。
  */
-@Mod.EventBusSubscriber(modid = Hanami.MODID)
+@Mod.EventBusSubscriber(modid = Hanami.MOD_ID)
 public final class HanamiEvents {
 
     private HanamiEvents() {}

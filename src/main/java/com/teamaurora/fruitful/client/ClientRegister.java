@@ -26,7 +26,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = Fruitful.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(modid = Fruitful.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ClientRegister {
     private static final List<RegistryObject<Block>> TINTED_BLOCKS = List.of(
             FruitfulBlocks.BUDDING_OAK_LEAVES,

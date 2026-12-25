@@ -10,21 +10,21 @@ import org.jetbrains.annotations.Nullable;
 
 public class FloweringOakTree extends AbstractTreeGrower {
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_OAK =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_oak"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_oak"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_FANCY_OAK =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_fancy_oak"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_fancy_oak"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_OAK_BEES_005 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_oak_bees_005"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_oak_bees_005"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_FANCY_OAK_BEES_005 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_fancy_oak_bees_005"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_fancy_oak_bees_005"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_OAK_BEES_010 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_oak_bees_010"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_oak_bees_010"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_FANCY_OAK_BEES_010 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_fancy_oak_bees_010"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_fancy_oak_bees_010"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_OAK_BEES_025 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_oak_bees_025"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_oak_bees_025"));
     public static final ResourceKey<ConfiguredFeature<?, ?>> FLOWERING_FANCY_OAK_BEES_025 =
-            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.resLoc("flowering_fancy_oak_bees_025"));
+            ResourceKey.create(Registries.CONFIGURED_FEATURE, Fruitful.location("flowering_fancy_oak_bees_025"));
 
     @Nullable
     @Override

@@ -49,7 +49,7 @@ public final class EMClientSetup {
 
     private static <T extends Boat> void boatRenderer(EntityRenderersEvent.RegisterRenderers event,
                                                        EntityType<T> type, boolean chest, String wood) {
-        ResourceLocation texture = new ResourceLocation(EnhancedMushrooms.MOD_ID,
+        ResourceLocation texture = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID,
                 chest ? "textures/entity/chest_boat/" + wood + ".png" : "textures/entity/boat/" + wood + ".png");
         event.registerEntityRenderer(type, ctx -> new EMBoatRenderer<>(ctx,
                 chest ? new ChestBoatModel(ctx.bakeLayer(EMBoatRenderer.boatLayer(true)))

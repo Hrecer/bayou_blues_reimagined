@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ComposterBlock;
 import net.minecraft.world.level.block.FireBlock;
+import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.util.ObfuscationReflectionHelper;
 
 import java.lang.reflect.Method;
@@ -52,5 +53,10 @@ public final class ModUtil {
             return;
         }
         ComposterBlock.COMPOSTABLES.put(item.asItem(), chance);
+    }
+
+    /** 运行期判断某个 mod 是否已加载（取代原 EMUtil.compatLoaded）。 */
+    public static boolean isModLoaded(String modId) {
+        return ModList.get().isLoaded(modId);
     }
 }

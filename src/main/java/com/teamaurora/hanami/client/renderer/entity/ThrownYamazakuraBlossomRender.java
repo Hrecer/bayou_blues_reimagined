@@ -1,4 +1,4 @@
-package com.teamaurora.hanami.client.render.entity;
+package com.teamaurora.hanami.client.renderer.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;

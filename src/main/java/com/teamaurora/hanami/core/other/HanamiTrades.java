@@ -22,7 +22,7 @@ import java.util.List;
  * <p>1.16 用 Blueprint {@code TradeUtil.AbnormalsTrade}；1.20.1 用 Forge 公开的
  * {@link BasicItemListing}（构造参数与 1.16 {@code BasicTrade} 同序）。
  */
-@Mod.EventBusSubscriber(modid = Hanami.MODID)
+@Mod.EventBusSubscriber(modid = Hanami.MOD_ID)
 public final class HanamiTrades {
 
     private HanamiTrades() {}

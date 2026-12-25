@@ -1,4 +1,4 @@
-package com.teamaurora.hanami.client.render.entity;
+package com.teamaurora.hanami.client.renderer.entity;
 
 import com.teamaurora.hanami.core.registry.HanamiItems;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;

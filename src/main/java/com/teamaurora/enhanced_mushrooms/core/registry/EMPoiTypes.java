@@ -2,7 +2,7 @@ package com.teamaurora.enhanced_mushrooms.core.registry;
 
 import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
-import com.teamaurora.enhanced_mushrooms.core.util.EMUtil;
+import com.teamaurora.bayou_blues.common.util.ModUtil;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.level.block.Block;
@@ -22,7 +22,7 @@ public class EMPoiTypes {
 
     // PoiType 是 record，状态集为空的实例彼此相等；无蜂巢时若仍注册，会与 Blueprint 的同型空 POI 撞成“同一对象双名字”而阻断启动。
     public static void register(IEventBus bus) {
-        if (EMUtil.compatLoaded(CompatMods.BUZZIER_BEES)) {
+        if (ModUtil.isModLoaded(CompatMods.BUZZIER_BEES)) {
             BEEHIVE = POI_TYPES.register("mushroom_beehive", EMPoiTypes::collectBeehiveStates);
         }
         POI_TYPES.register(bus);

@@ -6,7 +6,9 @@ import com.teamaurora.bayou_blues.common.block.FlowerTrappedChestBlock;
 import com.teamaurora.bayou_blues.common.block.WoodPostBlock;
 import com.teamaurora.bayou_blues.common.item.FlowerChestItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
@@ -14,6 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -87,6 +90,46 @@ public final class QuarkWoodFactory {
                                                    String name, Supplier<Block> leaves, int burnTime) {
         return BlockFactory.fuel(blocks, items, name,
                 () -> new LeafCarpetBlock(name, leaves.get(), null), burnTime);
+    }
+
+    /** 带可燃性/火势的树篱（含水时归零）；供需要自定义可燃参数的模块（Fruitful）复用，不改变下方通用版行为。 */
+    public static RegistryObject<Block> hedge(DeferredRegister<Block> blocks, DeferredRegister<Item> items,
+                                              String name, Supplier<Block> fence, Supplier<Block> leaf,
+                                              int flammability, int fireSpread, int burnTime) {
+        return BlockFactory.fuel(blocks, items, name,
+                () -> new HedgeBlock(name, null, fence.get(), leaf.get()) {
+                    @Override
+                    public int getFlammabilityZeta(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                        return isWaterlogged(state) ? 0 : flammability;
+                    }
+
+                    @Override
+                    public int getFireSpreadSpeedZeta(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                        return isWaterlogged(state) ? 0 : fireSpread;
+                    }
+                }, burnTime);
+    }
+
+    /** 带可燃性/火势的落叶地毯（含水时归零）；供需要自定义可燃参数的模块（Fruitful）复用。 */
+    public static RegistryObject<Block> leafCarpet(DeferredRegister<Block> blocks, DeferredRegister<Item> items,
+                                                   String name, Supplier<Block> leaves,
+                                                   int flammability, int fireSpread, int burnTime) {
+        return BlockFactory.fuel(blocks, items, name,
+                () -> new LeafCarpetBlock(name, leaves.get(), null) {
+                    @Override
+                    public int getFlammabilityZeta(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                        return isWaterlogged(state) ? 0 : flammability;
+                    }
+
+                    @Override
+                    public int getFireSpreadSpeedZeta(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                        return isWaterlogged(state) ? 0 : fireSpread;
+                    }
+                }, burnTime);
+    }
+
+    private static boolean isWaterlogged(BlockState state) {
+        return state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED);
     }
 
     public static RegistryObject<Block> chest(DeferredRegister<Block> blocks, DeferredRegister<Item> items,

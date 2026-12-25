@@ -98,9 +98,9 @@ public class AdvancementModifiers extends SimpleJsonResourceReloadListener {
         }
         List<ResourceLocation> targets = new ArrayList<>();
         if (element.isJsonArray()) {
-            element.getAsJsonArray().forEach(e -> targets.add(new ResourceLocation(e.getAsString())));
+            element.getAsJsonArray().forEach(e -> targets.add(ResourceLocation.parse(e.getAsString())));
         } else {
-            targets.add(new ResourceLocation(element.getAsString()));
+            targets.add(ResourceLocation.parse(element.getAsString()));
         }
         return targets;
     }

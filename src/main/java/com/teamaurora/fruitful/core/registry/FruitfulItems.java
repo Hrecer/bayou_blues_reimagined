@@ -8,7 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public class FruitfulItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Fruitful.MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Fruitful.MOD_ID);
 
     public static final RegistryObject<Item> BAKED_APPLE = ITEMS.register("baked_apple",
             () -> new Item(new Item.Properties().food(Foods.BAKED_APPLE)));

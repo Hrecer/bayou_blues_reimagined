@@ -14,5 +14,5 @@ import net.minecraft.world.level.biome.Biome;
 public class BayouBluesBiomes {
     // Biome ResourceKeys - biomes are defined in datapack JSON files
     @SuppressWarnings("removal")
-    public static final ResourceKey<Biome> BAYOU = ResourceKey.create(Registries.BIOME, new ResourceLocation(BayouBlues.MOD_ID, "bayou"));
+    public static final ResourceKey<Biome> BAYOU = ResourceKey.create(Registries.BIOME, ResourceLocation.fromNamespaceAndPath(BayouBlues.MOD_ID, "bayou"));
 }

@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.core.other;
 
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.bayou_blues.core.registry.FlowerBlocks;
 import com.teamaurora.bayou_blues.core.registry.FlowerFeatures;
 import com.teamaurora.bayou_blues.core.registry.FlowerItems;
@@ -28,7 +29,7 @@ import java.util.List;
  *   <li>农民 1 级：20 薰衣草 → 1 绿宝石（max 16, xp 2, 价格倍率 0.05）。</li>
  * </ul>
  */
-@Mod.EventBusSubscriber(modid = "bayou_blues")
+@Mod.EventBusSubscriber(modid = BayouBlues.MOD_ID)
 public class FlowerEvents {
 
     private static Block block(String name) {

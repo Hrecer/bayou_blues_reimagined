@@ -3,7 +3,6 @@ package com.teamaurora.enhanced_mushrooms.core;
 import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.enhanced_mushrooms.core.other.EMCompat;
 import com.teamaurora.enhanced_mushrooms.core.other.EMData;
-import com.teamaurora.enhanced_mushrooms.core.other.EMEvents;
 import com.teamaurora.enhanced_mushrooms.core.other.conditions.EMFoodRecipeCondition;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlockEntities;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlocks;
@@ -11,14 +10,13 @@ import com.teamaurora.enhanced_mushrooms.core.registry.EMCreativeTabs;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMEntities;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMItems;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMPoiTypes;
-import com.teamaurora.enhanced_mushrooms.core.util.EMRegistry;
-import com.teamaurora.enhanced_mushrooms.core.util.EMRegistryBoats;
-import net.minecraftforge.common.MinecraftForge;
+import com.teamaurora.enhanced_mushrooms.common.util.EMRegistry;
+import com.teamaurora.enhanced_mushrooms.common.util.EMRegistryBoats;
 import net.minecraftforge.common.crafting.CraftingHelper;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import com.mojang.logging.LogUtils;
+import org.slf4j.Logger;
 
 /**
  * 原 Enhanced Mushrooms 的 @Mod 主类，并入后按 D3 降级为常量与注册器持有类：
@@ -30,7 +28,7 @@ import org.apache.logging.log4j.Logger;
  */
 public class EnhancedMushrooms {
     public static final String MOD_ID = BayouBlues.MOD_ID;
-    public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
+    public static final Logger LOGGER = LogUtils.getLogger();
     public static final EMRegistry REGISTRY_HELPER = new EMRegistry(MOD_ID);
     public static final EMRegistry VANILLA_HELPER = new EMRegistry("minecraft");
 
@@ -38,8 +36,6 @@ public class EnhancedMushrooms {
 
     /** 原构造器体逐行保留；已摘的两条：registerConfig(EMConfig) 键并入 BayouBluesConfig（D4）、dataSetup 按 P1 冻结删除。 */
     public static void init(IEventBus bus) {
-        MinecraftForge.EVENT_BUS.addListener(EMEvents::onRightClickBlock);
-        MinecraftForge.EVENT_BUS.addListener(EMEvents::onLootTableLoad);
         CraftingHelper.register(new EMFoodRecipeCondition.Serializer());
 
         EMBlocks.registerCompat();

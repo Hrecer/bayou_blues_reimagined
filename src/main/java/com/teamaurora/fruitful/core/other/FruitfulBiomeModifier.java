@@ -29,7 +29,7 @@ import java.util.Optional;
  */
 public class FruitfulBiomeModifier implements BiomeModifier {
     public static final DeferredRegister<Codec<? extends BiomeModifier>> SERIALIZERS =
-            DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Fruitful.MODID);
+            DeferredRegister.create(ForgeRegistries.Keys.BIOME_MODIFIER_SERIALIZERS, Fruitful.MOD_ID);
 
     public static final Codec<FruitfulBiomeModifier> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             PlacedFeature.LIST_CODEC.fieldOf("features").forGetter(FruitfulBiomeModifier::features)

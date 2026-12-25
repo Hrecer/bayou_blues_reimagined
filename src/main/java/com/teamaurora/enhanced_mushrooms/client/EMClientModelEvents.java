@@ -21,10 +21,10 @@ import java.util.List;
 
 @Mod.EventBusSubscriber(modid = EnhancedMushrooms.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class EMClientModelEvents {
-    private static final ResourceLocation QUARK_STEM = new ResourceLocation("quark", "glow_shroom_stem");
-    private static final ResourceLocation MODEL_Y = new ResourceLocation(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem");
-    private static final ResourceLocation MODEL_X = new ResourceLocation(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem_x");
-    private static final ResourceLocation MODEL_Z = new ResourceLocation(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem_z");
+    private static final ResourceLocation QUARK_STEM = ResourceLocation.fromNamespaceAndPath("quark", "glow_shroom_stem");
+    private static final ResourceLocation MODEL_Y = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem");
+    private static final ResourceLocation MODEL_X = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem_x");
+    private static final ResourceLocation MODEL_Z = ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "block/glow_shroom_stem_z");
 
     private EMClientModelEvents() {
     }

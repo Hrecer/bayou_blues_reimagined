@@ -1,6 +1,7 @@
 package com.teamaurora.enhanced_mushrooms.core.other;
 
 import com.teamaurora.bayou_blues.core.BayouBluesConfig;
+import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
@@ -20,9 +21,13 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.Event;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 
+@Mod.EventBusSubscriber(modid = EnhancedMushrooms.MOD_ID)
 public class EMEvents {
+    @SubscribeEvent
     public static void onRightClickBlock(PlayerInteractEvent.RightClickBlock event) {
         Level level = event.getLevel();
         if (level.isClientSide || event.isCanceled() || event.getUseBlock() == Event.Result.DENY || event.getUseItem() == Event.Result.DENY) {
@@ -34,7 +39,7 @@ public class EMEvents {
 
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);
-        Block glowCap = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("quark", "glow_shroom_block"));
+        Block glowCap = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("quark", "glow_shroom_block"));
         boolean isGlowCap = glowCap != null && state.is(glowCap);
         if (!state.is(Blocks.RED_MUSHROOM_BLOCK) && !state.is(Blocks.BROWN_MUSHROOM_BLOCK) && !isGlowCap) {
             return;
@@ -65,9 +70,10 @@ public class EMEvents {
         event.setCanceled(true);
     }
 
+    @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
-        if (event.getName().equals(new ResourceLocation("quark", "blocks/glow_shroom_stem"))) {
-            Block stem = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("quark", "glow_shroom_stem"));
+        if (event.getName().equals(ResourceLocation.fromNamespaceAndPath("quark", "blocks/glow_shroom_stem"))) {
+            Block stem = ForgeRegistries.BLOCKS.getValue(ResourceLocation.fromNamespaceAndPath("quark", "glow_shroom_stem"));
             if (stem != null) {
                 event.setTable(LootTable.lootTable()
                         .setRandomSequence(event.getName())

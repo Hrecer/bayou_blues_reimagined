@@ -12,7 +12,7 @@ import net.minecraftforge.common.crafting.conditions.IConditionSerializer;
  *
  * JSON format:
  * <pre>
- * { "type": "bayou_blues:config", "path": "do_lilies_spawn" }
+ * { "type": "bayou_blues:config", "path": "lily_flower_spawns" }
  * </pre>
  */
 public final class ConfigCondition implements ICondition {

@@ -21,7 +21,7 @@ import net.minecraftforge.fml.common.Mod;
  * 决策删除：宿主 {@code BayouBluesEvents.onAddReloadListeners} 已注册同机制的双监听器 +
  * {@code AdvancementModifiers} 加载器，迁入会双注册、双应用。
  */
-@Mod.EventBusSubscriber(modid = com.teamaurora.fruitful.core.Fruitful.MODID)
+@Mod.EventBusSubscriber(modid = com.teamaurora.fruitful.core.Fruitful.MOD_ID)
 public class FruitfulEvents {
 
     @SubscribeEvent

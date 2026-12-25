@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 
 public class EMBlockTags {
     private static TagKey<Block> blockTag(String name) {
-        return TagKey.create(Registries.BLOCK, new ResourceLocation(EnhancedMushrooms.MOD_ID, name));
+        return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, name));
     }
 
     public static final TagKey<Block> MUSHROOM_STEMS = blockTag("mushroom_stems");

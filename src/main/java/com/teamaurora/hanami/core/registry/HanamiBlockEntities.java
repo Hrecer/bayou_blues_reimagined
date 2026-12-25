@@ -17,7 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
  */
 public class HanamiBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Hanami.MODID);
+            DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, Hanami.MOD_ID);
 
     public static RegistryObject<BlockEntityType<YamazakuraChestBlockEntity>> YAMAZAKURA_CHEST;
     public static RegistryObject<BlockEntityType<YamazakuraTrappedChestBlockEntity>> YAMAZAKURA_TRAPPED_CHEST;

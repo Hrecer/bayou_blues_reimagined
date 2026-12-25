@@ -15,7 +15,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
 public class HanamiFeatures {
-    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Hanami.MODID);
+    public static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, Hanami.MOD_ID);
 
     public static final RegistryObject<Feature<TreeConfiguration>> YAMAZAKURA_TREE =
             FEATURES.register("yamazakura_tree", () -> new YamazakuraTreeFeature(TreeConfiguration.CODEC));

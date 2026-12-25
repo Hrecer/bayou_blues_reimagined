@@ -10,9 +10,9 @@ import org.violetmoon.quark.content.building.module.VariantChestsModule.IVariant
  * 变体箱该贴哪张皮。
  *
  * <p>Quark 的 VariantChestRenderer 把"是不是陷阱箱"写死在渲染器的构造参数上，于是
- * 一个 BE 类型只能对应一种皮肤。蓝花楹与紫荆的普通箱和陷阱箱共用一个 BE 类型
- * （上游花田的既定注册方式），照 Quark 的写法陷阱箱会贴成普通箱。这里改成按方块判，
- * 与 BE 类型怎么拆无关。
+ * 一个 BE 类型只能对应一种皮肤。蓝花楹与紫荆的普通箱、陷阱箱共用一个 BE 类，但各自
+ * 注册为独立的 BE 类型（普通/陷阱各一），照 Quark 的写法陷阱箱会贴成普通箱。这里改为
+ * 按方块判定皮肤，与 BE 类型怎么拆无关。
  *
  * <p>刻意不引用任何客户端类，使常驻 GameTest 能直接断言命名。
  */

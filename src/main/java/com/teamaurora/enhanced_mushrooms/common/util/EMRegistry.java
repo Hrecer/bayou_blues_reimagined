@@ -1,4 +1,4 @@
-package com.teamaurora.enhanced_mushrooms.core.util;
+package com.teamaurora.enhanced_mushrooms.common.util;
 
 import com.mojang.datafixers.util.Pair;
 import com.teamaurora.bayou_blues.core.registry.BlockFactory;

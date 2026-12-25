@@ -3,7 +3,7 @@ package com.teamaurora.enhanced_mushrooms.core.registry;
 import com.teamaurora.bayou_blues.core.other.CompatMods;
 import com.mojang.datafixers.util.Pair;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
-import com.teamaurora.enhanced_mushrooms.core.util.EMRegistry;
+import com.teamaurora.enhanced_mushrooms.common.util.EMRegistry;
 import com.teamaurora.enhanced_mushrooms.integration.boatload.EMBoatTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
@@ -30,7 +30,7 @@ public class EMItems {
             () -> EMEntities.GLOWSHROOM_BOAT.get(), () -> boatItem("glow_shroom_boat"), () -> EMBlocks.GLOWSHROOM_PLANKS.get().asItem());
 
     private static Item boatItem(String path) {
-        return ForgeRegistries.ITEMS.getValue(new ResourceLocation(EnhancedMushrooms.MOD_ID, path));
+        return ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, path));
     }
 
     public static final RegistryObject<Item> ROASTED_MUSHROOMS = HELPER.createItem("roasted_mushrooms", () -> new Item(new Item.Properties().food(EMFoods.ROASTED_MUSHROOMS)));

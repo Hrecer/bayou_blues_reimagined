@@ -1,4 +1,4 @@
-package com.teamaurora.enhanced_mushrooms.core.util;
+package com.teamaurora.enhanced_mushrooms.common.util;
 
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.block.SoundType;

@@ -94,7 +94,7 @@ public class HostConsistencyTests {
 
     @GameTest(template = "empty", timeoutTicks = 600)
     public void compatBeAndStemReplacementActive(GameTestHelper helper) {
-        Block stem = BuiltInRegistries.BLOCK.get(new ResourceLocation("minecraft", "mushroom_stem"));
+        Block stem = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("minecraft", "mushroom_stem"));
         if (!(stem instanceof com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock)) {
             helper.fail("minecraft:mushroom_stem 未被自家 MushroomStemBlock 替换: " + stem.getClass());
         }

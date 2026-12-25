@@ -72,7 +72,7 @@ public class GlowshroomStemBlock extends HugeGlowShroomBlock {
     @Override
     public BlockState getToolModifiedState(BlockState state, UseOnContext context, ToolAction toolAction, boolean simulate) {
         if (toolAction == ToolActions.AXE_STRIP) {
-            Block stripped = BuiltInRegistries.BLOCK.get(new ResourceLocation(EnhancedMushrooms.MOD_ID, "stripped_glow_shroom_stem"));
+            Block stripped = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath(EnhancedMushrooms.MOD_ID, "stripped_glow_shroom_stem"));
             if (stripped != null && stripped != Blocks.AIR) {
                 BlockState strippedState = stripped.defaultBlockState();
                 if (strippedState.hasProperty(RotatedPillarBlock.AXIS)) {

@@ -1,6 +1,7 @@
 package com.teamaurora.bayou_blues.core.other;
 
 import com.teamaurora.bayou_blues.common.block.LilyFlowerBlock;
+import com.teamaurora.bayou_blues.core.BayouBlues;
 import com.teamaurora.bayou_blues.core.BayouBluesConfig;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesBlocks;
 import com.teamaurora.bayou_blues.core.registry.BayouBluesEffects;
@@ -37,7 +38,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.List;
 
-@Mod.EventBusSubscriber(modid = "bayou_blues")
+@Mod.EventBusSubscriber(modid = BayouBlues.MOD_ID)
 public class BayouBluesEvents {
 
     @SubscribeEvent

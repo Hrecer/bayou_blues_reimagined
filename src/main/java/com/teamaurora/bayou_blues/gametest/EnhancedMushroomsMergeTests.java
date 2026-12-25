@@ -343,7 +343,7 @@ public class EnhancedMushroomsMergeTests {
     private static int hits(String ns, String path) {
         int c = 0;
         for (Map.Entry<String, Registry<?>> r : REGS) {
-            if (r.getValue().getOptional(new ResourceLocation(ns, path)).isPresent()) {
+            if (r.getValue().getOptional(ResourceLocation.fromNamespaceAndPath(ns, path)).isPresent()) {
                 c++;
             }
         }
@@ -352,7 +352,7 @@ public class EnhancedMushroomsMergeTests {
 
     private static boolean hitsOwnedByUs(String ns, String path) {
         for (Map.Entry<String, Registry<?>> r : REGS) {
-            Object v = r.getValue().getOptional(new ResourceLocation(ns, path)).orElse(null);
+            Object v = r.getValue().getOptional(ResourceLocation.fromNamespaceAndPath(ns, path)).orElse(null);
             if (v != null && v.getClass().getName().startsWith("com.teamaurora.enhanced_mushrooms")) {
                 return true;
             }

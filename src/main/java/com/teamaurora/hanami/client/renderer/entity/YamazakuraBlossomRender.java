@@ -1,4 +1,4 @@
-package com.teamaurora.hanami.client.render.entity;
+package com.teamaurora.hanami.client.renderer.entity;
 
 import com.teamaurora.hanami.client.HanamiModelLayers;
 import com.teamaurora.hanami.client.model.YamazakuraBlossomModel;

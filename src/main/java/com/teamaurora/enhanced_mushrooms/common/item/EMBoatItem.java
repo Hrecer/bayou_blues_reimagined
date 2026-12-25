@@ -1,6 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.common.item;
 
-import com.teamaurora.enhanced_mushrooms.common.entity.BoatFactory;
+import com.teamaurora.bayou_blues.common.entity.BoatFactory;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;

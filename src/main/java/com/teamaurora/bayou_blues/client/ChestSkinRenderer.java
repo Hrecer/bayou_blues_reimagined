@@ -43,7 +43,7 @@ public class ChestSkinRenderer extends VariantChestRenderer {
             return null;
         }
         return resolved.computeIfAbsent(Pair.of(block, type),
-                key -> new Material(Sheets.CHEST_SHEET, new ResourceLocation(Quark.MOD_ID,
+                key -> new Material(Sheets.CHEST_SHEET, ResourceLocation.fromNamespaceAndPath(Quark.MOD_ID,
                         ChestSkins.texturePath(block, ChestSkins.isTrapped(block, isTrap), type))));
     }
 }

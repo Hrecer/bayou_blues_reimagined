@@ -20,7 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>合并后：船复用泛型化宿主 {@link FlowerBoatItem}，果汁复用宿主 {@link DrinkItem}。
  */
 public class HanamiItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Hanami.MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Hanami.MOD_ID);
 
     // 船手动注册：Blueprint 曾把船放进原版运输栏，这里按 1.16 Hanami 的实际做法归本模组栏。
     public static final RegistryObject<Item> YAMAZAKURA_BOAT = ITEMS.register("yamazakura_boat",

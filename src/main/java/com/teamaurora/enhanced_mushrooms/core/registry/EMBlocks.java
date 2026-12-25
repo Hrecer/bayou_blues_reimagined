@@ -8,9 +8,9 @@ import com.teamaurora.enhanced_mushrooms.common.block.EMChiseledBookShelfBlock;
 import com.teamaurora.enhanced_mushrooms.common.block.EMTrappedChestBlock;
 import com.teamaurora.enhanced_mushrooms.common.block.StrippableLogBlock;
 import com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock;
-import com.teamaurora.enhanced_mushrooms.core.util.EMRegistry;
-import com.teamaurora.enhanced_mushrooms.core.util.EMUtil;
-import com.teamaurora.enhanced_mushrooms.core.util.EMWoodProperties;
+import com.teamaurora.enhanced_mushrooms.common.util.EMRegistry;
+import com.teamaurora.bayou_blues.common.util.ModUtil;
+import com.teamaurora.enhanced_mushrooms.common.util.EMWoodProperties;
 import com.teamaurora.enhanced_mushrooms.common.block.MushroomStemBlock;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import com.teamaurora.enhanced_mushrooms.integration.farmers_delight.EMFDCompat;
@@ -114,7 +114,7 @@ public class EMBlocks {
     public static RegistryObject<Block> GLOWSHROOM_BEEHIVE;
 
     public static void registerCompat() {
-        if (EMUtil.compatLoaded(CompatMods.BUZZIER_BEES)) {
+        if (ModUtil.isModLoaded(CompatMods.BUZZIER_BEES)) {
             MUSHROOM_BEEHIVE = HELPER.createBlock("mushroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.MUSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.MUSHROOM_BEEHIVE.get(), EMProperties.MUSHROOM.beehive()));
             BROWN_MUSHROOM_BEEHIVE = HELPER.createBlock("brown_mushroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.BROWN_MUSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.BROWN_MUSHROOM_BEEHIVE.get(), EMProperties.BROWN.beehive()));
             GLOWSHROOM_BEEHIVE = HELPER.createBlock("glow_shroom_beehive", () -> new EMBeehiveBlock((pos, state) -> EMBlockEntities.GLOWSHROOM_BEEHIVE.get().create(pos, state), () -> EMBlockEntities.GLOWSHROOM_BEEHIVE.get(), EMProperties.GLOWSHROOM.beehive()));

@@ -23,7 +23,7 @@ import javax.annotation.Nonnull;
 public class FlowerBoatRenderer<T extends Boat> extends EntityRenderer<T> {
     // 1.20.1 只有 withDefaultNamespace 之外的写法可用，避免 1.21 API
     private static final ModelLayerLocation BOAT_LAYER =
-            new ModelLayerLocation(new ResourceLocation("minecraft", "boat/oak"), "main");
+            new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath("minecraft", "boat/oak"), "main");
 
     private final BoatModel model;
     private final ResourceLocation texture;

@@ -1,6 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.core.other;
 
-import com.teamaurora.enhanced_mushrooms.common.entity.BoatFactory;
+import com.teamaurora.bayou_blues.common.entity.BoatFactory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.BlockSource;
 import net.minecraft.core.Direction;

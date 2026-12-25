@@ -16,7 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
  * 共享实体承担，1.20.1 必须自持类型，故追加在末尾）。
  */
 public class HanamiEntities {
-    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Hanami.MODID);
+    public static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, Hanami.MOD_ID);
 
     public static final RegistryObject<EntityType<YamazakuraBlossomEntity>> YAMAZAKURA_BLOSSOM = ENTITIES.register("yamazakura_blossom",
             () -> EntityType.Builder.<YamazakuraBlossomEntity>of(YamazakuraBlossomEntity::new, MobCategory.MISC)
