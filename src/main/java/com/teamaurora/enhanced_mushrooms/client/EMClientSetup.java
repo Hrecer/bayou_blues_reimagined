@@ -1,5 +1,6 @@
 package com.teamaurora.enhanced_mushrooms.client;
 
+import com.teamaurora.bayou_blues.client.ChestSkinRenderer;
 import com.teamaurora.enhanced_mushrooms.client.renderer.boat.EMBoatRenderer;
 import com.teamaurora.enhanced_mushrooms.core.EnhancedMushrooms;
 import com.teamaurora.enhanced_mushrooms.core.registry.EMBlockEntities;
@@ -17,7 +18,6 @@ import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import org.violetmoon.quark.content.building.client.render.be.VariantChestRenderer;
 
 @Mod.EventBusSubscriber(modid = EnhancedMushrooms.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class EMClientSetup {
@@ -34,12 +34,12 @@ public final class EMClientSetup {
 
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerBlockEntityRenderer(EMBlockEntities.MUSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_MUSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
-        event.registerBlockEntityRenderer(EMBlockEntities.BROWN_MUSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_BROWN_MUSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
-        event.registerBlockEntityRenderer(EMBlockEntities.GLOWSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_GLOWSHROOM_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
+        event.registerBlockEntityRenderer(EMBlockEntities.MUSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_MUSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
+        event.registerBlockEntityRenderer(EMBlockEntities.BROWN_MUSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_BROWN_MUSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
+        event.registerBlockEntityRenderer(EMBlockEntities.GLOWSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        event.registerBlockEntityRenderer(EMBlockEntities.TRAPPED_GLOWSHROOM_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
 
         boatRenderer(event, EMEntities.MUSHROOM_BOAT.get(), false, "mushroom");
         boatRenderer(event, EMEntities.MUSHROOM_CHEST_BOAT.get(), true, "mushroom");

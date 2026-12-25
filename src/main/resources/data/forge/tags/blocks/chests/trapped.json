@@ -2,6 +2,11 @@
   "replace": false,
   "values": [
     "bayou_blues:cypress_trapped_chest",
-    "bayou_blues:yamazakura_trapped_chest"
+    "bayou_blues:yamazakura_trapped_chest",
+    "bayou_blues:jacaranda_trapped_chest",
+    "bayou_blues:redbud_trapped_chest",
+    "bayou_blues:mushroom_trapped_chest",
+    "bayou_blues:brown_mushroom_trapped_chest",
+    "bayou_blues:glow_shroom_trapped_chest"
   ]
 }

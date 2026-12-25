@@ -1,5 +1,6 @@
 package com.teamaurora.bayou_blues.gametest;
 
+import com.teamaurora.bayou_blues.common.util.ChestSkins;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -17,6 +18,7 @@ import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallHangingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -268,6 +270,74 @@ public class EnhancedMushroomsMergeTests {
 
     private static ResourceLocation RL(String s) {
         return ResourceLocation.tryParse(s);
+    }
+
+    /** [ChestType 名, 普通箱皮肤, 陷阱箱皮肤]，写死而不引 ChestSkins.skin，避免自证。 */
+    private static final String[][] CHEST_SKINS = {
+            {"single", "normal", "trap"}, {"left", "left", "trap_left"}, {"right", "right", "trap_right"}};
+
+    private static final String[] CHEST_BLOCKS = {
+            "cypress_chest", "cypress_trapped_chest", "yamazakura_chest", "yamazakura_trapped_chest",
+            "jacaranda_chest", "jacaranda_trapped_chest", "redbud_chest", "redbud_trapped_chest",
+            "mushroom_chest", "mushroom_trapped_chest", "brown_mushroom_chest", "brown_mushroom_trapped_chest",
+            "glow_shroom_chest", "glow_shroom_trapped_chest"};
+
+    /**
+     * 箱子的皮肤判定与标签归属。
+     *
+     * <p>皮肤：蓝花楹/紫荆的普通箱与陷阱箱共用一个 BE 类型，注册给渲染器的 isTrap 只能是 false，
+     * 所以判定必须由方块承担。这里固定传 false 走最坏情况，陷阱箱仍要得到 trap* 系皮肤。
+     * <p>标签：14 个箱子都要在 #forge:chests/wooden 两侧（Quark 把陷阱变体箱也列进 wooden），
+     * 7 个陷阱箱另在 #forge:chests/trapped 两侧，14 个都在 #minecraft:guarded_by_piglins——
+     * 显式写死，不再靠 #blueprint:* 间接受装没装 Blueprint 影响。
+     */
+    @GameTest(template = "empty", timeoutTicks = 600)
+    public void chestSkinsAndChestTagsAreConsistent(GameTestHelper helper) {
+        List<String> bad = new ArrayList<>();
+        for (String name : CHEST_BLOCKS) {
+            ResourceLocation id = RL("bayou_blues:" + name);
+            Block bl = BuiltInRegistries.BLOCK.getOptional(id).orElse(null);
+            Item it = BuiltInRegistries.ITEM.getOptional(id).orElse(null);
+            if (bl == null || it == null) {
+                bad.add(name + " 方块或物品缺席");
+                continue;
+            }
+            boolean trap = name.endsWith("_trapped_chest");
+            for (String[] row : CHEST_SKINS) {
+                ChestType ct = "single".equals(row[0]) ? ChestType.SINGLE
+                        : "left".equals(row[0]) ? ChestType.LEFT : ChestType.RIGHT;
+                String path = ChestSkins.texturePath(bl, ChestSkins.isTrapped(bl, false), ct);
+                String skin = path == null ? "null" : path.substring(path.lastIndexOf('/') + 1);
+                String want = trap ? row[2] : row[1];
+                if (!want.equals(skin)) {
+                    bad.add(name + "/" + row[0] + " 皮肤=" + skin + " 应为 " + want);
+                }
+            }
+            if (!inBlockTag(bl, "forge:chests/wooden") || !inItemTag(it, "forge:chests/wooden")) {
+                bad.add(name + " 缺 #forge:chests/wooden（方块或物品）");
+            }
+            if (trap && (!inBlockTag(bl, "forge:chests/trapped") || !inItemTag(it, "forge:chests/trapped"))) {
+                bad.add(name + " 缺 #forge:chests/trapped（方块或物品）");
+            }
+            if (!inBlockTag(bl, "minecraft:guarded_by_piglins")) {
+                bad.add(name + " 不在 #minecraft:guarded_by_piglins");
+            }
+            if (inBlockTag(bl, "quark:boatable_chests") || inItemTag(it, "quark:boatable_chests")) {
+                bad.add(name + " 仍被登记进已无消费方的 #quark:boatable_chests");
+            }
+        }
+        if (!bad.isEmpty()) {
+            helper.fail("箱子皮肤/标签对账不符 " + bad.size() + " 条: " + bad);
+        }
+        helper.succeed();
+    }
+
+    private static boolean inBlockTag(Block bl, String tag) {
+        return bl.builtInRegistryHolder().is(TagKey.create(Registries.BLOCK, RL(tag)));
+    }
+
+    private static boolean inItemTag(Item it, String tag) {
+        return it.builtInRegistryHolder().is(TagKey.create(Registries.ITEM, RL(tag)));
     }
 
     private static int hits(String ns, String path) {

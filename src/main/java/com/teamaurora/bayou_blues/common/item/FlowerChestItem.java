@@ -17,8 +17,8 @@ import java.util.function.Supplier;
 /**
  * 箱子物品：原版对 builtin/entity 物品模型的 BEWLR 分发只认原版三种箱子方块，
  * 自定义箱子必须自己提供 IClientItemExtensions。渲染器复用 Zeta 的
- * SimpleWithoutLevelRenderer（伪造方块实体 → Quark 的 VariantChestRenderer，
- * 贴图取 quark:quark_variant_chests/{type}/*）。
+ * SimpleWithoutLevelRenderer（伪造方块实体，带该物品的方块状态 → 该 BE 类型注册的
+ * ChestSkinRenderer，贴图取 quark:quark_variant_chests/{type}/*）。
  */
 public class FlowerChestItem extends BlockItem {
 

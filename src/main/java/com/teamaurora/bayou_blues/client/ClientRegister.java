@@ -37,7 +37,6 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import org.violetmoon.quark.content.building.block.HedgeBlock;
-import org.violetmoon.quark.content.building.client.render.be.VariantChestRenderer;
 import org.violetmoon.zeta.client.AlikeColorHandler;
 
 import java.util.ArrayList;
@@ -67,8 +66,8 @@ public class ClientRegister {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(BayouBluesEntities.CYPRESS_BOAT.get(),
                 ctx -> new FlowerBoatRenderer<>(ctx, BayouBlues.location("textures/entity/boat/cypress.png")));
-        BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), ctx -> new VariantChestRenderer(ctx, true));
+        BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        BlockEntityRenderers.register(BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
 
         // ── 花田（原 Abundance，已并入）──
         event.registerEntityRenderer(FlowerEntities.JACARANDA_BOAT.get(),
@@ -77,8 +76,8 @@ public class ClientRegister {
                 ctx -> new FlowerBoatRenderer(ctx, BayouBlues.location("textures/entity/boat/redbud.png")));
         event.registerEntityRenderer(FlowerEntities.SCREECHER.get(), ScreecherRenderer::new);
 
-        BlockEntityRenderers.register(FlowerBlockEntities.JACARANDA_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
-        BlockEntityRenderers.register(FlowerBlockEntities.REDBUD_CHEST.get(), ctx -> new VariantChestRenderer(ctx, false));
+        BlockEntityRenderers.register(FlowerBlockEntities.JACARANDA_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        BlockEntityRenderers.register(FlowerBlockEntities.REDBUD_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
     }
 
     @SubscribeEvent

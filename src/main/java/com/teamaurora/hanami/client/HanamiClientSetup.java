@@ -1,5 +1,6 @@
 package com.teamaurora.hanami.client;
 
+import com.teamaurora.bayou_blues.client.ChestSkinRenderer;
 import com.teamaurora.bayou_blues.client.renderer.boat.FlowerBoatRenderer;
 import com.teamaurora.hanami.client.model.YamazakuraBlossomModel;
 import com.teamaurora.hanami.client.particle.BlossomParticle;
@@ -24,13 +25,12 @@ import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import org.violetmoon.quark.content.building.client.render.be.VariantChestRenderer;
 
 /**
  * 客户端注册：箱子渲染器、8 个 cutoutMipped 方块、告示牌木种图集、
  * 实体渲染器/模型层与粒子 provider。
  *
- * <p>合并后：箱子走 Quark {@link VariantChestRenderer}（贴图 quark_variant_chests/yamazakura），
+ * <p>合并后：箱子走 {@link ChestSkinRenderer}（Quark 变体箱渲染器的修正版，贴图 quark_variant_chests/yamazakura），
  * 船走泛型化宿主 {@link FlowerBoatRenderer}（贴图 bayou_blues:textures/entity/boat/yamazakura）。
  */
 @Mod.EventBusSubscriber(modid = Hanami.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -42,9 +42,9 @@ public final class HanamiClientSetup {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             BlockEntityRenderers.register(HanamiBlockEntities.YAMAZAKURA_CHEST.get(),
-                    ctx -> new VariantChestRenderer(ctx, false));
+                    ctx -> new ChestSkinRenderer(ctx, false));
             BlockEntityRenderers.register(HanamiBlockEntities.YAMAZAKURA_TRAPPED_CHEST.get(),
-                    ctx -> new VariantChestRenderer(ctx, true));
+                    ctx -> new ChestSkinRenderer(ctx, true));
 
             Sheets.addWoodType(HanamiWoodTypes.YAMAZAKURA);
 
