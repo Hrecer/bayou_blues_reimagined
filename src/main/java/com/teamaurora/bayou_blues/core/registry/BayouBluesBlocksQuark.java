@@ -14,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -23,6 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.HedgeBlock;
 import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
+import org.violetmoon.quark.content.building.block.VariantLadderBlock;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
 import java.util.function.Supplier;
@@ -37,12 +37,13 @@ public class BayouBluesBlocksQuark {
         BayouBluesBlocks.CYPRESS_BOOKSHELF = createQuarkFuelBlock("cypress_bookshelf", () -> new VariantBookshelfBlock("cypress", null, true, SoundType.WOOD), 300);
         BayouBluesBlocks.VERTICAL_CYPRESS_PLANKS = createBlock("vertical_cypress_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)));
         BayouBluesBlocks.CYPRESS_VERTICAL_SLAB = createQuarkFuelBlock("cypress_vertical_slab", () -> new VerticalSlabBlock(() -> BayouBluesBlocks.CYPRESS_PLANKS.get(), BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)), 150);
-        BayouBluesBlocks.CYPRESS_LADDER = createQuarkFuelBlock("cypress_ladder", () -> new LadderBlock(BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion()), 300);
+        BayouBluesBlocks.CYPRESS_LADDER = createQuarkFuelBlock("cypress_ladder",
+                () -> new VariantLadderBlock("cypress", null, BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion(), true), 300);
         BayouBluesBlocks.STRIPPED_CYPRESS_POST = createQuarkFuelBlock("stripped_cypress_post", () -> new WoodPostBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE)), 300);
         BayouBluesBlocks.CYPRESS_POST = createQuarkFuelBlock("cypress_post", () -> new WoodPostBlock(BayouBluesBlocks.STRIPPED_CYPRESS_POST, BlockBehaviour.Properties.copy(Blocks.OAK_FENCE)), 300);
         BayouBluesBlocks.CYPRESS_HEDGE = createQuarkFuelBlock("cypress_hedge", () -> new HedgeBlock("cypress_hedge", null, BayouBluesBlocks.CYPRESS_LEAVES.get(), BayouBluesBlocks.CYPRESS_LEAVES.get()), 300);
         BayouBluesBlocks.GOOSEBERRY_SACK = createBlock("gooseberry_sack", () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.WOOL)));
-        BayouBluesBlocks.ALGAE_THATCH_VERTICAL_SLAB = createQuarkBlock("algae_thatch_vertical_slab", () -> new ThatchVerticalSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.GRASS).noOcclusion()));
+        BayouBluesBlocks.ALGAE_THATCH_VERTICAL_SLAB = createBlock("algae_thatch_vertical_slab", () -> new ThatchVerticalSlabBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.5F).sound(SoundType.GRASS).noOcclusion()));
         BayouBluesBlocks.CYPRESS_CHEST = createChestBlock("cypress_chest", () -> new FlowerChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_CHEST.get(), CypressChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_CHEST.get());
         BayouBluesBlocks.CYPRESS_TRAPPED_CHEST = createChestBlock("cypress_trapped_chest", () -> new FlowerTrappedChestBlock("cypress", () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get(), CypressTrappedChestBlockEntity::new, BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)), () -> BayouBluesBlockEntities.CYPRESS_TRAPPED_CHEST.get());
     }
@@ -54,12 +55,6 @@ public class BayouBluesBlocksQuark {
     }
 
     private static RegistryObject<Block> createBlock(String name, Supplier<Block> supplier) {
-        RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
-        BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
-        return block;
-    }
-
-    private static RegistryObject<Block> createQuarkBlock(String name, Supplier<Block> supplier) {
         RegistryObject<Block> block = BayouBluesBlocks.BLOCKS.register(name, supplier);
         BayouBluesBlocks.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;

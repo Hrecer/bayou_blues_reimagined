@@ -10,8 +10,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * 方块实体注册表。普通箱/陷阱箱各一个类型（陷阱箱需独立类型才能注册
- * trapped 贴图渲染器）；蜂巢一个类型。
+ * 方块实体注册表。普通箱/陷阱箱各一个类型（validBlocks 精确绑定各自方块）；
+ * 蜂巢一个类型，与方块一致仅在装 Buzzier Bees 时注册。
  *
  * <p>{@link #register()} 必须在 {@link HanamiBlocks} 的方块条目就绪后调用（方块字段引用）。
  */
@@ -28,7 +28,10 @@ public class HanamiBlockEntities {
                 YamazakuraChestBlockEntity::new, HanamiBlocks.YAMAZAKURA_CHEST.get()).build(null));
         YAMAZAKURA_TRAPPED_CHEST = BLOCK_ENTITIES.register("yamazakura_trapped_chest", () -> BlockEntityType.Builder.of(
                 YamazakuraTrappedChestBlockEntity::new, HanamiBlocks.YAMAZAKURA_TRAPPED_CHEST.get()).build(null));
-        YAMAZAKURA_BEEHIVE = BLOCK_ENTITIES.register("yamazakura_beehive", () -> BlockEntityType.Builder.of(
-                YamazakuraBeehiveBlockEntity::new, HanamiBlocks.YAMAZAKURA_BEEHIVE.get()).build(null));
+        HanamiBlocks.registerBeehive();
+        if (HanamiBlocks.YAMAZAKURA_BEEHIVE != null) {
+            YAMAZAKURA_BEEHIVE = BLOCK_ENTITIES.register("yamazakura_beehive", () -> BlockEntityType.Builder.of(
+                    YamazakuraBeehiveBlockEntity::new, HanamiBlocks.YAMAZAKURA_BEEHIVE.get()).build(null));
+        }
     }
 }

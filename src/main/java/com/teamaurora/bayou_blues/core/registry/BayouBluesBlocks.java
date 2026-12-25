@@ -17,7 +17,6 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 
-import java.lang.reflect.Method;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -127,15 +126,9 @@ public class BayouBluesBlocks {
     public static void registerCompatBlocks() {
         BayouBluesBlocksQuark.register();
         if (ModList.get().isLoaded("buzzier_bees")) {
-            try {
-                Class<?> clazz = Class.forName("com.teamaurora.bayou_blues.core.registry.BayouBluesBlocksBuzzierBees");
-                Method method = clazz.getMethod("register");
-                method.invoke(null);
-                CYPRESS_BEEHIVE = (RegistryObject<Block>) clazz.getField("CYPRESS_BEEHIVE").get(null);
-                BayouBlues.LOGGER.info("Buzzier Bees compatibility blocks registered successfully");
-            } catch (Exception e) {
-                BayouBlues.LOGGER.error("Failed to register Buzzier Bees compatibility blocks", e);
-            }
+            BayouBluesBlocksBuzzierBees.register();
+            CYPRESS_BEEHIVE = BayouBluesBlocksBuzzierBees.CYPRESS_BEEHIVE;
+            BayouBlues.LOGGER.info("Buzzier Bees compatibility blocks registered successfully");
         }
     }
 }

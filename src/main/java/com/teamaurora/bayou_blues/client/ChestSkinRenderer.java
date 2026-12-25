@@ -21,9 +21,9 @@ import java.util.Map;
  * 陷阱箱皮肤按方块判定的变体箱渲染器。
  *
  * <p>Quark 的 {@link VariantChestRenderer} 用构造参数 {@code isTrap} 决定贴图名，
- * 而蓝花楹/紫荆的普通箱与陷阱箱共用一个 BE 类型，只能注册一个渲染器，于是陷阱箱贴成普通箱皮、
- * {@code trap*.png} 永远用不到。丝柏/山樱/EM 三套是靠"把 BE 类型拆开"绕开这个问题的；
- * 拆 BE 类型治不了根，本类直接按方块判，BE 类型怎么注册都对。
+ * 而同一 BE 类型覆盖普通箱与陷阱箱时只能注册一个渲染器。与其靠拆 BE 类型绕开，
+ * 本类直接按方块判定，BE 类型怎么注册都能正确取到 {@code trap*.png}；
+ * 全模组四套木材仍统一拆分为普通/陷阱两个 BE 类型，用于精确 validBlocks 校验。
  *
  * <p>命名逻辑在 {@link ChestSkins}，那份是无客户端依赖的纯函数，可被常驻 GameTest 断言。
  */

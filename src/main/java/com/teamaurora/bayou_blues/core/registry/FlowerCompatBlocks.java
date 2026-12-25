@@ -17,7 +17,6 @@ import net.minecraft.world.item.SignItem;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StandingSignBlock;
 import net.minecraft.world.level.block.WallSignBlock;
@@ -30,6 +29,7 @@ import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.Nullable;
 import org.violetmoon.quark.content.building.block.HedgeBlock;
 import org.violetmoon.quark.content.building.block.VariantBookshelfBlock;
+import org.violetmoon.quark.content.building.block.VariantLadderBlock;
 import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
 
 import java.util.function.Supplier;
@@ -50,8 +50,8 @@ public final class FlowerCompatBlocks {
         FlowerBlockEntities.registerChests();
         registerSet("jacaranda", FlowerWoodTypes.JACARANDA);
         registerSet("redbud", FlowerWoodTypes.REDBUD);
-        // 蜂箱与主模组一致：仅在 Buzzier Bees 存在时注册（产品决策，见方案 §3.1c）。
-        // 代价：三个 *_beehive 战利品表无条件加载，未装 BB 时其 name 字段引用不存在的
+        // 蜂箱与丝柏/山樱/EM 一致：仅在 Buzzier Bees 存在时注册（见 §3.1c）。
+        // 代价：全模组 7 张 *_beehive 战利品表无条件加载，未装 BB 时其 name 字段引用不存在的
         // 蜂箱物品，Forge 会报 "Couldn't parse element loot_tables ... unknown string"。
         // 仅日志、不崩溃；未装 BB 时蜂箱方块本就不存在，零功能影响。刻意接受。
         if (ModList.get().isLoaded("buzzier_bees")) {
@@ -74,7 +74,7 @@ public final class FlowerCompatBlocks {
                 () -> new VerticalSlabBlock(() -> FlowerWoodBlocks.get(wood + "_planks").get(),
                         BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)), 150);
         createFuel(wood + "_ladder",
-                () -> new LadderBlock(BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion()), 300);
+                () -> new VariantLadderBlock(wood, null, BlockBehaviour.Properties.copy(Blocks.LADDER).noOcclusion(), true), 300);
 
         // 木柱（自研，支持挂锁链）
         RegistryObject<Block> strippedPost = createFuel("stripped_" + wood + "_post",
@@ -107,20 +107,23 @@ public final class FlowerCompatBlocks {
                 () -> new org.violetmoon.quark.content.building.block.LeafCarpetBlock("flowering_" + wood + "_leaf_carpet",
                         FlowerWoodBlocks.get("flowering_" + wood + "_leaves").get(), null), 300);
 
-        // 箱子 / 陷阱箱（同一 BE 类型覆盖两者）
+        // 箱子 / 陷阱箱（每套木材各一个 BE 类型，与丝柏/山樱/EM 一致）
         Supplier<BlockEntityType<?>> chestType = redbud
                 ? () -> FlowerBlockEntities.REDBUD_CHEST.get()
                 : () -> FlowerBlockEntities.JACARANDA_CHEST.get();
+        Supplier<BlockEntityType<?>> trappedChestType = redbud
+                ? () -> FlowerBlockEntities.REDBUD_TRAPPED_CHEST.get()
+                : () -> FlowerBlockEntities.JACARANDA_TRAPPED_CHEST.get();
         RegistryObject<Block> chest = createChest(wood + "_chest",
                 () -> new FlowerChestBlock(wood, () -> (BlockEntityType) chestType.get(),
                         redbud ? RedbudChestBlockEntity::new : JacarandaChestBlockEntity::new,
                         BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)),
                 chestType);
         RegistryObject<Block> trappedChest = createChest(wood + "_trapped_chest",
-                () -> new FlowerTrappedChestBlock(wood, () -> (BlockEntityType) chestType.get(),
+                () -> new FlowerTrappedChestBlock(wood, () -> (BlockEntityType) trappedChestType.get(),
                         redbud ? RedbudChestBlockEntity::new : JacarandaChestBlockEntity::new,
                         BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5F).sound(SoundType.WOOD)),
-                chestType);
+                trappedChestType);
         if (redbud) {
             FlowerBlocks.REDBUD_CHEST = chest;
             FlowerBlocks.REDBUD_TRAPPED_CHEST = trappedChest;

@@ -13,8 +13,8 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.function.Supplier;
 
 /**
- * Buzzier Bees compatibility blocks - only loaded when Buzzier Bees is present.
- * This class is in a separate file to avoid class loading issues.
+ * Buzzier Bees 兼容方块：与花田、山樱、EM 一致，仅在 Buzzier Bees 在场时由
+ * {@link BayouBluesBlocks#registerCompatBlocks()} 调用注册。
  */
 public class BayouBluesBlocksBuzzierBees {
 

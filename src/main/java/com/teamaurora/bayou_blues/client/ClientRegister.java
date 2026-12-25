@@ -77,7 +77,9 @@ public class ClientRegister {
         event.registerEntityRenderer(FlowerEntities.SCREECHER.get(), ScreecherRenderer::new);
 
         BlockEntityRenderers.register(FlowerBlockEntities.JACARANDA_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        BlockEntityRenderers.register(FlowerBlockEntities.JACARANDA_TRAPPED_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
         BlockEntityRenderers.register(FlowerBlockEntities.REDBUD_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, false));
+        BlockEntityRenderers.register(FlowerBlockEntities.REDBUD_TRAPPED_CHEST.get(), ctx -> new ChestSkinRenderer(ctx, true));
     }
 
     @SubscribeEvent

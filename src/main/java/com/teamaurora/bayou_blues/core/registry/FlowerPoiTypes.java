@@ -16,12 +16,12 @@ import java.util.Set;
  *
  * <p>1.20.1 蜜蜂只能通过 POI 标签 {@code #minecraft:bee_home} 找到蜂箱
  * （{@code Bee#findNearbyHivesWithSpace}）。原版只为 {@code Blocks.BEEHIVE} 登记了
- * {@code minecraft:beehive} 这个 POI 类型，模组的三个蜂箱方块状态不在其中，导致蜜蜂
- * 永远找不到它们当窝。这里为三个蜂箱补一个 POI 类型，并由
+ * {@code minecraft:beehive} 这个 POI 类型，模组的蜂箱方块状态不在其中，导致蜜蜂
+ * 永远找不到它们当窝。这里为各蜂箱补一个 POI 类型，并由
  * {@code data/minecraft/tags/point_of_interest_type/bee_home.json} 把它并入
  * {@code #minecraft:bee_home}。
  *
- * <p>三个蜂箱仅在装有 Buzzier Bees 时注册；未装时对应字段为 null，收集结果为空集，
+ * <p>全部蜂箱仅在装有 Buzzier Bees 时注册；未装时对应字段为 null，收集结果为空集，
  * 注册一个空 POI 类型无副作用（原版 record 允许空 matchingStates）。
  */
 public final class FlowerPoiTypes {

@@ -17,8 +17,8 @@ import net.minecraftforge.registries.RegistryObject;
  * variant_chest BE 类型在 ZRegister.Post 时按当时已登记的方块列表构建，
  * 而外部模组的构造与 Quark 构造在 FML 下并行执行，存在竞态，不能依赖。
  *
- * <p>丝柏箱子与陷阱箱分成两个 BE 类型：陷阱箱需要客户端注册 isTrap=true 的渲染器
- * （专属锁扣贴图），而 BlockEntityRenderer 是按 BE 类型注册的，不能与普通箱共用。
+ * <p>与全模组一致，丝柏箱子与陷阱箱分成两个 BE 类型以精确绑定各自的 validBlocks；
+ * 客户端陷阱箱贴图由 {@link com.teamaurora.bayou_blues.client.ChestSkinRenderer} 按方块判定。
  */
 public class BayouBluesBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =

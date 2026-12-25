@@ -48,8 +48,8 @@ import org.violetmoon.quark.content.building.block.VerticalSlabBlock;
  * 即 1.16 实际注册顺序 = 创造页展示顺序（方案 §2.1）。
  *
  * <p>合并后：箱子/陷阱箱复用宿主 {@link FlowerChestBlock}/{@link FlowerTrappedChestBlock}
- * （Quark 范式 + 宿主已补燃料），蜂巢复用宿主 {@link FlowerBeehiveBlock}（恒注册），
- * 告示牌直接用原版 {@link StandingSignBlock}/{@link WallSignBlock}。
+ * （Quark 范式 + 宿主已补燃料），蜂巢复用宿主 {@link FlowerBeehiveBlock}（仅在 Buzzier Bees
+ * 在场时由 {@link #registerBeehive()} 注册），告示牌直接用原版 {@link StandingSignBlock}/{@link WallSignBlock}。
  */
 public class HanamiBlocks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, Hanami.MODID);
@@ -134,9 +134,8 @@ public class HanamiBlocks {
             () -> new CherryYamazakuraLeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES),
                     YAMAZAKURA_LEAVES.get(), () -> HanamiItems.YAMAZAKURA_CHERRIES.get()));
 
-    // ── 蜂巢 1（恒注册，基类复用宿主 FlowerBeehiveBlock）──────────────────
-    public static final RegistryObject<Block> YAMAZAKURA_BEEHIVE = HanamiBlockUtils.createCompatBlock("buzzier_bees", "yamazakura_beehive",
-            () -> new FlowerBeehiveBlock(YamazakuraBeehiveBlockEntity::new, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
+    // ── 蜂巢 1（仅装 Buzzier Bees 时注册，由 registerBeehive() 填充）────────
+    public static RegistryObject<Block> YAMAZAKURA_BEEHIVE;
 
     // ── 其它 4 ──────────────────────────────────────────────────────────
     public static final RegistryObject<Block> AZALEA_BUSH = HanamiBlockUtils.createBlock("azalea_bush",
@@ -151,6 +150,14 @@ public class HanamiBlocks {
     // ── 袋装樱桃（源码最后）─────────────────────────────────────────────
     public static final RegistryObject<Block> YAMAZAKURA_CHERRY_SACK = HanamiBlockUtils.createCompatBlock("quark", "yamazakura_cherry_sack",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.5F).sound(SoundType.WOOL)));
+
+    /** 与丝柏/花田/EM 一致：仅在装有 Buzzier Bees 时注册蜂箱方块与物品。 */
+    public static void registerBeehive() {
+        if (net.minecraftforge.fml.ModList.get().isLoaded("buzzier_bees")) {
+            YAMAZAKURA_BEEHIVE = HanamiBlockUtils.createCompatBlock("buzzier_bees", "yamazakura_beehive",
+                    () -> new FlowerBeehiveBlock(YamazakuraBeehiveBlockEntity::new, BlockBehaviour.Properties.copy(Blocks.BEEHIVE)));
+        }
+    }
 
     /** 花盆必须登记进原版花盆方块，否则盆栽放下后变成"空盆"。在 commonSetup 里调用。 */
     public static void registerFlowerPots() {
