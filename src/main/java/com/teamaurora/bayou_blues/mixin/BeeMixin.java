@@ -8,6 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -15,16 +16,21 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * Reproduces the original mod's "bee pollinates blossoming leaves" behaviour. The old
  * FindPollinationTargetGoal no longer exists; we hook {@code Bee.aiStep} (runs every tick,
- * {@code this} is the Bee), matching the original's per-tick 1-in-15 3x3x3 scan. Any un-pollinated
- * blossoming leaf is marked pollinated and the bee's crop counter is incremented like vanilla.
+ * {@code this} is the Bee), matching the original's per-tick 1-in-15 3x3x3 scan. In 1.16.5
+ * the goal's canUse() gated pollination on hasNectar() and a crop counter below 10; since
+ * aiStep runs unconditionally, reapply those gates here. Any un-pollinated blossoming leaf
+ * is marked pollinated and the bee's crop counter is incremented like vanilla.
  */
 @Mixin(Bee.class)
 public abstract class BeeMixin {
 
+    @Shadow
+    private int numCropsGrownSincePollination;
+
     @Inject(method = "aiStep", at = @At("HEAD"))
     private void fruitful$pollinateBlossomingLeaves(CallbackInfo ci) {
         Bee bee = (Bee) (Object) this;
-        if (bee.level().isClientSide) {
+        if (bee.level().isClientSide || !bee.hasNectar() || this.numCropsGrownSincePollination >= 10) {
             return;
         }
         if (bee.getRandom().nextInt(15) != 0) {

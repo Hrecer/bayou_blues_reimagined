@@ -6,6 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Bee;
@@ -182,6 +183,11 @@ public class FruitfulGameTests {
         Bee bee = helper.spawn(EntityType.BEE, new BlockPos(1, 2, 1));
         bee.setNoAi(true);
         bee.setNoGravity(true);
+        // BeeMixin requires hasNectar() like 1.16.5's FindPollinationTargetGoal.canUse().
+        CompoundTag tag = new CompoundTag();
+        bee.saveWithoutId(tag);
+        tag.putBoolean("HasNectar", true);
+        bee.load(tag);
 
         helper.runAfterDelay(200, () -> {
             helper.assertBlockProperty(leafPos, OakBlossomBlock.POLLINATED, true);
